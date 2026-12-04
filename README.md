@@ -143,7 +143,9 @@ AIGov-Ethics/
 ├── book-courses.html      # Standalone viewer for the book-based courses
 ├── js/
 │   ├── book-course1-data.js  # Principles of AI Governance (13 chapters)
-│   └── book-course2-data.js  # Model Risk Management (10 chapters)
+│   ├── book-course2-data.js  # Model Risk Management (10 chapters)
+│   ├── book-course1-updates.js  # "Beyond the Book" supplements for chapters 1-13
+│   └── book-course2-updates.js  # "Beyond the Book" supplements for chapters 14-23
 ├── api/                   # Vercel serverless functions (Stripe checkout/webhook, runtime config)
 ├── package.json           # Node dependencies for the api/ functions
 └── README.md              # This file

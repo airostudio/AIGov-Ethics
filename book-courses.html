@@ -67,7 +67,7 @@
             --bc-green:       #3b8060;
             --bc-green-bg:    #eaf4ef;
             --bc-green-text:  #2a6448;
-            --bc-amber:       #a07030;
+            --bc-amber:       #855a1f;
             --bc-amber-bg:    #fdf4e7;
             --bc-red:         #a04040;
             --bc-red-bg:      #fdf0f0;
@@ -372,7 +372,15 @@
         .bc-section-body h3 { font-size: 0.97rem; font-weight: 700; color: var(--bc-text); margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
         .bc-section-body h3:first-child { margin-top: 0; }
         .bc-section-body ul { padding-left: var(--space-lg); margin: var(--space-sm) 0; }
+        .bc-section-body ol { padding-left: var(--space-lg); margin: var(--space-sm) 0; }
         .bc-section-body li { margin-bottom: 5px; }
+        /* main.css/components.css target the site's dark theme (light p/strong text, dark tables);
+           re-assert the parchment palette inside the reader so body text stays legible. */
+        .bc-section-body p,
+        .bc-section-body li,
+        .bc-section-body td { color: var(--bc-text-sub); }
+        .bc-section-body strong,
+        .bc-section-body h4 { color: var(--bc-text); }
 
         /* ---- Mini Test / Final Test ---- */
         .bc-test-view {
@@ -583,7 +591,7 @@
         .info-box strong { color: var(--bc-text); }
 
         /* Tables */
-        .content-table { width: 100%; border-collapse: collapse; margin: var(--space-md) 0; font-size: 0.875rem; }
+        .content-table { width: 100%; border-collapse: collapse; margin: var(--space-md) 0; font-size: 0.875rem; background: var(--bc-bg-white); border: 1px solid var(--bc-border-lite); }
         .content-table th { background: #eae6df; color: var(--bc-text); padding: 10px var(--space-md); text-align: left; font-weight: 600; border-bottom: 2px solid var(--bc-border); }
         .content-table td { padding: 9px var(--space-md); border-bottom: 1px solid var(--bc-border-lite); color: var(--bc-text-sub); vertical-align: top; }
         .content-table tr:last-child td { border-bottom: none; }
@@ -684,6 +692,8 @@
     <!-- Data files -->
     <script src="js/book-course1-data.js"></script>
     <script src="js/book-course2-data.js"></script>
+    <script src="js/book-course1-updates.js"></script>
+    <script src="js/book-course2-updates.js"></script>
 
     <script>
     // ============================================================
