@@ -2682,6 +2682,94 @@ const COURSE_4_CONTENT = {
                     <div class="info-box-title">Red Flag</div>
                     <p>A vendor who cannot answer basic questions about their training data or refuses any form of independent audit access is signaling a governance risk that should factor heavily into the procurement decision - regardless of how compelling the product demo looks.</p>
                 </div>`
+            },
+            {
+                title: 'Authoritative Public-Sector AI Procurement Instruments',
+                content: `<p>Agencies do not need to draft AI contract terms from scratch. Several governments have published tested instruments.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Instrument</th><th>Issuer</th><th>What It Provides</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>EU Model Contractual Clauses for AI (MCC-AI)</strong></td><td>European Commission's public buyers community; updated in 2025 to align with the AI Act</td><td>Ready-made clauses in two versions - for high-risk and for non-high-risk systems - covering risk management, data governance, documentation, transparency, human oversight, accuracy and robustness, and audit. Designed to be attached to a public contract as a schedule.</td></tr>
+                        <tr><td><strong>OMB Memorandum M-25-22</strong> (April 2025)</td><td>US Office of Management and Budget</td><td>Binding requirements for US federal AI acquisition, including protecting government data and intellectual property, preventing vendors from using non-public government data to train commercial models without consent, avoiding vendor lock-in, and building in performance monitoring for high-impact uses.</td></tr>
+                        <tr><td><strong>Directive on Automated Decision-Making</strong></td><td>Government of Canada</td><td>Requirements for federal procurement and use of automated decision systems, including the Algorithmic Impact Assessment and source-code access provisions.</td></tr>
+                        <tr><td><strong>Guidelines for AI Procurement</strong></td><td>UK Government</td><td>Principles for buying AI responsibly, emphasizing problem definition, data assessment, and multidisciplinary evaluation teams.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Practical Tip</div>
+                    <p>The EU MCC-AI are freely usable outside the EU. Even if the AI Act does not apply to you, they are a well-drafted, expert-reviewed baseline you can adapt to your own contract law rather than starting with a blank page.</p>
+                </div>`
+            },
+            {
+                title: 'Writing Governance Into the Tender',
+                content: `<p>Contract terms protect you after award; the tender determines which vendor you award to. Governance needs to shape the competition itself.</p>
+
+                <h3>Requirements</h3>
+                <ul>
+                    <li><strong>Specify outcomes and constraints, not technology:</strong> describe the problem, the population served, required accuracy and fairness thresholds, explainability needs, and oversight constraints.</li>
+                    <li><strong>State the risk classification</strong> you expect (for example, "this system is likely high-risk under Annex III point 5") so bidders price compliance into their offer.</li>
+                    <li><strong>Require evidence, not assurances:</strong> model cards, subgroup test results, security assessments, and conformity documentation where applicable.</li>
+                </ul>
+
+                <h3>Evaluation</h3>
+                <ul>
+                    <li>Give governance criteria explicit weighting in scoring - not a pass/fail tick box that every bidder claims to meet.</li>
+                    <li>Include a <strong>proof of concept on the agency's own data</strong> (with appropriate data protection safeguards) so performance is measured on your population, not the vendor's benchmark.</li>
+                    <li>Include people with domain expertise and lived experience of the affected population on the evaluation panel, not only IT and procurement staff.</li>
+                </ul>
+
+                <h3>Contract Structure</h3>
+                <p>Consider staged contracts - pilot, limited rollout, full deployment - with go/no-go decision points tied to measured performance and fairness results. This keeps the option to stop if the system does not perform as promised.</p>`
+            },
+            {
+                title: 'Lock-In, Pricing, and Exit',
+                content: `<p>AI services create dependencies that are easy to enter and hard to leave. Planning the exit at the start is a core governance responsibility.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Lock-In Risk</th><th>Mitigation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Proprietary data formats</td><td>Require export of all agency data, outputs, and logs in open, documented formats</td></tr>
+                        <tr><td>Model dependency</td><td>Clarify ownership of any model fine-tuned on agency data, and whether it can be transferred or replicated</td></tr>
+                        <tr><td>Usage-based pricing</td><td>Model costs under realistic and peak volumes; include price caps or review mechanisms - per-query pricing can escalate quickly as adoption grows</td></tr>
+                        <tr><td>Embedded workflows</td><td>Require transition assistance and a reasonable notice period on termination</td></tr>
+                        <tr><td>Vendor failure or exit</td><td>Business continuity plans, escrow for critical components where appropriate, and a documented manual fallback process</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Keep the Manual Process Alive</div>
+                    <p>If an AI system fully replaces a manual process, the agency can lose the skills and capacity to operate without it - leaving no fallback if the system must be suspended after an incident. Maintain a documented, periodically tested manual process for critical services.</p>
+                </div>`
+            },
+            {
+                title: 'Fourth-Party Risk: Foundation Model Supply Chains',
+                content: `<p>Many AI products are built on a foundation model supplied by a different company. The agency contracts with the application vendor, but critical behavior depends on a "fourth party" it has no direct relationship with.</p>
+
+                <h3>What This Means in Practice</h3>
+                <ul>
+                    <li>The underlying model can change, be deprecated, or have its terms altered by the foundation model provider - affecting your system without any action by your vendor.</li>
+                    <li>Data you send to your vendor may flow onward to the model provider for processing.</li>
+                    <li>Documentation about the model's training and limitations sits with the model provider.</li>
+                </ul>
+
+                <h3>Managing It</h3>
+                <ul>
+                    <li><strong>Require disclosure</strong> of which foundation models are used, by whom they are provided, and where data is processed.</li>
+                    <li><strong>Flow-down obligations:</strong> require your vendor to impose equivalent data protection, security, and no-training terms on its own suppliers.</li>
+                    <li><strong>Use the GPAI documentation duty:</strong> under EU AI Act Article 53, GPAI model providers must make documentation available to downstream providers integrating their models - ask your vendor for it.</li>
+                    <li><strong>Map to frameworks:</strong> NIST AI RMF GOVERN 6, MAP 4, and MANAGE 3, and ISO/IEC 42001 Annex A.10, all address third-party and supply-chain risk.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Ask the Question Directly</div>
+                    <p>"Which foundation model does your product use, who provides it, where is our data processed, and what happens to our service if that model is changed or withdrawn?" A vendor unable to answer clearly has not managed its own supply-chain risk - and therefore cannot manage yours.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -2702,6 +2790,35 @@ const COURSE_4_CONTENT = {
                     type: 'free-text',
                     question: 'A vendor\'s AI product looks excellent in the demo, but they decline to share any information about their training data or allow any independent audit. What would you recommend, and why?',
                     sampleAnswer: 'I would treat this as a significant red flag that should weigh heavily against selecting this vendor, regardless of demo performance. Without visibility into training data and independent audit rights, the agency cannot conduct its own risk or fairness assessments, cannot meet its own regulatory documentation obligations, and has no way to verify vendor claims about performance. I would push to make documentation and audit rights a contractual requirement before proceeding, and if the vendor still refuses, recommend evaluating alternative vendors willing to provide these protections.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'What are the EU Model Contractual Clauses for AI (MCC-AI)?',
+                    options: [
+                        'A binding regulation replacing the AI Act',
+                        'Ready-made contract clauses, in high-risk and non-high-risk versions, that public buyers can attach to AI contracts',
+                        'A certification scheme for vendors',
+                        'Clauses usable only by EU institutions'
+                    ],
+                    correct: 1,
+                    explanation: 'The MCC-AI are template clauses for public procurement of AI, updated in 2025 to align with the AI Act. They are voluntary and can be adapted by buyers anywhere.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which tender design choice best ensures a vendor\'s accuracy claims will hold for your population?',
+                    options: [
+                        'Accepting the vendor\'s published benchmark results',
+                        'A proof of concept run on the agency\'s own data, with appropriate safeguards',
+                        'Choosing the lowest-priced bid',
+                        'Requiring the vendor to sign a statement of accuracy'
+                    ],
+                    correct: 1,
+                    explanation: 'Performance on a vendor\'s benchmark may not transfer to your population; testing on representative agency data during the tender is the most reliable evidence.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Your vendor\'s chatbot is built on a foundation model from another company. Identify two risks this creates and a contractual or procedural control for each.',
+                    sampleAnswer: '1) The foundation model provider may change or withdraw the model, altering the chatbot\'s behavior without warning. Control: require disclosure of the underlying model and advance notice of model changes, plus regression testing after any change. 2) Agency data may flow to the foundation model provider and be retained or used for training. Control: require flow-down of data protection and no-training terms to all sub-suppliers, with disclosure of where data is processed.'
                 }
             ]
         }
@@ -2822,6 +2939,88 @@ const COURSE_4_CONTENT = {
                     <div class="info-box-title">Good Design Example</div>
                     <p><strong>Benefits Review Interface:</strong> Shows applicant's full case file first. Human makes preliminary decision. Then shows AI recommendation with explanation. Human confirms or overrides, documenting reasoning. Override patterns are analyzed monthly.</p>
                 </div>`
+            },
+            {
+                title: 'EU AI Act Article 14: Human Oversight in Detail',
+                content: `<p>Article 14 is the most detailed legal specification of human oversight anywhere, and a useful design brief even outside the EU. High-risk AI systems must be designed so that they can be effectively overseen by natural persons, with oversight measures <strong>commensurate with the risks, level of autonomy, and context of use</strong>.</p>
+
+                <h3>What Overseers Must Be Enabled To Do (Article 14(4))</h3>
+                <p>As appropriate and proportionate, the people assigned to oversight must be able to:</p>
+                <ol>
+                    <li><strong>Understand</strong> the system's relevant capacities and limitations and properly monitor its operation, including detecting and addressing anomalies, dysfunctions, and unexpected performance;</li>
+                    <li><strong>Remain aware</strong> of the possible tendency to automatically rely or over-rely on the output (automation bias), especially for systems providing information or recommendations for decisions;</li>
+                    <li><strong>Correctly interpret</strong> the system's output, taking into account available interpretation tools and methods;</li>
+                    <li><strong>Decide</strong>, in any particular situation, not to use the system or to otherwise disregard, override, or reverse its output; and</li>
+                    <li><strong>Intervene</strong> in the operation of the system or interrupt it through a "stop" button or similar procedure that allows it to come to a halt in a safe state.</li>
+                </ol>
+
+                <h3>The Two-Person Rule for Remote Biometric Identification (Article 14(5))</h3>
+                <p>For remote biometric identification systems, no action or decision may be taken on the basis of an identification unless it has been separately verified and confirmed by <strong>at least two natural persons</strong> with the necessary competence, training, and authority - subject to limited exceptions in law enforcement, migration, border control, or asylum where national or EU law considers this disproportionate.</p>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Shared Responsibility</div>
+                    <p>Providers must build oversight capability into the system (Article 14), and deployers must assign oversight to people with the competence, training, authority, and support to exercise it (Article 26(2)). A well-designed "override" button is worthless if the staff using it lack the authority or time to press it.</p>
+                </div>`
+            },
+            {
+                title: 'What the Research Says About Automation Bias',
+                content: `<p>Decades of research in aviation, medicine, and other safety-critical domains show that humans supervising automated systems behave in predictable ways that oversight design must account for.</p>
+
+                <h3>Key Findings</h3>
+                <ul>
+                    <li><strong>Commission and omission errors:</strong> People both follow incorrect automated advice (commission) and fail to notice problems the automation did not flag (omission). A widely cited review by Parasuraman and Manzey (2010) found that automation bias affects both novices and experts and is not eliminated simply by training.</li>
+                    <li><strong>Higher reliability can increase complacency:</strong> The more reliable a system usually is, the less carefully people check it - so its rare errors are more likely to pass unnoticed.</li>
+                    <li><strong>Workload amplifies over-reliance:</strong> Under time pressure, people defer to automated recommendations more.</li>
+                    <li><strong>The opposite failure exists too:</strong> "Algorithm aversion" describes people distrusting and ignoring a system after seeing it err, even when it outperforms them overall. Good oversight calibrates trust; it doesn't simply maximize skepticism.</li>
+                </ul>
+
+                <h3>The "Moral Crumple Zone"</h3>
+                <p>Researcher Madeleine Clare Elish described how, in automated systems, responsibility for failures tends to collapse onto the nearest human operator - like a car's crumple zone absorbing impact - even when that person had little real ability to control the outcome. Oversight designs that place a human "in the loop" without genuine information, time, or authority risk creating exactly this: someone to blame rather than someone able to prevent harm.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Design Implication</div>
+                    <p>A human reviewer is a safeguard only if the conditions for meaningful review exist. Before claiming human oversight as a mitigation in a risk assessment, verify that reviewers have the information, time, training, and authority the task demands.</p>
+                </div>`
+            },
+            {
+                title: 'Staffing, Training, and Workload for Real Oversight',
+                content: `<p>Oversight fails most often not through bad interface design but through operational pressure: too many cases, too little time, and incentives that reward speed over scrutiny.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Factor</th><th>Good Practice</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Workload</td><td>Set case volumes that allow genuine review, measured against the time a careful assessment actually takes; avoid quotas that make override effectively impossible</td></tr>
+                        <tr><td>Training</td><td>Train reviewers on the system's limitations, typical error patterns, and automation bias specifically - not just on how to use the interface</td></tr>
+                        <tr><td>Authority</td><td>Give reviewers clear, documented authority to override, with no penalty for justified disagreement with the system</td></tr>
+                        <tr><td>Escalation</td><td>Provide a quick route to escalate uncertain or unusual cases to senior staff</td></tr>
+                        <tr><td>Feedback</td><td>Tell reviewers what happened to cases they reviewed (for example, appeal outcomes) so they learn where the system and their own judgment were right or wrong</td></tr>
+                        <tr><td>Calibration</td><td>Run periodic exercises where reviewers assess the same cases and compare results, to surface inconsistency</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box example">
+                    <div class="info-box-title">Warning Sign</div>
+                    <p>If reviewers are measured primarily on throughput, and overriding a recommendation takes three times longer than accepting it because of extra documentation, the system is designed to produce rubber-stamping - whatever the policy says.</p>
+                </div>`
+            },
+            {
+                title: 'Measuring Whether Oversight Actually Works',
+                content: `<p>Oversight is a control, and controls should be tested. Several metrics indicate whether human review is genuine.</p>
+
+                <ul>
+                    <li><strong>Override rate:</strong> Near-zero overrides over a long period may indicate rubber-stamping rather than a perfect system. Very high override rates may indicate a poor model. Track trends by case type and reviewer.</li>
+                    <li><strong>Time on decision:</strong> Review times far shorter than a careful assessment requires suggest superficial review.</li>
+                    <li><strong>Override quality:</strong> When reviewers override, are they more often right than the system? Appeal outcomes and quality audits answer this.</li>
+                    <li><strong>Reviewer consistency:</strong> Do different reviewers reach similar decisions on similar cases?</li>
+                    <li><strong>Seeded test cases:</strong> Some organizations insert known cases with deliberately incorrect recommendations into the review queue to test vigilance. If used, this must be transparent to staff as a quality practice and handled so no real person is affected.</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Report It Upward</div>
+                    <p>Include oversight effectiveness metrics in regular governance reporting (see Course 5). Boards should know not only how a system performs, but whether the human safeguards around it are working.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -2842,6 +3041,35 @@ const COURSE_4_CONTENT = {
                     type: 'free-text',
                     question: 'Describe two interface design choices that could help counter automation bias in a benefits eligibility system.',
                     sampleAnswer: '1) Have the reviewer make a preliminary eligibility determination based on the application before showing the AI recommendation - this forces independent judgment rather than just confirming AI output. 2) Display not just the AI recommendation but also the top factors arguing against that recommendation, forcing reviewers to consider counter-evidence rather than just confirming the suggested decision.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under EU AI Act Article 14(5), what is required before acting on an identification made by a remote biometric identification system (outside the limited exceptions)?',
+                    options: [
+                        'Approval by the system provider',
+                        'Separate verification and confirmation by at least two competent natural persons',
+                        'A court order in every case',
+                        'Nothing beyond the system\'s own confidence score'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 14(5) requires verification by at least two natural persons with the necessary competence, training, and authority, subject to narrow exceptions.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'What does the "moral crumple zone" concept describe?',
+                    options: [
+                        'A safe testing environment for AI',
+                        'Responsibility for automated-system failures collapsing onto the nearest human operator, even when they had little real control',
+                        'A legal exemption for AI vendors',
+                        'The point at which a model stops learning'
+                    ],
+                    correct: 1,
+                    explanation: 'Elish\'s concept warns that placing a human in the loop without genuine control can create someone to blame rather than a real safeguard.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Over twelve months, reviewers overrode an AI fraud-flagging system in only 0.2% of cases, spending an average of 40 seconds per case. What might this indicate, and what would you investigate?',
+                    sampleAnswer: 'An extremely low override rate combined with very short review times suggests reviewers may be rubber-stamping recommendations rather than exercising genuine judgment - possibly due to automation bias, workload pressure, or incentives favoring throughput. I would compare review time with the time a careful assessment requires, check workload and performance targets, examine whether overriding is harder than accepting, review appeal outcomes for flagged cases, and consider transparent seeded test cases to measure vigilance. If review is not meaningful, the system may in practice be making solely automated decisions, with legal implications under GDPR Article 22.'
                 }
             ]
         }
@@ -2906,6 +3134,98 @@ const COURSE_4_CONTENT = {
                     <div class="info-box-title">Common Failure Mode</div>
                     <p>Many organizations build monitoring dashboards that nobody is accountable for actually watching. A dashboard without a named owner, a review cadence, and an escalation process is not a monitoring program - it's a screen that data flows past unnoticed.</p>
                 </div>`
+            },
+            {
+                title: 'Detecting Drift: Statistical Methods Explained',
+                content: `<p>Governance professionals don't need to compute drift statistics themselves, but they should understand what the numbers on a monitoring dashboard mean and what thresholds trigger action.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Method</th><th>What It Measures</th><th>How It's Read</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Population Stability Index (PSI)</strong></td><td>How much the distribution of a variable or score has shifted from a baseline</td><td>A common industry rule of thumb: below 0.1 little change; 0.1-0.25 moderate change worth investigating; above 0.25 significant shift requiring action</td></tr>
+                        <tr><td><strong>Kolmogorov-Smirnov test</strong></td><td>Whether two samples plausibly come from the same distribution</td><td>A small p-value suggests the live data differs from the training data</td></tr>
+                        <tr><td><strong>Jensen-Shannon / KL divergence</strong></td><td>Distance between two probability distributions</td><td>Higher values indicate greater divergence; thresholds are set per system</td></tr>
+                        <tr><td><strong>Performance metrics on labeled samples</strong></td><td>Actual accuracy, precision, recall, and subgroup error rates</td><td>The most direct signal, but depends on obtaining true outcomes</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>The Label Delay Problem</h3>
+                <p>For many government decisions, the true outcome is only known much later - whether a flagged claim was really fraudulent may take months of investigation. Until then, accuracy can't be measured directly. Monitoring programs therefore combine <strong>leading indicators</strong> (input drift, score distribution shifts, override rates) with <strong>lagging indicators</strong> (measured accuracy once outcomes are known).</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Thresholds Are Governance Decisions</div>
+                    <p>Rule-of-thumb thresholds like PSI 0.25 are starting points, not standards. The level of drift that should trigger action depends on the consequences of errors for the people affected - a decision for system owners and governance, documented in advance.</p>
+                </div>`
+            },
+            {
+                title: 'Monitoring Generative AI Systems',
+                content: `<p>Generative AI - chatbots, drafting assistants, summarization tools - requires different monitoring, because outputs are open-ended text rather than a single score that can be compared to a known outcome.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>What to Monitor</th><th>How</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Factual accuracy ("hallucination")</td><td>Regular human review of a random sample of outputs against source material; checks that cited sources exist and support the claims</td></tr>
+                        <tr><td>Harmful or inappropriate content</td><td>Automated content classifiers plus human review of flagged cases</td></tr>
+                        <tr><td>Attempted misuse</td><td>Detection and logging of jailbreak and prompt injection attempts</td></tr>
+                        <tr><td>Scope adherence</td><td>Whether the system stays within its intended purpose (e.g., a benefits chatbot giving legal or medical advice)</td></tr>
+                        <tr><td>User feedback</td><td>Ratings and complaints, analyzed for patterns</td></tr>
+                        <tr><td>Disparities</td><td>Quality differences across languages, dialects, or user groups</td></tr>
+                        <tr><td>Cost and latency</td><td>Usage-based costs can rise sharply; slow responses degrade service</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Caution With "AI Judging AI"</div>
+                    <p>Using one language model to grade another's outputs scales review cheaply, but the grading model has its own errors and biases. Treat automated grading as triage that prioritizes what humans review, and periodically check it against human judgment - not as a replacement for human evaluation.</p>
+                </div>`
+            },
+            {
+                title: 'Monitoring Obligations in Law and Standards',
+                content: `<p>Monitoring is increasingly a formal obligation rather than an optional good practice.</p>
+
+                <ul>
+                    <li><strong>EU AI Act Article 72:</strong> providers of high-risk systems must run a documented post-market monitoring system based on a post-market monitoring plan, actively collecting and analyzing performance data throughout the system's lifetime.</li>
+                    <li><strong>EU AI Act Article 26(5):</strong> deployers must monitor the operation of high-risk systems on the basis of the instructions for use, inform the provider of risks, suspend use where necessary, and report serious incidents.</li>
+                    <li><strong>NIST AI RMF MEASURE 3 and MANAGE 4:</strong> mechanisms for tracking identified risks over time, and documented, regularly monitored risk treatments and response plans.</li>
+                    <li><strong>ISO/IEC 42001 Clause 9.1:</strong> the organization must determine what needs to be monitored and measured, the methods, when monitoring is performed, and when results are analyzed and evaluated.</li>
+                    <li><strong>OMB M-25-21 (US federal agencies):</strong> ongoing monitoring is one of the minimum practices for high-impact AI.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Divide Responsibilities Explicitly</div>
+                    <p>For vendor-supplied systems, the provider monitors across all its customers while the deployer monitors its own use. Agree in the contract what data flows in each direction - for example, the deployer reporting anomalies and the provider sharing performance trends - so nothing falls between the two.</p>
+                </div>`
+            },
+            {
+                title: 'Model Retirement and Decommissioning',
+                content: `<p>Every AI system eventually reaches the end of its life. Retirement is a lifecycle stage that governance frameworks - including ISO/IEC 42001's life-cycle controls - expect organizations to plan for.</p>
+
+                <h3>Triggers for Retirement</h3>
+                <ul>
+                    <li>Performance has degraded beyond what retraining can fix</li>
+                    <li>The underlying policy or legal basis has changed</li>
+                    <li>A better or safer alternative is available</li>
+                    <li>The vendor withdraws support or the underlying model is deprecated</li>
+                    <li>Risks identified through monitoring or incidents cannot be adequately mitigated</li>
+                </ul>
+
+                <h3>A Retirement Checklist</h3>
+                <ol>
+                    <li>Plan the transition to the replacement or manual process, and test it before switching off</li>
+                    <li>Communicate the change to staff and, where relevant, to affected members of the public</li>
+                    <li>Decide which data, logs, and model artifacts must be retained - for example, the technical documentation retention required of providers under EU AI Act Article 18, and records needed for pending appeals</li>
+                    <li>Securely delete data and models that no longer need to be kept, consistent with data protection retention rules</li>
+                    <li>Update the AI inventory and close out risk register entries</li>
+                </ol>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Don't Lose the Ability to Explain Past Decisions</div>
+                    <p>People affected by decisions made while a system was live may appeal long after it is retired. Keep enough documentation, logs, and model version information to explain and review past decisions for as long as challenges remain possible.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -2928,6 +3248,35 @@ const COURSE_4_CONTENT = {
                     options: ['Server uptime', 'Human override rate trends', 'Number of code deployments', 'Marketing spend'],
                     correct: 1,
                     explanation: 'A rising rate of human reviewers overriding AI recommendations for a specific case type is often an early, practical signal of declining model quality, well before quarterly accuracy reports would reveal it.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'A monitoring dashboard shows a Population Stability Index of 0.31 for the model\'s main input variable. Under the common rule of thumb, this indicates:',
+                    options: [
+                        'No meaningful change',
+                        'A significant shift from the baseline that warrants action',
+                        'That the model is perfectly accurate',
+                        'That the model has been hacked'
+                    ],
+                    correct: 1,
+                    explanation: 'Values above about 0.25 are conventionally treated as a significant distribution shift. The actual action threshold should be set by governance according to the impact of errors.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Why do monitoring programs combine leading indicators (like input drift) with lagging indicators (like measured accuracy)?',
+                    options: [
+                        'Because regulators require exactly two indicators',
+                        'Because true outcomes are often known only much later, so early warning signals are needed in the meantime',
+                        'Because lagging indicators are always wrong',
+                        'Because leading indicators measure accuracy directly'
+                    ],
+                    correct: 1,
+                    explanation: 'The label delay problem means accuracy may not be measurable for months; leading indicators give earlier warning of likely problems.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Your agency plans to use one language model to automatically grade the accuracy of a citizen-facing chatbot\'s answers, and to stop human review. What would you advise?',
+                    sampleAnswer: 'Automated grading is useful for scaling review and prioritizing which outputs humans look at, but the grading model has its own errors and biases and can miss the same kinds of mistakes as the system it grades. I would advise keeping regular human review of a random sample of answers, using the automated grader for triage, periodically comparing the grader\'s judgments with human assessments to measure its reliability, and continuing to track complaints and feedback - rather than removing human review entirely.'
                 }
             ]
         }
@@ -2994,6 +3343,101 @@ const COURSE_4_CONTENT = {
                     <div class="info-box-title">Case in Point</div>
                     <p>An agency discovers that a benefits eligibility model incorrectly denied a subset of applications for three months due to an unnoticed data pipeline error. Full remediation means: identifying every affected application (not just those appealed), reprocessing them, proactively notifying affected citizens, assessing whether this meets any regulatory incident-reporting threshold, and updating monitoring to catch this failure mode earlier next time.</p>
                 </div>`
+            },
+            {
+                title: 'Shared Definitions and Learning From Others\' Incidents',
+                content: `<p>Effective incident management starts with shared vocabulary. The OECD has published internationally agreed definitions that are increasingly used in policy and reporting frameworks:</p>
+                <ul>
+                    <li><strong>AI incident:</strong> an event where the development, use, or malfunction of one or more AI systems directly or indirectly leads to actual harm - including injury to health, disruption of critical infrastructure, violations of human rights or legal obligations, or harm to property, communities, or the environment.</li>
+                    <li><strong>AI hazard:</strong> an event where the development, use, or malfunction of AI systems <em>could plausibly</em> lead to an AI incident - a "near miss" or latent risk.</li>
+                </ul>
+
+                <h3>Incident Repositories</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Resource</th><th>What It Offers</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>AI Incident Database (AIID)</strong></td><td>A public, crowd-sourced database of thousands of documented AI harms, searchable by sector, technology, and harm type</td></tr>
+                        <tr><td><strong>OECD AI Incidents and Hazards Monitor (AIM)</strong></td><td>Tracks AI incidents reported in global news media, supporting trend analysis; the OECD has also proposed a common reporting framework so incidents are recorded consistently across jurisdictions</td></tr>
+                        <tr><td><strong>Sector-specific reporting</strong></td><td>Existing channels such as medical device adverse-event reporting, which increasingly capture AI-related failures</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Pre-Mortem Using Others' Failures</div>
+                    <p>Before deploying a new system, search incident databases for failures of similar systems in similar contexts. The most valuable risk assessments are informed by what has actually gone wrong elsewhere - not only by what the project team can imagine.</p>
+                </div>`
+            },
+            {
+                title: 'Severity Classification and Triage',
+                content: `<p>Not every AI problem is a crisis, and treating every glitch as one exhausts response capacity. A predefined severity scheme enables fast, consistent triage.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Severity</th><th>Typical Criteria</th><th>Example Response</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Critical</strong></td><td>Death or serious harm; serious disruption of critical infrastructure; large-scale rights violations; likely to meet a legal serious-incident threshold</td><td>Immediate containment (suspend or revert); executive notification; regulatory reporting clock starts</td></tr>
+                        <tr><td><strong>High</strong></td><td>Significant harm to individuals (e.g., wrongful denials of essential services); discriminatory pattern; personal data breach</td><td>Containment within hours; legal and data protection review; plan to identify all affected people</td></tr>
+                        <tr><td><strong>Medium</strong></td><td>Degraded performance or limited harm that is reversible and contained</td><td>Investigation and fix within days; increased monitoring</td></tr>
+                        <tr><td><strong>Low</strong></td><td>Minor issues with no meaningful harm</td><td>Log, fix in the normal change process, track for patterns</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Factors in Severity Assessment</h3>
+                <ul>
+                    <li><strong>Impact:</strong> how serious is the harm to each affected person?</li>
+                    <li><strong>Scope:</strong> how many people, over what period?</li>
+                    <li><strong>Reversibility:</strong> can the harm be undone?</li>
+                    <li><strong>Vulnerability:</strong> are affected people in vulnerable situations?</li>
+                    <li><strong>Ongoing exposure:</strong> is harm still occurring while the system runs?</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">When in Doubt, Escalate</div>
+                    <p>Early in an incident, scope is usually unknown and tends to grow. Classify at the higher plausible level and downgrade once the facts are clear - not the reverse, which risks missing legal reporting deadlines.</p>
+                </div>`
+            },
+            {
+                title: 'Overlapping Notification Duties',
+                content: `<p>A single AI incident can trigger several different legal notification obligations, each with its own recipient, threshold, and deadline. Mapping them in advance is essential.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Obligation</th><th>Trigger</th><th>Deadline</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>EU AI Act Article 73 (serious incident, by provider)</td><td>Serious incident involving a high-risk AI system</td><td>2, 10, or 15 days depending on the type of incident (see Course 3, Module 3.1)</td></tr>
+                        <tr><td>EU AI Act Article 26(5) (deployer)</td><td>Deployer identifies a serious incident or risk</td><td>Immediately inform the provider, and authorities as required</td></tr>
+                        <tr><td>GDPR Article 33 (to supervisory authority)</td><td>Personal data breach - for example, an AI assistant disclosing one person's data to another</td><td>Without undue delay and, where feasible, within <strong>72 hours</strong> of becoming aware, unless the breach is unlikely to result in risk</td></tr>
+                        <tr><td>GDPR Article 34 (to individuals)</td><td>Personal data breach likely to result in high risk to individuals</td><td>Without undue delay</td></tr>
+                        <tr><td>Sectoral and cybersecurity rules</td><td>For example, NIS2 incident reporting for essential and important entities in the EU</td><td>Per the relevant regime</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">The 72-Hour Clock Is Often the First to Expire</div>
+                    <p>AI incidents involving personal data - prompt injection that leaks records, a chatbot revealing case details, training data extraction - are personal data breaches as well as AI incidents. The GDPR 72-hour deadline will frequently fall before the AI Act deadlines, so data protection officers must be part of the AI incident response team from the first hour.</p>
+                </div>`
+            },
+            {
+                title: 'Blameless Post-Incident Review',
+                content: `<p>The "Learn" phase is where incident response pays off - but only if people speak honestly about what happened. Blameless review, adopted from aviation safety and site reliability engineering, focuses on systems and conditions rather than individual fault.</p>
+
+                <h3>A Structured Review</h3>
+                <ol>
+                    <li><strong>Timeline:</strong> reconstruct what happened, when, and who knew what, from logs and interviews.</li>
+                    <li><strong>Contributing factors:</strong> examine technical (model, data, integration), process (testing, monitoring, change control), and human factors (workload, training, incentives) - incidents rarely have a single cause.</li>
+                    <li><strong>Detection analysis:</strong> why wasn't this caught earlier, and what signal could have caught it?</li>
+                    <li><strong>Corrective actions:</strong> specific, owned, time-bound actions - tracked to completion, not just recorded.</li>
+                    <li><strong>Sharing:</strong> communicate lessons across the organization and, where appropriate, contribute to incident databases.</li>
+                </ol>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Blameless Is Not Accountability-Free</div>
+                    <p>Blameless review does not excuse negligence or misconduct. It recognizes that most failures arise from conditions that made errors likely - unrealistic workloads, missing monitoring, unclear ownership - and that fixing those conditions prevents recurrence far more reliably than disciplining the person who happened to be on duty (recall the "moral crumple zone" in Module 4.2).</p>
+                </div>`
             }
         ],
         assessment: {
@@ -3014,6 +3458,35 @@ const COURSE_4_CONTENT = {
                     type: 'free-text',
                     question: 'Why is it important to identify all individuals plausibly affected by an AI incident, not just those who filed a complaint?',
                     sampleAnswer: 'Many people affected by an AI error never realize the AI system was the cause, or don\'t know how to file a complaint, or may face barriers (language, digital access, awareness of appeal rights) that prevent them from complaining even if they suspect something is wrong. Limiting remediation to complainants only would leave many affected individuals without redress and would understate the true scope and severity of the incident, undermining both fairness and any regulatory obligation to assess and report the incident\'s actual scope.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under the OECD definitions, what distinguishes an "AI hazard" from an "AI incident"?',
+                    options: [
+                        'Hazards involve hardware; incidents involve software',
+                        'An incident involves actual harm; a hazard is an event that could plausibly lead to harm',
+                        'Hazards are always more serious than incidents',
+                        'There is no difference'
+                    ],
+                    correct: 1,
+                    explanation: 'The OECD defines an AI incident by actual harm and an AI hazard as an event that could plausibly lead to an incident - effectively a near miss or latent risk.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An internal AI assistant reveals one citizen\'s case details to another member of the public. Which deadline is likely to expire first?',
+                    options: [
+                        'The GDPR Article 33 notification to the supervisory authority, generally within 72 hours',
+                        'A 30-day internal review deadline',
+                        'An annual audit',
+                        'None - this is not reportable'
+                    ],
+                    correct: 0,
+                    explanation: 'This is a personal data breach as well as an AI incident; GDPR requires notification to the supervisory authority without undue delay and where feasible within 72 hours, unless the breach is unlikely to result in risk.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'After an AI incident, a manager proposes disciplining the caseworker who approved the affected decisions. Using the concept of blameless review, how would you respond?',
+                    sampleAnswer: 'I would recommend a blameless review first, focused on the conditions that made the error likely: whether the caseworker had the information, time, training, and authority to catch the problem, what their workload and performance targets were, whether monitoring should have detected the issue, and whether the system was presented in a way that encouraged over-reliance. Most incidents arise from these systemic factors; disciplining the person on duty risks creating a "moral crumple zone" while leaving the real causes in place. Blameless review does not excuse genuine negligence or misconduct, but those conclusions should follow evidence rather than precede it.'
                 }
             ]
         }
@@ -3075,6 +3548,83 @@ const COURSE_4_CONTENT = {
                     <div class="info-box-title">Case in Point</div>
                     <p>An agency using a vendor's document-classification API notices a shift in classification patterns following an unannounced vendor model update. Because the agency maintained its own regression test set, it detected the shift within days rather than months, and had contractual grounds (from Module 4.1's change-notification clause) to require the vendor to investigate and remediate.</p>
                 </div>`
+            },
+            {
+                title: '"Substantial Modification" and Predetermined Change Plans',
+                content: `<p>Regulators recognize that AI systems change, and have created specific concepts for deciding when a change is significant enough to require fresh regulatory review.</p>
+
+                <h3>EU AI Act: Substantial Modification</h3>
+                <p>Article 3(23) defines a <strong>substantial modification</strong> as a change to an AI system after it is placed on the market or put into service that was not foreseen or planned in the provider's initial conformity assessment and that affects the system's compliance with the high-risk requirements, or modifies its intended purpose. Consequences:</p>
+                <ul>
+                    <li>A substantially modified high-risk system must undergo a <strong>new conformity assessment</strong> (Article 43(4)).</li>
+                    <li>A deployer or other party who makes a substantial modification can <strong>become the provider</strong>, with full provider obligations (Article 25 - see Course 3, Module 3.1).</li>
+                    <li>However, changes to a system that continues to learn after deployment are <strong>not</strong> substantial modifications if they were <strong>pre-determined by the provider</strong> at the initial conformity assessment and documented in the technical documentation.</li>
+                </ul>
+
+                <h3>A Parallel: FDA Predetermined Change Control Plans</h3>
+                <p>In the US, the Food and Drug Administration finalized guidance in December 2024 allowing manufacturers of AI-enabled medical device software to submit a <strong>Predetermined Change Control Plan (PCCP)</strong>: a description of planned modifications, the methodology for developing and validating them, and an assessment of their impact. Changes made within an authorized PCCP do not require a new marketing submission.</p>
+
+                <div class="info-box important">
+                    <div class="info-box-title">The Shared Principle</div>
+                    <p>Both regimes reward planning: changes that are anticipated, bounded, and governed by a documented validation method up front can proceed efficiently; unplanned changes trigger fresh review. Agencies can apply the same idea internally by pre-approving categories of change - for example, routine retraining on new data within defined performance and fairness bounds - while requiring full review for anything outside them.</p>
+                </div>`
+            },
+            {
+                title: 'MLOps Controls That Make Change Governable',
+                content: `<p>Change management depends on technical infrastructure that records exactly what changed and allows reversal. "MLOps" (machine learning operations) practices provide this.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Control</th><th>Governance Value</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Model registry</strong></td><td>A single record of every model version, its status (development, approved, production, retired), and its approval history</td></tr>
+                        <tr><td><strong>Versioning of data, code, and configuration</strong></td><td>Ability to reproduce exactly which data and settings produced a given model - essential for investigating incidents and answering appeals</td></tr>
+                        <tr><td><strong>Lineage tracking</strong></td><td>Traceability from a production prediction back to the model version and training data behind it</td></tr>
+                        <tr><td><strong>Automated evaluation gates</strong></td><td>Deployment pipelines that block promotion unless accuracy, subgroup fairness, and regression tests meet predefined thresholds</td></tr>
+                        <tr><td><strong>Approval workflow</strong></td><td>Required human sign-off, recorded in the registry, before production deployment</td></tr>
+                        <tr><td><strong>Rollback capability</strong></td><td>Ability to revert quickly to the last approved version if problems emerge</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Governance Asks, Engineering Answers</div>
+                    <p>You don't need to choose MLOps tools. Ask the technical team: "For any production decision, can we identify the exact model version and training data used? Can a model reach production without passing the agreed fairness tests? How fast can we roll back?" Clear answers indicate change is governable; vague answers indicate risk.</p>
+                </div>`
+            },
+            {
+                title: 'Designing the Change Approval Process',
+                content: `<p>A proportionate change approval process routes each change to the right level of scrutiny without creating bottlenecks for routine updates.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Change Category</th><th>Example</th><th>Approver</th><th>Evidence Required</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pre-approved routine</td><td>Scheduled retraining within predefined bounds</td><td>System owner</td><td>Automated gate results within bounds</td></tr>
+                        <tr><td>Standard</td><td>Threshold adjustment; new feature</td><td>System owner plus risk/compliance review</td><td>Re-validation report, including fairness and downstream impact</td></tr>
+                        <tr><td>Major</td><td>New model architecture; new use or population</td><td>AI governance board</td><td>Updated risk assessment, DPIA/FRIA review, full validation</td></tr>
+                        <tr><td>Emergency</td><td>Rollback or suspension after an incident</td><td>Designated on-call authority</td><td>Retrospective review within an agreed period</td></tr>
+                    </tbody>
+                </table>
+
+                <p>Every change record should state what changed, why, who approved it, which tests were run and their results, and the rollback plan. These records become the "description of relevant changes" that technical documentation must contain (EU AI Act Annex IV) and evidence for ISO/IEC 42001's planning-of-changes and life-cycle controls.</p>`
+            },
+            {
+                title: 'Generative AI: Configuration Is Change',
+                content: `<p>With generative AI systems, behavior can change substantially without anyone retraining a model. These configuration elements should be under the same change control as code:</p>
+                <ul>
+                    <li><strong>System prompts and instructions:</strong> a one-sentence edit to a chatbot's instructions can alter tone, scope, refusal behavior, and accuracy.</li>
+                    <li><strong>Retrieval sources:</strong> adding, removing, or updating documents in a retrieval-augmented system changes what answers the system can give and how accurate they are.</li>
+                    <li><strong>Tool and permission settings:</strong> granting an assistant or agent access to a new system or action materially changes its risk profile (see Module 3.4 on agentic AI).</li>
+                    <li><strong>Underlying model version:</strong> switching to a newer model from the same provider can change behavior in ways that don't show up in general benchmarks.</li>
+                    <li><strong>Safety filters and parameters:</strong> changes to content filters or generation settings affect what the system will produce.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Build an Evaluation Set Before Launch</div>
+                    <p>Maintain a fixed set of representative prompts - including difficult, adversarial, and out-of-scope ones - with expected or acceptable responses. Re-run it after every configuration change, and require review when results change. Without this, prompt tweaks made to fix one problem can silently create others.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -3095,6 +3645,35 @@ const COURSE_4_CONTENT = {
                     type: 'free-text',
                     question: 'What is the value of maintaining a fixed, organization-specific regression test set for an AI system?',
                     sampleAnswer: 'A fixed regression test set - representative cases with known correct outcomes specific to your actual use case - lets you quickly detect behavioral changes in a model regardless of what triggered them, whether an internal retrain, a threshold change, or an unannounced vendor-side update. Without it, an organization has to rely on vendor assurances or wait for problems to surface through complaints or monitoring alerts, both of which are slower and less reliable than proactively re-running a known test set after any change.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under the EU AI Act, which change to a continuously learning high-risk system is NOT a substantial modification?',
+                    options: [
+                        'Any change made after deployment',
+                        'A change pre-determined by the provider at the initial conformity assessment and documented in the technical documentation',
+                        'A change to the system\'s intended purpose',
+                        'An unplanned change affecting compliance with the high-risk requirements'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 43(4) provides that pre-determined, documented changes to systems that continue to learn are not substantial modifications; unplanned changes affecting compliance or intended purpose are.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'A team edits the system prompt of a public-facing chatbot to make it more concise. Under good change management for generative AI, this should be:',
+                    options: [
+                        'Exempt from change control because no code changed',
+                        'Treated as a change, with the evaluation set re-run and results reviewed before release',
+                        'Approved only by the vendor',
+                        'Applied directly in production and monitored afterward'
+                    ],
+                    correct: 1,
+                    explanation: 'System prompts are configuration that can significantly alter behavior, so edits should go through change control with evaluation before release.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Design a simple, proportionate change approval scheme for an AI eligibility system, explaining which changes require which level of approval.',
+                    sampleAnswer: 'Pre-approved routine changes, such as scheduled retraining on new data, can be approved by the system owner if automated gates confirm accuracy and subgroup fairness remain within predefined bounds. Standard changes, such as adjusting the decision threshold or adding a feature, need system-owner approval plus risk and compliance review supported by a re-validation report. Major changes, such as a new model architecture or extending the system to a new population, go to the AI governance board with an updated risk assessment, DPIA/FRIA review, and full validation. Emergency changes like rollback after an incident can be made by an on-call authority, with retrospective review. Every change is recorded with rationale, approver, test results, and a rollback plan.'
                 }
             ]
         }
@@ -3120,6 +3699,30 @@ const COURSE_4_CONTENT = {
                 <ul>
                     <li><strong>Course 5:</strong> Strategic Leadership & Governance - building the organizational structures that sustain these operational practices over time</li>
                 </ul>`
+            },
+            {
+                title: 'Capstone Tool: An Operational Governance Runbook',
+                content: `<p>This runbook consolidates the course into lifecycle stages. Adapt it as the operating procedure for any consequential AI system your agency acquires or runs.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Stage</th><th>Key Activities</th><th>Authority / Reference</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Acquire</strong></td><td>Outcome-based tender; governance criteria weighted in evaluation; proof of concept on agency data; documentation, audit, change-notification, data, no-training, and exit clauses; foundation model disclosure and flow-down terms</td><td>EU MCC-AI; OMB M-25-22; NIST GOVERN 6, MANAGE 3; ISO/IEC 42001 A.10</td></tr>
+                        <tr><td><strong>Prepare</strong></td><td>Assign and train oversight staff; set realistic workloads; design the review interface against automation bias; give documented override authority</td><td>EU AI Act Arts. 14, 26(2)</td></tr>
+                        <tr><td><strong>Launch</strong></td><td>Confirm logging and retention; inform affected persons; register uses where required; agree provider/deployer monitoring split; build the evaluation or regression set</td><td>EU AI Act Arts. 12, 26; GDPR</td></tr>
+                        <tr><td><strong>Monitor</strong></td><td>Drift, subgroup performance, override rates, complaints; for generative AI, sampled human review; thresholds and named owners; regular review cadence</td><td>EU AI Act Arts. 26(5), 72; NIST MEASURE 3; ISO/IEC 42001 Clause 9.1</td></tr>
+                        <tr><td><strong>Respond</strong></td><td>Severity triage; containment; parallel AI Act and GDPR notifications; identify all affected people; remediate past decisions; blameless review</td><td>EU AI Act Art. 73; GDPR Arts. 33-34; OECD incident definitions</td></tr>
+                        <tr><td><strong>Change</strong></td><td>Classify changes; re-validate proportionately; substantial-modification check; change control for prompts, retrieval, tools, and model versions</td><td>EU AI Act Arts. 3(23), 25, 43(4)</td></tr>
+                        <tr><td><strong>Retire</strong></td><td>Tested transition; retention of records needed for appeals; secure deletion; inventory update</td><td>EU AI Act Art. 18; GDPR storage limitation</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">The Thread Running Through Every Stage</div>
+                    <p>Every stage depends on two things: a <strong>named owner</strong> and a <strong>record</strong>. Most operational AI failures in this course trace back to activity nobody owned (an unwatched dashboard) or decisions nobody recorded (an undocumented change). If you implement nothing else, assign owners and keep records.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -3149,9 +3752,28 @@ const COURSE_4_CONTENT = {
                     explanation: 'Rising override rates are a valuable, underused monitoring signal that frequently surfaces model degradation earlier than periodic formal accuracy reporting would.'
                 },
                 {
+                    type: 'multiple-choice',
+                    question: 'Which EU AI Act article sets out what human overseers of high-risk systems must be enabled to do, including overriding output and stopping the system?',
+                    options: ['Article 5', 'Article 14', 'Article 50', 'Article 99'],
+                    correct: 1,
+                    explanation: 'Article 14 specifies the human oversight capabilities high-risk systems must support; Article 26(2) requires deployers to assign competent, trained, and authorized people to exercise them.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'According to the runbook, which two elements underpin every stage of operational AI governance?',
+                    options: [
+                        'A large budget and an external consultant',
+                        'A named owner and a record',
+                        'A vendor guarantee and an insurance policy',
+                        'A chatbot and a dashboard'
+                    ],
+                    correct: 1,
+                    explanation: 'Most operational failures trace back to activities nobody owned or decisions nobody recorded; assigning owners and keeping records underpins every stage.'
+                },
+                {
                     type: 'free-text',
                     question: 'Your agency discovers that a fraud-detection model has been producing biased outcomes against a specific demographic group for the past two months, caused by an undetected retraining issue. Walk through how the incident response, remediation, and change management practices from this course would apply.',
-                    sampleAnswer: 'Incident response: treat this as an AI incident even though no malicious actor was involved - detect scope (how many decisions over the two months), contain (pause or revert the model to a prior validated version), and assess severity (what harm resulted for the affected group). Remediation: identify everyone plausibly affected, not just those who complained, correct wrongly-flagged cases retroactively, and proactively notify affected individuals; assess whether this meets any regulatory incident-reporting threshold. Change management: this traces back to an undetected retraining change - going forward, retraining should trigger mandatory full fairness re-validation before deployment (per the change management framework), and monitoring should include subgroup performance tracking so this kind of drift is caught within days rather than months next time.'
+                    sampleAnswer: 'Incident response: treat this as an AI incident even though no malicious actor was involved - classify severity (likely high, given discriminatory harm), contain by reverting to the last validated model version, and assess scope over the two months. Check notification duties in parallel: a possible EU AI Act serious incident if fundamental rights obligations were infringed, and GDPR if personal data was mishandled. Remediation: identify everyone plausibly affected, not just complainants, correct wrongly flagged cases, and notify affected individuals. Then run a blameless review. Change management: the cause was a retraining change that bypassed fairness re-validation, so retraining should be gated by automated subgroup fairness tests in the deployment pipeline, recorded in the model registry with approval, and monitoring should track subgroup error rates so drift is caught within days.'
                 }
             ]
         }
