@@ -104,6 +104,57 @@ const COURSE_2_CONTENT = {
                     <div class="info-box-title">Practical Tip</div>
                     <p>Use established fairness toolkits like IBM's AI Fairness 360, Google's What-If Tool, or Microsoft's Fairlearn to automate bias detection.</p>
                 </div>`
+            },
+            {
+                title: 'NIST\'s Three-Category Taxonomy of AI Bias',
+                content: `<p>NIST Special Publication 1270, "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence," provides a widely cited taxonomy that goes beyond the technical bias types already covered - it recognizes that bias in AI is not purely a data science problem.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Description</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Systemic bias</strong></td><td>Bias embedded in institutions, practices, and societal norms that AI systems inherit from historical data</td><td>Policing data reflecting historically over-policed neighborhoods</td></tr>
+                        <tr><td><strong>Statistical / computational bias</strong></td><td>Bias arising from data sampling, measurement, and algorithmic choices (the technical sources covered earlier in this module)</td><td>Non-representative training samples</td></tr>
+                        <tr><td><strong>Human / cognitive bias</strong></td><td>Bias introduced by the humans who design, label, test, interpret, or act on the system's outputs</td><td>A reviewer trusting an AI recommendation more than their own judgment (automation bias - see Course 4)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Why This Taxonomy Matters</div>
+                    <p>NIST's framing is important because it shows that fixing statistical/computational bias alone - the part most technical bias-testing tools address - cannot solve systemic or human bias. A technically "debiased" model deployed into a system with discriminatory institutional practices, or interpreted by reviewers with strong automation bias, can still produce unfair outcomes. Comprehensive bias management requires addressing all three categories.</p>
+                </div>`
+            },
+            {
+                title: 'Legal Doctrines: Disparate Treatment vs. Disparate Impact',
+                content: `<p>Understanding the legal concepts that define "discrimination" helps translate statistical bias findings into legally meaningful terms when discussing AI systems with legal counsel or compliance teams.</p>
+
+                <h3>Disparate Treatment</h3>
+                <p>Intentional discrimination - treating individuals differently because of a protected characteristic. This is relatively rare in AI systems, since most AI bias is unintentional, but can occur if a protected characteristic (or an obvious proxy) is deliberately included as a model feature.</p>
+
+                <h3>Disparate Impact (US) / Indirect Discrimination (EU)</h3>
+                <p>A facially neutral practice that disproportionately disadvantages a protected group, regardless of intent. This is the primary legal doctrine relevant to most AI bias cases: a model can be built with no discriminatory intent whatsoever and still produce legally actionable disparate impact if its outcomes disproportionately disadvantage a protected group and the practice cannot be justified as necessary and proportionate.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">A Common Misconception</div>
+                    <p>"We didn't intend to discriminate" is not a defense against disparate impact claims. Most real-world AI discrimination cases - including several covered in this course - involved systems with no deliberate intent to discriminate, built by teams who did not set out to cause harm. Legal liability under disparate impact doctrine turns on the outcome, not the intent.</p>
+                </div>`
+            },
+            {
+                title: 'Building a Bias Risk Register',
+                content: `<p>Rather than treating bias detection as a one-time pre-launch test, mature organizations maintain a living bias risk register for each deployed AI system, integrating with the broader AI risk register introduced in Course 5.</p>
+
+                <ul>
+                    <li><strong>Known proxy variables:</strong> Document any feature identified as a potential proxy for a protected characteristic, and the justification for its continued use if retained.</li>
+                    <li><strong>Subgroup performance baseline:</strong> Record performance metrics by demographic subgroup at launch, to detect future degradation.</li>
+                    <li><strong>Bias testing cadence:</strong> Define how often bias re-testing occurs (see Course 4's monitoring module) and who is accountable for it.</li>
+                    <li><strong>Escalation trigger:</strong> Define the specific disparity threshold that triggers mandatory review or remediation, agreed in advance rather than decided reactively.</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Practical Tip</div>
+                    <p>Involve legal counsel in setting the escalation threshold, not just technical teams - "how much disparity is acceptable before action is required" is as much a legal and ethical risk-tolerance decision as a statistical one.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -126,6 +177,18 @@ const COURSE_2_CONTENT = {
                     ],
                     correct: 1,
                     explanation: 'Zip code can correlate strongly with race due to historical residential segregation, making it a proxy variable that could enable discrimination.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'According to NIST SP 1270\'s three-category bias taxonomy, which category would "a case worker trusting an AI recommendation over their own independent judgment" fall under?',
+                    options: ['Systemic bias', 'Statistical / computational bias', 'Human / cognitive bias', 'Measurement bias'],
+                    correct: 2,
+                    explanation: 'NIST categorizes bias introduced by the humans who interpret or act on a system\'s outputs - including automation bias - as human/cognitive bias, distinct from systemic bias (institutional/historical) and statistical/computational bias (data and algorithmic sources).'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Why is "we never intended to discriminate" not a valid legal defense for an AI system that produces disparate outcomes across demographic groups?',
+                    sampleAnswer: 'Under disparate impact doctrine (US) / indirect discrimination doctrine (EU), liability turns on the outcome of a facially neutral practice, not the intent behind it. A model can be built by a well-intentioned team with no discriminatory purpose and still create legally actionable harm if it disproportionately disadvantages a protected group and the practice cannot be justified as necessary and proportionate. This is why proactive bias testing matters regardless of how carefully or fairly a team believes it built the system.'
                 }
             ]
         }
@@ -236,6 +299,78 @@ const COURSE_2_CONTENT = {
                         <p>Equal Opportunity may be most appropriate - ensuring children at genuine risk are equally likely to be identified regardless of demographic group. However, false positive rates should also be monitored to prevent over-investigation of certain communities.</p>
                     </div>
                 </div>`
+            },
+            {
+                title: 'The Impossibility Result in Practice: The COMPAS Debate',
+                content: `<p>The abstract claim that fairness criteria conflict became concrete public controversy through the COMPAS recidivism risk tool, used in US criminal courts to inform bail and sentencing decisions. It remains the single most cited case in fairness research and is essential context for any governance professional.</p>
+
+                <h3>What Happened</h3>
+                <ul>
+                    <li>In 2016, ProPublica's "Machine Bias" investigation found that Black defendants who did <em>not</em> go on to reoffend were nearly twice as likely as white defendants to be misclassified as higher risk (roughly 45% vs. 23% false positive rates).</li>
+                    <li>The tool's developer responded that COMPAS was fair by a different standard: among defendants given the same risk score, reoffense rates were similar across racial groups - the scores were <strong>calibrated</strong> (predictive parity).</li>
+                    <li>Subsequent academic work (Kleinberg, Mullainathan &amp; Raghavan, 2016; Chouldechova, 2017) proved mathematically that when base rates differ between groups, a risk score <em>cannot</em> simultaneously be calibrated and have equal false positive and false negative rates across groups.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">The Governance Lesson</div>
+                    <p>Both sides were "right" by their own chosen metric. The real failure was that the choice of fairness definition - a profound value judgment about whose errors matter most in a criminal justice context - was never made explicitly, transparently, or with input from those affected. The impossibility result means this choice <em>cannot</em> be avoided; governance exists to ensure it is made deliberately, documented, and defensible rather than defaulted into by whichever metric a vendor happened to optimize.</p>
+                </div>`
+            },
+            {
+                title: 'Beyond Group Metrics: Individual and Counterfactual Fairness',
+                content: `<p>All the metrics covered so far are <strong>group fairness</strong> metrics: they compare statistics across demographic groups. Two further families of definition address limitations of the group approach.</p>
+
+                <h3>Individual Fairness</h3>
+                <p>Formalized by Dwork and colleagues in "Fairness Through Awareness" (2012), individual fairness requires that <em>similar individuals receive similar outcomes</em>. A system can satisfy every group metric while still treating two nearly identical applicants very differently - individual fairness catches this. Its practical difficulty is defining "similar" in a principled, non-discriminatory way, which itself requires domain judgment.</p>
+
+                <h3>Counterfactual Fairness</h3>
+                <p>Introduced by Kusner and colleagues (2017), counterfactual fairness asks: <em>would this individual's outcome have been the same if their protected characteristic had been different, with everything causally downstream of it adjusted accordingly?</em> This approach uses causal modeling to separate legitimate predictive factors from pathways that carry the influence of a protected characteristic - for example, distinguishing a zip code's genuine relevance from its role as a proxy for race.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Approach</th><th>Core Question</th><th>Main Limitation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Group fairness</td><td>Are statistical outcomes balanced across groups?</td><td>Can hide unfair treatment of individuals within groups</td></tr>
+                        <tr><td>Individual fairness</td><td>Are similar people treated similarly?</td><td>Requires a defensible definition of "similar"</td></tr>
+                        <tr><td>Counterfactual fairness</td><td>Would the outcome change if the protected attribute changed?</td><td>Requires a causal model of the world, which may be contested</td></tr>
+                    </tbody>
+                </table>`
+            },
+            {
+                title: 'Legal Thresholds: The Four-Fifths Rule',
+                content: `<p>One of the few quantitative fairness thresholds with a long regulatory history comes from US employment law. The Uniform Guidelines on Employee Selection Procedures (1978, codified at 29 CFR 1607.4(D)) state that a selection rate for any race, sex, or ethnic group which is less than <strong>four-fifths (80%)</strong> of the rate for the group with the highest rate will generally be regarded as evidence of adverse impact.</p>
+
+                <div class="info-box example">
+                    <div class="info-box-title">Worked Example</div>
+                    <p>An AI resume-screening tool advances 50% of male applicants and 35% of female applicants. The ratio is 35 / 50 = 0.70, which is below 0.80 - so the four-fifths rule flags potential adverse impact requiring investigation and justification.</p>
+                </div>
+
+                <h3>Important Caveats</h3>
+                <ul>
+                    <li>The four-fifths rule is a <strong>rule of thumb for flagging</strong>, not a safe harbor. Passing it does not prove a system is lawful, and failing it does not automatically prove illegality.</li>
+                    <li>It is a demographic-parity-style ratio, so it inherits that metric's limitations: it says nothing about whether selections were accurate.</li>
+                    <li>With small sample sizes, the ratio can fluctuate dramatically by chance; statistical significance testing should accompany it.</li>
+                    <li>It originates in US employment law. Other jurisdictions and domains use different tests - never assume it applies outside its original context without legal advice.</li>
+                </ul>`
+            },
+            {
+                title: 'Intersectional Fairness: The Gender Shades Findings',
+                content: `<p>Checking fairness one attribute at a time - by gender, then by race - can miss severe harms concentrated at the <em>intersection</em> of attributes. The landmark demonstration of this is the "Gender Shades" study (Buolamwini &amp; Gebru, 2018), which audited commercial facial-analysis systems.</p>
+
+                <h3>Key Findings</h3>
+                <ul>
+                    <li>Error rates for lighter-skinned men were below 1%.</li>
+                    <li>Error rates for darker-skinned women reached up to roughly 35% on some commercial systems.</li>
+                    <li>Separate single-attribute analyses (gender alone, or skin type alone) substantially understated the disparity faced by the intersectional group.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Governance Implication</div>
+                    <p>Fairness testing plans should explicitly require evaluation at meaningful intersections (e.g., age &times; disability, ethnicity &times; gender), not only along single attributes. The practical constraint is sample size: intersectional subgroups can be small, so testing plans should state the minimum sample needed for reliable conclusions and document where data is too thin to draw them.</p>
+                </div>
+
+                <p>The study also had real-world governance impact: several of the audited vendors materially improved their systems after publication, and the work fed directly into later moratoria and restrictions on government use of facial recognition in multiple jurisdictions - a demonstration of how rigorous independent auditing can change industry practice.</p>`
             }
         ],
         assessment: {
@@ -256,6 +391,35 @@ const COURSE_2_CONTENT = {
                     type: 'free-text',
                     question: 'Why might demographic parity be inappropriate for a medical screening AI, even if it seems intuitively fair?',
                     sampleAnswer: 'Demographic parity requires equal positive prediction rates regardless of actual disease prevalence. If one group has genuinely higher disease rates, enforcing equal positive rates would mean under-detecting disease in the high-prevalence group (causing missed diagnoses) or over-detecting in the low-prevalence group (causing unnecessary treatment). A better metric might be Equal Opportunity, ensuring those with the condition are equally likely to be detected regardless of group.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In the COMPAS debate, the developer argued the tool was fair because it was calibrated, while ProPublica showed unequal false positive rates. What did subsequent research establish?',
+                    options: [
+                        'ProPublica\'s analysis contained a calculation error',
+                        'When base rates differ between groups, a score cannot simultaneously be calibrated and have equal error rates - both claims could be true at once',
+                        'Calibration is always the legally required fairness metric',
+                        'The tool satisfied every fairness definition simultaneously'
+                    ],
+                    correct: 1,
+                    explanation: 'Kleinberg et al. (2016) and Chouldechova (2017) proved that with differing base rates, calibration and equal error rates are mutually incompatible - so the real governance failure was never explicitly choosing which fairness definition should govern.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An AI screening tool advances 60% of applicants from Group A and 42% from Group B. Under the four-fifths rule, what is the result?',
+                    options: [
+                        'No adverse impact - the ratio is 0.90',
+                        'Potential adverse impact flagged - the ratio is 0.70, below the 0.80 threshold',
+                        'The rule cannot be applied to AI systems',
+                        'Adverse impact is legally proven'
+                    ],
+                    correct: 1,
+                    explanation: '42 / 60 = 0.70, which falls below 0.80, so the four-fifths rule flags potential adverse impact for investigation. It is a flag, not legal proof - the result requires further statistical and legal analysis.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Explain why testing fairness separately by gender and then separately by skin tone might fail to detect a serious problem, using the Gender Shades study as your example.',
+                    sampleAnswer: 'Single-attribute testing averages across the other attribute, which can hide harm concentrated at an intersection. In Gender Shades, error rates for lighter-skinned men were below 1% while those for darker-skinned women reached roughly 35% on some systems. Looking only at "women vs. men" or only at "darker vs. lighter skin" diluted this disparity because each group contained a mix of better- and worse-served subgroups. Testing at the intersection revealed the true severity, which is why fairness plans should require intersectional evaluation where sample sizes allow.'
                 }
             ]
         }
@@ -332,6 +496,84 @@ const COURSE_2_CONTENT = {
                     <div class="info-box-title">Governance Checkpoint</div>
                     <p>Before deployment, confirm that every audience who will legitimately ask "why did the system decide this?" has an explanation format designed for them - not just whatever technical output the development team happened to produce for their own debugging purposes.</p>
                 </div>`
+            },
+            {
+                title: 'NIST\'s Four Principles of Explainable AI',
+                content: `<p>NIST Interagency Report 8312, "Four Principles of Explainable Artificial Intelligence" (2021), provides a concise, authoritative standard for judging whether an AI system's explanations are adequate. It is useful as an acceptance checklist when evaluating vendor claims of "explainability."</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Principle</th><th>Requirement</th><th>Governance Question to Ask</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Explanation</strong></td><td>The system delivers or is accompanied by evidence or reasons for its outputs</td><td>Does the system produce any explanation at all, for every consequential output?</td></tr>
+                        <tr><td><strong>Meaningful</strong></td><td>Explanations are understandable to the individual user they are intended for</td><td>Has the explanation been tested with real members of each intended audience?</td></tr>
+                        <tr><td><strong>Explanation Accuracy</strong></td><td>The explanation correctly reflects the reason the system generated the output</td><td>How do we know the explanation reflects the model's true reasoning, not a plausible story?</td></tr>
+                        <tr><td><strong>Knowledge Limits</strong></td><td>The system only operates under conditions for which it was designed, or when it reaches sufficient confidence</td><td>Does the system signal when it is outside its competence or uncertain?</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">The Most Overlooked Principle</div>
+                    <p>"Knowledge Limits" is the principle vendors most often fail to address. A system that confidently produces an explanation for an input far outside its training distribution is more dangerous than one that says "I am not reliable for this case." Ask vendors specifically how their system detects and communicates out-of-scope inputs.</p>
+                </div>`
+            },
+            {
+                title: 'Explainability as a Legal Right',
+                content: `<p>Explainability has moved from good practice to legal entitlement in several regimes. Understanding exactly what is required prevents both under-compliance and wasted effort on explanations no law actually requires.</p>
+
+                <h3>EU AI Act Article 86 - Right to Explanation of Individual Decision-Making</h3>
+                <p>Any person subject to a decision taken by a deployer on the basis of output from a high-risk AI system listed in Annex III, which produces legal effects or similarly significantly affects them in a way they consider adverse to their health, safety, or fundamental rights, has the right to obtain from the deployer <strong>clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken</strong>.</p>
+
+                <h3>GDPR Articles 13-15 and 22</h3>
+                <p>Where automated decision-making within Article 22 occurs, data subjects must be given "meaningful information about the logic involved, as well as the significance and the envisaged consequences" of the processing. In February 2025, the Court of Justice of the EU (Case C-203/22, <em>Dun &amp; Bradstreet Austria</em>) clarified that this requires explaining the procedure and principles actually applied in a way the person can understand - not merely disclosing an algorithm or providing a complex mathematical formula.</p>
+
+                <h3>Administrative Law Duties to Give Reasons</h3>
+                <p>Many jurisdictions' administrative law independently requires public bodies to give reasons for decisions affecting individuals. These duties apply regardless of whether AI is involved - and an agency cannot escape them by pointing to an inscrutable model.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">What "Meaningful" Rules Out</div>
+                    <p>Handing an affected person a list of 200 feature weights, or the model's source code, does not satisfy a legal duty to explain in plain terms. The legal standard is comprehension by the affected person, which is why the audience-tailoring approach earlier in this module is a compliance requirement, not merely good user experience.</p>
+                </div>`
+            },
+            {
+                title: 'Transparency Documentation: Model Cards and Datasheets',
+                content: `<p>Explanations of individual decisions are only one layer of transparency. System-level documentation explains what a model is, what it was trained on, and where it should and should not be used. Two formats originating in research have become de facto industry standards.</p>
+
+                <h3>Model Cards (Mitchell et al., 2019)</h3>
+                <p>A short, structured document accompanying a trained model, covering:</p>
+                <ul>
+                    <li>Model details (developer, version, type, date)</li>
+                    <li>Intended use and explicitly out-of-scope uses</li>
+                    <li>Factors considered (demographic and environmental groups relevant to performance)</li>
+                    <li>Metrics used and performance broken down across those factors</li>
+                    <li>Training and evaluation data descriptions</li>
+                    <li>Ethical considerations, caveats, and recommendations</li>
+                </ul>
+
+                <h3>Datasheets for Datasets (Gebru et al., 2018/2021)</h3>
+                <p>A structured questionnaire documenting a dataset's motivation, composition, collection process, preprocessing, intended uses, distribution, and maintenance - modeled on the datasheets that accompany electronic components.</p>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Connection to Binding Law</div>
+                    <p>These voluntary formats map closely onto legal documentation duties: the EU AI Act's Annex IV technical documentation requirements and Article 10 data governance obligations ask for substantially the same information. Organizations that adopt model cards and datasheets as standard practice will find much of their future regulatory documentation already drafted.</p>
+                </div>`
+            },
+            {
+                title: 'The Special Challenge of Explaining Generative AI',
+                content: `<p>The techniques in this module were developed mainly for predictive models with defined input features. Large language models and other generative systems pose distinct explainability challenges that governance professionals should understand candidly.</p>
+
+                <ul>
+                    <li><strong>No fixed feature set:</strong> Inputs are free-form text, so feature-attribution methods like SHAP are far less informative than for tabular models.</li>
+                    <li><strong>Self-explanations are not guaranteed faithful:</strong> When a language model produces step-by-step reasoning or explains its own answer, research has shown that this stated reasoning does not always reflect the computation that actually produced the output. It should not be treated as an audit trail.</li>
+                    <li><strong>Non-determinism:</strong> The same prompt can produce different outputs, complicating reproduction of a specific decision for later review.</li>
+                    <li><strong>Mechanistic interpretability is still research:</strong> Techniques that attempt to identify the internal mechanisms of large models are advancing quickly but are not yet mature enough to serve as routine compliance evidence.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Practical Implication for Consequential Decisions</div>
+                    <p>Where a decision must be explainable to an affected person or reviewable on appeal, prefer architectures where a generative model drafts or assists, but the decision itself rests on documented criteria a human applies - and log the inputs, outputs, and model version used. Do not rely on a model's own narrative explanation as the official reasons for a consequential decision.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -354,6 +596,30 @@ const COURSE_2_CONTENT = {
                     ],
                     correct: 1,
                     explanation: 'Post-hoc methods approximate a complex model\'s behavior; different methods can produce differing explanations for the same prediction, so they should be treated as useful evidence, not definitive proof of the model\'s reasoning.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which of NIST\'s Four Principles of Explainable AI requires that a system signal when it is operating outside the conditions it was designed for?',
+                    options: ['Explanation', 'Meaningful', 'Explanation Accuracy', 'Knowledge Limits'],
+                    correct: 3,
+                    explanation: 'Knowledge Limits requires that a system only operate under the conditions it was designed for, or when it reaches sufficient confidence - and it is the principle most often neglected by vendors.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An agency responds to a GDPR request for "meaningful information about the logic involved" by sending the applicant the model\'s full source code. Is this adequate?',
+                    options: [
+                        'Yes - source code is the most complete explanation possible',
+                        'No - the standard is an explanation the person can actually understand, not raw technical artifacts',
+                        'Yes - provided the code is well commented',
+                        'No - agencies are never required to explain automated decisions'
+                    ],
+                    correct: 1,
+                    explanation: 'The CJEU (Case C-203/22, 2025) confirmed that the explanation must convey the procedure and principles applied in a way the person can understand; disclosing code or complex formulas does not satisfy this.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'A team proposes using a large language model to decide benefit appeals, citing that "it explains its reasoning step by step, so it is fully explainable." What concerns would you raise?',
+                    sampleAnswer: 'A language model\'s self-generated reasoning is not guaranteed to faithfully reflect the computation that actually produced its output, so it cannot be treated as the official reasons for a decision or as an audit trail. Outputs may also be non-deterministic, making specific decisions hard to reproduce on appeal. For a consequential decision subject to a legal duty to give reasons (and potentially EU AI Act Article 86 or GDPR Article 22), I would recommend the model only assist - for example, summarizing the file - while a human applies documented criteria and records the actual reasons, with inputs, outputs, and model version logged.'
                 }
             ]
         }
@@ -418,6 +684,110 @@ const COURSE_2_CONTENT = {
                     <div class="info-box-title">Case in Point</div>
                     <p>A revenue agency building a fraud-detection model should ask: does the training set include data from taxpayers who were never suspected of fraud, and if so, is that use within the original purpose for which their data was collected? Building the model may require a new legal basis and citizen notice, not just technical safeguards.</p>
                 </div>`
+            },
+            {
+                title: 'Differential Privacy in Depth: Epsilon and the Privacy Budget',
+                content: `<p>Differential privacy (DP) is the only widely deployed privacy technique that offers a <em>mathematically provable</em> guarantee, which is why it deserves deeper treatment than other methods.</p>
+
+                <h3>The Core Guarantee</h3>
+                <p>An algorithm is differentially private if its output is almost equally likely whether or not any single individual's data is included in the input. An observer seeing the output therefore learns almost nothing about whether a particular person was in the dataset.</p>
+
+                <h3>Epsilon (&epsilon;): The Privacy-Loss Parameter</h3>
+                <ul>
+                    <li><strong>Smaller &epsilon;</strong> means stronger privacy but more noise and lower accuracy.</li>
+                    <li><strong>Larger &epsilon;</strong> means better accuracy but weaker privacy.</li>
+                    <li>Every query or analysis on the data consumes part of a finite <strong>privacy budget</strong>. Once spent, further releases weaken the overall guarantee - so the budget must be allocated deliberately.</li>
+                </ul>
+
+                <div class="info-box example">
+                    <div class="info-box-title">Government in Practice: The 2020 US Census</div>
+                    <p>The US Census Bureau adopted differential privacy for the 2020 Census disclosure avoidance system after internal research showed that traditional techniques could allow reconstruction of individual records from published tables. The decision was controversial: some data users reported that the added noise reduced accuracy for small geographic areas and small populations. It illustrates the central DP trade-off governance teams must decide explicitly - and the importance of consulting data users before setting the privacy budget.</p>
+                </div>
+
+                <h3>Authoritative Guidance</h3>
+                <p>NIST Special Publication 800-226, "Guidelines for Evaluating Differential Privacy Guarantees" (finalized 2025), helps practitioners assess vendor DP claims, including the "privacy hazards" that commonly undermine real-world implementations - such as unbounded budgets, poorly justified &epsilon; values, or implementation bugs in the noise mechanism.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Red Flag</div>
+                    <p>A vendor claiming "we use differential privacy" without stating the &epsilon; value, how the budget is managed across queries, and whether the implementation has been independently reviewed is making a marketing claim, not a privacy guarantee.</p>
+                </div>`
+            },
+            {
+                title: 'Pseudonymization vs. Anonymization: Why the Legal Distinction Matters',
+                content: `<p>Whether data is legally "personal data" determines whether data protection law applies at all - so the distinction between pseudonymized and anonymized data is one of the most consequential classifications an AI project makes.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th></th><th>Pseudonymized Data</th><th>Anonymized Data</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Definition</td><td>Identifiers replaced, but re-identification possible using additional information kept separately (GDPR Article 4(5))</td><td>Information that cannot reasonably be linked to an identified or identifiable person (GDPR Recital 26)</td></tr>
+                        <tr><td>Still personal data?</td><td><strong>Yes</strong> - GDPR fully applies</td><td><strong>No</strong> - outside GDPR's scope</td></tr>
+                        <tr><td>Value</td><td>A recognized security safeguard that reduces risk</td><td>Removes legal obligations, but the bar is very high</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Recent Authoritative Clarifications</h3>
+                <ul>
+                    <li><strong>EDPB Guidelines 01/2025 on Pseudonymisation</strong> set out how controllers should apply pseudonymization as a safeguard and emphasize it does not take data outside GDPR.</li>
+                    <li><strong>CJEU, <em>EDPS v SRB</em> (C-413/23 P, 2025)</strong> held that whether pseudonymized data is personal data can be assessed from the perspective of the party holding it: for a recipient with no reasonable means to re-identify, it may not be personal data - while it remains personal data for the original controller who holds the key.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Practical Rule</div>
+                    <p>Assume your AI training data is personal data, and that GDPR (or your equivalent law) applies, unless a documented, expert-reviewed assessment concludes otherwise. Re-identification risk must be judged against all means reasonably likely to be used - including linkage with other datasets and the inference capabilities of modern AI itself.</p>
+                </div>`
+            },
+            {
+                title: 'Is a Trained Model Itself Personal Data?',
+                content: `<p>A question with major practical consequences: once a model has been trained on personal data, does the model itself contain personal data? If it does, data subject rights - access, erasure, objection - may apply to the model, not just the training set.</p>
+
+                <h3>EDPB Opinion 28/2024</h3>
+                <p>In December 2024 the European Data Protection Board adopted Opinion 28/2024 on data protection aspects of AI models. Its key positions:</p>
+                <ul>
+                    <li>An AI model trained on personal data <strong>cannot automatically be considered anonymous</strong>. Anonymity must be demonstrated case by case, showing that personal data cannot be extracted from the model and cannot be obtained through queries, with likelihood "insignificant."</li>
+                    <li>Legitimate interest can in principle serve as a legal basis for developing and deploying AI models, but only after a rigorous three-step test (legitimate purpose, necessity, and balancing against data subjects' interests and reasonable expectations).</li>
+                    <li>If a model was developed with unlawfully processed personal data, this can affect the lawfulness of its later deployment - unless the model has been properly anonymized.</li>
+                </ul>
+
+                <h3>Machine Unlearning and the Right to Erasure</h3>
+                <p>GDPR Article 17 gives individuals a right to erasure. Deleting a record from a training database is straightforward; removing its influence from an already-trained model is not. "Machine unlearning" research aims to do this efficiently, but for many model types the only fully reliable method remains retraining without the data - which can be costly.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Design for Erasure From the Start</div>
+                    <p>Plan before training how erasure requests will be honored: keep training data lineage records, define a retraining cadence that incorporates erasure requests, and prefer architectures (such as retrieval-based systems that look up records at query time) where personal data can be removed without retraining the whole model.</p>
+                </div>`
+            },
+            {
+                title: 'Generative AI and Everyday Privacy Leakage',
+                content: `<p>Some of the most common privacy failures with AI in government do not involve sophisticated attacks at all - they involve staff using public generative AI tools for routine work.</p>
+
+                <h3>Common Leakage Pathways</h3>
+                <ul>
+                    <li><strong>Pasting personal data into public chatbots:</strong> Staff summarizing a case file or drafting a letter may paste citizen details into a consumer AI service whose terms permit using inputs for model training or retain them for review.</li>
+                    <li><strong>Training data memorization:</strong> Large models can reproduce fragments of their training data verbatim when prompted in particular ways.</li>
+                    <li><strong>Prompt injection and data exfiltration:</strong> AI assistants connected to internal documents or email can be manipulated by malicious content in those documents into disclosing information they can access.</li>
+                    <li><strong>Over-broad retrieval access:</strong> An internal AI assistant given access to an entire document store may surface records to staff who would not otherwise be authorized to see them.</li>
+                </ul>
+
+                <h3>Governance Controls</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Control</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Approved-tools list and acceptable use policy</td><td>Directs staff to vetted tools and states plainly which data may never be entered into which tools</td></tr>
+                        <tr><td>Enterprise agreements with no-training and retention terms</td><td>Contractually prevents vendors from training on or retaining agency inputs</td></tr>
+                        <tr><td>Data loss prevention (DLP) controls</td><td>Technically detects or blocks sensitive data leaving the network to AI services</td></tr>
+                        <tr><td>Permission-aware retrieval</td><td>Ensures AI assistants only retrieve documents the requesting user is already authorized to see</td></tr>
+                        <tr><td>Staff training</td><td>Builds awareness that "just asking the chatbot" can be a data disclosure</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Banning Is Not a Strategy on Its Own</div>
+                    <p>Blanket bans on generative AI without providing an approved alternative tend to drive use underground ("shadow AI"), where it is invisible to governance. Pairing a clear policy with a sanctioned, properly contracted tool is generally more effective than prohibition alone.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -433,6 +803,35 @@ const COURSE_2_CONTENT = {
                     type: 'free-text',
                     question: 'Why is removing names and ID numbers from a dataset often insufficient to protect privacy?',
                     sampleAnswer: 'Simple field removal does not prevent re-identification through cross-referencing with other available datasets - research has repeatedly shown that combinations of seemingly innocuous fields (like birth date, zip code, and gender) can uniquely identify individuals. Genuine protection requires stronger techniques like differential privacy that provide formal mathematical guarantees rather than relying on the absence of obvious identifiers.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In differential privacy, what is the effect of choosing a smaller epsilon (&epsilon;) value?',
+                    options: [
+                        'Weaker privacy and higher accuracy',
+                        'Stronger privacy but more noise and lower accuracy',
+                        'No effect on either privacy or accuracy',
+                        'It removes the need for a privacy budget'
+                    ],
+                    correct: 1,
+                    explanation: 'A smaller epsilon means less privacy loss is permitted, which requires more noise - strengthening privacy at the cost of accuracy.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under GDPR, data in which names have been replaced with codes, with the key held separately by the same organization, is:',
+                    options: [
+                        'Anonymous data, outside GDPR\'s scope',
+                        'Pseudonymized data, which is still personal data subject to GDPR',
+                        'Exempt from GDPR if used for AI training',
+                        'Only regulated if it includes health information'
+                    ],
+                    correct: 1,
+                    explanation: 'Under GDPR Article 4(5), pseudonymized data remains personal data for an organization that holds the means to re-identify it. Pseudonymization is a safeguard, not an exit from the law.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'According to EDPB Opinion 28/2024, can an agency assume that an AI model trained on personal data is anonymous and therefore outside data protection law? Explain.',
+                    sampleAnswer: 'No. The EDPB states that a model trained on personal data cannot automatically be considered anonymous. Anonymity must be demonstrated case by case by showing that the likelihood of extracting personal data from the model, or obtaining it through queries, is insignificant. Until that is demonstrated, the agency should treat the model as potentially containing personal data, which means data subject rights such as erasure may need to be addressed at the model level - for example through retraining or architectures that allow removal.'
                 }
             ]
         }
@@ -496,6 +895,102 @@ const COURSE_2_CONTENT = {
                     <div class="info-box-title">Common Pitfall</div>
                     <p>Treating the pre-deployment test report as a permanent certificate of correctness is one of the most common AI governance failures. A model validated as fair and accurate at launch can become biased or inaccurate within months as populations, behaviors, or upstream data sources change - ongoing validation is not optional.</p>
                 </div>`
+            },
+            {
+                title: 'Adversarial Machine Learning: The NIST AI 100-2 Taxonomy',
+                content: `<p>Robustness testing must be organized around the attacks a system will actually face. NIST AI 100-2, "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations" (2025 edition), is the authoritative reference vocabulary, covering both traditional predictive AI and generative AI.</p>
+
+                <h3>Attacks on Predictive AI</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Attack Class</th><th>What the Attacker Does</th><th>Government Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Evasion</strong></td><td>Crafts inputs at deployment time that cause incorrect outputs</td><td>Structuring a fraudulent claim to slip under a detection model's threshold</td></tr>
+                        <tr><td><strong>Poisoning</strong></td><td>Corrupts training data or the model to implant errors or hidden "backdoors"</td><td>Submitting manipulated records into a dataset later used for retraining</td></tr>
+                        <tr><td><strong>Privacy attacks</strong></td><td>Extracts information about training data or the model itself</td><td>Membership inference or model extraction through repeated querying (see Module 2.4)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Attacks Specific to Generative AI</h3>
+                <ul>
+                    <li><strong>Direct prompt injection ("jailbreaking"):</strong> A user crafts inputs to override the system's instructions or safety restrictions.</li>
+                    <li><strong>Indirect prompt injection:</strong> Malicious instructions are hidden in content the AI processes - a web page, email, or uploaded document - and executed without the user's knowledge. This is especially serious for AI assistants and agents with access to tools or data.</li>
+                    <li><strong>Abuse and misuse:</strong> Using a system's legitimate capabilities to produce harmful content or assist harmful activity.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">No Complete Defense Yet</div>
+                    <p>NIST is explicit that many of these attacks lack complete, reliable mitigations. Governance should therefore assume some attacks will succeed and limit the damage they can do - for example by restricting what an AI system is permitted to access or do, and keeping humans in the loop for consequential actions.</p>
+                </div>`
+            },
+            {
+                title: 'Red-Teaming: Structure, Scope, and Legal Requirements',
+                content: `<p>Red-teaming is structured adversarial testing in which a team deliberately attempts to make a system fail or behave harmfully. It has moved from optional practice to explicit regulatory expectation for the most capable systems.</p>
+
+                <h3>Where Red-Teaming Is Required or Expected</h3>
+                <ul>
+                    <li><strong>EU AI Act Article 55:</strong> Providers of general-purpose AI models with systemic risk must perform model evaluation, including conducting and documenting adversarial testing, to identify and mitigate systemic risks.</li>
+                    <li><strong>NIST AI 600-1 (Generative AI Profile):</strong> Recommends red-teaming as a core practice for measuring generative AI risks.</li>
+                </ul>
+
+                <h3>Designing an Effective Red-Team Exercise</h3>
+                <ol>
+                    <li><strong>Define scope and harms:</strong> Which failure modes matter for this use case (harmful advice, data leakage, discriminatory outputs, instruction bypass)?</li>
+                    <li><strong>Assemble diverse testers:</strong> Include domain experts (for example, benefits caseworkers), security specialists, and people with lived experience of the affected population - not only engineers.</li>
+                    <li><strong>Test realistically:</strong> Use the deployed configuration, including system prompts, retrieval sources, and tool access.</li>
+                    <li><strong>Record systematically:</strong> Log every successful attack with the exact inputs, so it can be reproduced and turned into a regression test.</li>
+                    <li><strong>Close the loop:</strong> Assign each finding an owner and a remediation decision (fix, mitigate, or formally accept the risk).</li>
+                </ol>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Red-Teaming Is Not a Pass/Fail Certificate</div>
+                    <p>A red-team exercise that finds few problems may reflect limited tester time or creativity rather than a safe system. Report findings as evidence about specific risks, with an honest description of coverage and limitations.</p>
+                </div>`
+            },
+            {
+                title: 'Statistical Rigor: Avoiding Misleading Test Results',
+                content: `<p>A test report is only as trustworthy as the methodology behind it. Several common statistical errors make AI systems look better than they are - governance reviewers should know how to spot them.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Error</th><th>What Goes Wrong</th><th>Question to Ask</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Data leakage</strong></td><td>Information from the test set leaks into training, inflating measured performance</td><td>How was the test set separated, and when was it created?</td></tr>
+                        <tr><td><strong>Unrepresentative test data</strong></td><td>The test set does not resemble the population the system will actually serve</td><td>How does the test population compare to our actual users?</td></tr>
+                        <tr><td><strong>No confidence intervals</strong></td><td>A single accuracy figure hides how uncertain the estimate is, especially for small subgroups</td><td>What is the margin of error for each reported metric?</td></tr>
+                        <tr><td><strong>Benchmark contamination</strong></td><td>For large language models, public benchmark questions may have appeared in training data</td><td>Has performance been tested on fresh, task-specific data we control?</td></tr>
+                        <tr><td><strong>Metric shopping</strong></td><td>Only favorable metrics are reported</td><td>Were the evaluation metrics defined before testing began?</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Pre-Register Your Metrics</div>
+                    <p>Defining acceptance metrics and thresholds <em>before</em> testing begins is the single most effective protection against misleading results. It is also what the EU AI Act requires for high-risk systems (see the next section).</p>
+                </div>`
+            },
+            {
+                title: 'Testing Obligations in Law and Standards',
+                content: `<p>For high-risk systems, testing is a documented legal obligation, not an engineering preference.</p>
+
+                <h3>EU AI Act Requirements</h3>
+                <ul>
+                    <li><strong>Article 9(6)-(8):</strong> High-risk AI systems must be tested to identify the most appropriate risk management measures. Testing must be performed throughout development and before placing on the market or putting into service, <strong>against prior defined metrics and probabilistic thresholds</strong> appropriate to the intended purpose. Testing in real-world conditions is permitted under specified safeguards.</li>
+                    <li><strong>Article 15:</strong> High-risk systems must achieve appropriate levels of accuracy, robustness, and cybersecurity, and the levels of accuracy and relevant metrics must be <strong>declared in the instructions for use</strong> provided to deployers.</li>
+                    <li><strong>Article 10:</strong> Training, validation, and testing datasets must be relevant, sufficiently representative, and - to the best extent possible - free of errors and complete in view of the intended purpose.</li>
+                </ul>
+
+                <h3>Standards</h3>
+                <ul>
+                    <li><strong>ISO/IEC TR 29119-11:2020</strong> - guidelines on testing AI-based systems, extending the established ISO/IEC 29119 software testing family with AI-specific concerns such as non-determinism, test oracles, and data quality.</li>
+                    <li><strong>NIST AI RMF "Measure" function</strong> - specifies that AI systems are evaluated for trustworthy characteristics using documented test sets, metrics, and processes (detailed in Course 3).</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Deployer Takeaway</div>
+                    <p>As a deployer, insist that vendors provide the declared accuracy metrics from their instructions for use, and verify them on your own population before go-live. A vendor's published accuracy on its own benchmark is not evidence of accuracy on your citizens' cases.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -523,6 +1018,30 @@ const COURSE_2_CONTENT = {
                     ],
                     correct: 1,
                     explanation: 'Shadow testing runs a candidate model in parallel with the live production model, comparing outputs on real data without letting the candidate model\'s outputs affect any actual decisions, reducing deployment risk.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An AI assistant that reads incoming emails is tricked by hidden text in one email into forwarding confidential files. Under NIST AI 100-2, this is:',
+                    options: ['Data poisoning', 'Indirect prompt injection', 'Model inversion', 'Evasion of a classifier'],
+                    correct: 1,
+                    explanation: 'Indirect prompt injection hides malicious instructions in content the AI processes (here, an email), which the system then executes without the user\'s knowledge.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under EU AI Act Article 9, testing of high-risk AI systems must be carried out against:',
+                    options: [
+                        'Whatever metrics produce the best results after testing',
+                        'Prior defined metrics and probabilistic thresholds appropriate to the intended purpose',
+                        'Only the vendor\'s internal benchmarks',
+                        'Metrics chosen by end users after deployment'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 9 requires testing against metrics and probabilistic thresholds defined in advance, which also guards against selectively reporting favorable results.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'A vendor reports 97% accuracy for its document-classification model. List three questions you would ask before accepting this figure as evidence the model will perform well for your agency.',
+                    sampleAnswer: '1) How representative was the test data of our actual documents and population - was it tested on data like ours, or only on the vendor\'s own benchmark? 2) How was the test set kept separate from training data, and what are the confidence intervals, particularly for smaller subgroups or document types? 3) What does performance look like broken down by subgroup and by error type (false positives vs. false negatives), and were the metrics defined before testing began? I would also ask to validate performance on a sample of our own data before go-live.'
                 }
             ]
         }
@@ -549,6 +1068,70 @@ const COURSE_2_CONTENT = {
                     <li><strong>Course 3:</strong> Regulatory Compliance & Risk Management - how these technical practices map to specific legal requirements</li>
                     <li><strong>Course 4:</strong> AI Implementation & Operations - operationalizing these practices throughout the system lifecycle</li>
                 </ul>`
+            },
+            {
+                title: 'Capstone Tool: A Pre-Deployment Technical Review Checklist',
+                content: `<p>The following checklist consolidates this course into a single review instrument you can adapt for your agency's technical gate before any consequential AI system goes live. Each item references the authority it derives from.</p>
+
+                <h3>Data and Bias</h3>
+                <ul>
+                    <li>Training, validation, and test data are documented (datasheet) and assessed for representativeness of the served population - <em>EU AI Act Art. 10</em></li>
+                    <li>Candidate proxy variables for protected characteristics identified and justified or removed - <em>Module 2.1</em></li>
+                    <li>Bias assessed across systemic, statistical, and human categories - <em>NIST SP 1270</em></li>
+                </ul>
+
+                <h3>Fairness</h3>
+                <ul>
+                    <li>Fairness metric(s) chosen explicitly, with written rationale for the choice and acknowledged trade-offs - <em>Module 2.2</em></li>
+                    <li>Performance reported by subgroup and at key intersections, with confidence intervals</li>
+                    <li>Adverse-impact screening (e.g., four-fifths rule where applicable) completed with legal input</li>
+                </ul>
+
+                <h3>Explainability</h3>
+                <ul>
+                    <li>Explanation formats designed and tested for each audience - <em>NIST IR 8312</em></li>
+                    <li>Process exists to meet individual explanation rights - <em>EU AI Act Art. 86; GDPR Arts. 13-15, 22</em></li>
+                    <li>Model card completed - <em>Mitchell et al.</em></li>
+                </ul>
+
+                <h3>Privacy</h3>
+                <ul>
+                    <li>DPIA completed; lawful basis and purpose compatibility confirmed - <em>GDPR Arts. 6, 35</em></li>
+                    <li>Model's status as personal data assessed - <em>EDPB Opinion 28/2024</em></li>
+                    <li>Erasure-request handling designed; generative AI acceptable-use controls in place</li>
+                </ul>
+
+                <h3>Testing and Robustness</h3>
+                <ul>
+                    <li>Acceptance metrics and thresholds defined before testing - <em>EU AI Act Art. 9</em></li>
+                    <li>Adversarial threats assessed against the relevant attack classes - <em>NIST AI 100-2</em></li>
+                    <li>Red-team findings logged, assigned, and converted into regression tests</li>
+                    <li>Monitoring and re-validation plan agreed before go-live - <em>Module 2.5; Course 4</em></li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">How to Use This Checklist</div>
+                    <p>Scale depth to risk: a high-risk system should satisfy every item with documented evidence, while a low-risk internal tool may justifiably mark several items "not applicable" with a brief reason. The discipline is in recording <em>why</em> an item does or doesn't apply, not just ticking boxes.</p>
+                </div>`
+            },
+            {
+                title: 'Authoritative Technical References from This Course',
+                content: `<table class="content-table">
+                    <thead>
+                        <tr><th>Reference</th><th>Issuer</th><th>Topic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SP 1270 - Towards a Standard for Identifying and Managing Bias in AI</td><td>NIST</td><td>Bias taxonomy</td></tr>
+                        <tr><td>IR 8312 - Four Principles of Explainable AI</td><td>NIST</td><td>Explainability standards</td></tr>
+                        <tr><td>AI 100-2 - Adversarial Machine Learning Taxonomy</td><td>NIST</td><td>Attacks and mitigations</td></tr>
+                        <tr><td>AI 600-1 - Generative AI Profile</td><td>NIST</td><td>Generative AI risks, including red-teaming</td></tr>
+                        <tr><td>SP 800-226 - Evaluating Differential Privacy Guarantees</td><td>NIST</td><td>Differential privacy</td></tr>
+                        <tr><td>ISO/IEC TR 24027 - Bias in AI systems and AI-aided decision making</td><td>ISO/IEC</td><td>Bias sources and assessment</td></tr>
+                        <tr><td>ISO/IEC TR 29119-11 - Testing of AI-based systems</td><td>ISO/IEC</td><td>AI testing</td></tr>
+                        <tr><td>Opinion 28/2024 on AI models; Guidelines 01/2025 on pseudonymisation</td><td>European Data Protection Board</td><td>Privacy and AI models</td></tr>
+                        <tr><td>EU AI Act Articles 9, 10, 15, 55, 86</td><td>European Union</td><td>Binding testing, data, robustness, and explanation duties</td></tr>
+                    </tbody>
+                </table>`
             }
         ],
         assessment: {
@@ -568,9 +1151,33 @@ const COURSE_2_CONTENT = {
                     explanation: 'Federated learning trains a shared model across decentralized data sources without centralizing the raw data, which is why it is well suited to sensitive, siloed government and healthcare data.'
                 },
                 {
+                    type: 'multiple-choice',
+                    question: 'Which NIST publication provides the authoritative taxonomy of attacks such as evasion, poisoning, and prompt injection?',
+                    options: ['NIST SP 1270', 'NIST IR 8312', 'NIST AI 100-2', 'NIST SP 800-226'],
+                    correct: 2,
+                    explanation: 'NIST AI 100-2 is the adversarial machine learning taxonomy covering attacks on both predictive and generative AI. SP 1270 covers bias, IR 8312 explainability, and SP 800-226 differential privacy.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under the EU AI Act, where must the accuracy levels and metrics of a high-risk AI system be declared?',
+                    options: [
+                        'Only in the provider\'s internal records',
+                        'In the instructions for use accompanying the system',
+                        'Nowhere - accuracy is not regulated',
+                        'Only on the provider\'s marketing website'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 15 requires accuracy levels and relevant metrics to be declared in the instructions for use, so deployers can verify them.'
+                },
+                {
                     type: 'free-text',
                     question: 'Your agency\'s fraud-detection model passed all pre-deployment fairness and accuracy tests six months ago. A colleague asks why you still recommend an ongoing monitoring budget. What would you tell them?',
                     sampleAnswer: 'Pre-deployment testing only certifies performance against conditions that existed at launch. Real-world populations, behaviors, and data sources shift over time (model drift), which can silently degrade accuracy or introduce new fairness problems even without any code changes. Ongoing monitoring - drift detection, periodic fairness re-testing, and tracking override patterns - is the only way to catch this degradation before it causes harm, rather than discovering it only after a complaint or audit.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Pick any three items from the pre-deployment technical review checklist and explain, for a high-risk benefits eligibility system, what evidence you would expect to see for each.',
+                    sampleAnswer: 'Example: (1) Fairness metric chosen explicitly - I would expect a written memo naming the metric (e.g., equal opportunity, because wrongly denying eligible applicants is the primary harm), the trade-offs accepted, and sign-off from legal and policy owners. (2) Performance by subgroup with confidence intervals - a table of false-negative rates by age, disability, ethnicity, and key intersections, each with a margin of error and a note where samples were too small for reliable conclusions. (3) Individual explanation process - a tested plain-language explanation template plus a documented procedure for responding to EU AI Act Article 86 or GDPR requests within required timescales.'
                 }
             ]
         }
