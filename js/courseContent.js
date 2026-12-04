@@ -3935,6 +3935,115 @@ const COURSE_5_CONTENT = {
                     <div class="info-box-title">Integration Tip</div>
                     <p>Don't create parallel processes - integrate AI governance into existing project management, procurement, and IT governance frameworks wherever possible.</p>
                 </div>`
+            },
+            {
+                title: 'What the Standards Require of Leadership',
+                content: `<p>International standards place explicit, auditable duties on top management and governing bodies - AI governance cannot be fully delegated to a technical team.</p>
+
+                <h3>ISO/IEC 42001 Clause 5: Leadership</h3>
+                <ul>
+                    <li><strong>5.1 Leadership and commitment:</strong> top management must demonstrate commitment by ensuring the AI policy and objectives are established and compatible with strategic direction, integrating AI management system requirements into business processes, ensuring resources are available, communicating the importance of effective AI management, and directing and supporting people to contribute.</li>
+                    <li><strong>5.2 AI policy:</strong> top management must establish an AI policy that is appropriate to the organization's purpose, provides a framework for setting AI objectives, and includes commitments to meet applicable requirements and to continual improvement.</li>
+                    <li><strong>5.3 Roles, responsibilities, and authorities:</strong> top management must assign and communicate responsibilities and authorities for relevant roles.</li>
+                </ul>
+
+                <h3>ISO/IEC 38507:2022 - Governance of AI for Governing Bodies</h3>
+                <p>Where ISO/IEC 42001 addresses management systems, ISO/IEC 38507 is written for <strong>governing bodies</strong> - boards, councils, and their equivalents in public bodies. It explains the governance implications of using AI, including maintaining accountability when decisions are delegated to AI systems, setting the organization's risk appetite for AI, and ensuring appropriate oversight of AI use across the organization.</p>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Accountability Cannot Be Automated</div>
+                    <p>A recurring theme across these standards: an organization can delegate tasks to AI systems, but its governing body remains accountable for the outcomes. "The algorithm decided" is never an acceptable answer to a board, a regulator, or a court.</p>
+                </div>`
+            },
+            {
+                title: 'The Chief AI Officer Role',
+                content: `<p>A dedicated senior leader for AI has become common in large organizations and, for US federal agencies, mandatory: OMB Memorandum M-25-21 requires each agency to designate a <strong>Chief AI Officer (CAIO)</strong>.</p>
+
+                <h3>Typical CAIO Responsibilities</h3>
+                <ul>
+                    <li>Leading the organization's AI strategy and promoting responsible adoption</li>
+                    <li>Coordinating AI governance, including the AI inventory and risk management practices</li>
+                    <li>Overseeing compliance with applicable AI law and policy</li>
+                    <li>Advising leadership on AI risks and opportunities</li>
+                    <li>Building AI capability and literacy across the workforce</li>
+                </ul>
+
+                <h3>Relationships With Other Senior Roles</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Role</th><th>Shared Territory With the CAIO</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Chief Information Officer</td><td>Infrastructure, platforms, and technology architecture</td></tr>
+                        <tr><td>Chief Data Officer</td><td>Data quality, data governance, and training data</td></tr>
+                        <tr><td>Chief Information Security Officer</td><td>AI security, adversarial threats, and AI-related incidents</td></tr>
+                        <tr><td>Data Protection Officer</td><td>DPIAs, lawful basis, and data subject rights</td></tr>
+                        <tr><td>General Counsel</td><td>Regulatory compliance, liability, and contracts</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">A Title Without Authority</div>
+                    <p>A CAIO who can promote AI but cannot pause a non-compliant system has only half a role. Define clearly whether the CAIO can block or suspend deployments, and how disagreements with business owners are escalated.</p>
+                </div>`
+            },
+            {
+                title: 'Board and Governing Body Oversight of AI',
+                content: `<p>Boards and governing bodies do not need technical expertise in AI, but they do need enough literacy and information to exercise genuine oversight.</p>
+
+                <h3>Questions Every Governing Body Should Be Able to Answer</h3>
+                <ol>
+                    <li>What AI systems does the organization use, and which are high-risk or high-impact?</li>
+                    <li>What is our risk appetite for AI, and has it been formally approved?</li>
+                    <li>Who is accountable for each significant AI system?</li>
+                    <li>What AI incidents or near misses have occurred, and what was learned?</li>
+                    <li>Which laws and regulatory deadlines apply to our AI, and are we on track?</li>
+                    <li>How do we know our human oversight arrangements actually work?</li>
+                    <li>What is our dependence on external AI providers, and what happens if one fails?</li>
+                </ol>
+
+                <h3>Structural Choices</h3>
+                <ul>
+                    <li><strong>Where AI oversight sits:</strong> an existing risk or audit committee, a technology committee, or the full board - with a clear statement of which.</li>
+                    <li><strong>Competence:</strong> board training on AI, and in some cases recruiting members with relevant expertise or appointing external advisers.</li>
+                    <li><strong>Reporting cadence:</strong> regular AI risk reporting (see Module 5.4), plus immediate escalation criteria for serious incidents.</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Practical Tip</div>
+                    <p>If board members cannot answer question 1 - what AI the organization uses - every other governance activity is built on sand. An inventory, reported to the board, is often the single highest-value first step.</p>
+                </div>`
+            },
+            {
+                title: 'Policy Architecture: From Principles to Procedures',
+                content: `<p>Effective governance needs a coherent hierarchy of documents, each with a different purpose and audience. Many organizations stall at a statement of AI principles without building the layers beneath it.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Layer</th><th>Purpose</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Principles</strong></td><td>High-level values</td><td>"We will use AI in ways that are fair, transparent, and accountable."</td></tr>
+                        <tr><td><strong>Policy</strong></td><td>Mandatory rules and accountabilities, approved by leadership</td><td>AI Policy: all AI systems must be inventoried, risk-classified, and approved before use</td></tr>
+                        <tr><td><strong>Standards</strong></td><td>Specific, measurable requirements</td><td>Risk classification standard; minimum testing standard for high-risk systems</td></tr>
+                        <tr><td><strong>Procedures</strong></td><td>Step-by-step processes</td><td>AI project intake procedure; incident response procedure</td></tr>
+                        <tr><td><strong>Guidelines</strong></td><td>Recommended practice and help</td><td>Guidance on writing plain-language explanations</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Policies Most Organizations Need</h3>
+                <ul>
+                    <li>An overarching AI policy (required as the ISO/IEC 42001 Clause 5.2 AI policy)</li>
+                    <li>A generative AI acceptable use policy for staff</li>
+                    <li>An AI risk classification and approval standard</li>
+                    <li>AI procurement requirements (see Course 4)</li>
+                    <li>An AI incident response procedure</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">The Principles Trap</div>
+                    <p>Publishing principles without policy, standards, and procedures is a common form of "ethics washing": it signals commitment without changing behavior. Ask of any principle, "which mandatory rule and which procedure put this into practice?"</p>
+                </div>`
             }
         ],
         assessment: {
@@ -3955,6 +4064,30 @@ const COURSE_5_CONTENT = {
                     type: 'free-text',
                     question: 'Why is executive sponsorship considered essential for AI governance success?',
                     sampleAnswer: 'Executive sponsorship provides the authority and resources that governance functions need to be effective rather than merely advisory. Without executive backing, governance bodies lack the power to require compliance, resolve disputes, or stop problematic projects. Executives also signal organizational priority and help embed governance into culture.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which standard is written specifically for governing bodies (boards and their equivalents) on the governance implications of using AI?',
+                    options: ['ISO/IEC 42001', 'ISO/IEC 38507', 'ISO/IEC 22989', 'ISO/IEC 29119-11'],
+                    correct: 1,
+                    explanation: 'ISO/IEC 38507:2022 addresses governing bodies; ISO/IEC 42001 specifies the management system; 22989 covers terminology; 29119-11 covers testing.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An organization has published AI principles but has no AI policy, standards, or procedures. What risk does this create?',
+                    options: [
+                        'No risk - principles are sufficient',
+                        '"Ethics washing": signaling commitment without mechanisms that change behavior',
+                        'Violation of ISO 9001',
+                        'Automatic EU AI Act penalties'
+                    ],
+                    correct: 1,
+                    explanation: 'Principles alone do not create mandatory rules, measurable requirements, or processes, so they rarely change how AI is actually built and used.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'You are briefing a new board on AI oversight. Which three questions would you prioritize, and why?',
+                    sampleAnswer: 'First, "What AI systems do we use, and which are high-risk?" - because without an inventory no other oversight is possible. Second, "What is our approved risk appetite for AI, and who is accountable for each significant system?" - because accountability and tolerance must be set by the governing body, not left implicit. Third, "What AI incidents or near misses have occurred and what did we learn?" - because incident reporting is the clearest evidence of whether governance works in practice. Together these establish visibility, accountability, and feedback.'
                 }
             ]
         }
@@ -4019,6 +4152,86 @@ const COURSE_5_CONTENT = {
                     <div class="info-box-title">A Hard Truth</div>
                     <p>If your organization has previously punished, sidelined, or ignored someone for raising a legitimate AI ethics concern, no policy update will repair the culture until that pattern is visibly and credibly reversed.</p>
                 </div>`
+            },
+            {
+                title: 'AI Literacy as an Organizational Responsibility',
+                content: `<p>People cannot raise concerns about risks they don't recognize. AI literacy is therefore a foundation of ethical culture - and in the EU it has been a legal expectation since February 2025.</p>
+
+                <h3>EU AI Act Article 4</h3>
+                <p>Article 4 addresses AI literacy: the skills, knowledge, and understanding that allow providers, deployers, and affected persons to make informed use of AI systems and to be aware of their opportunities, risks, and possible harms. As originally adopted, it required providers and deployers to take measures to ensure, to their best extent, a sufficient level of AI literacy among staff dealing with AI systems. The 2026 Digital Omnibus amendment softened this requirement - but the practical case for literacy is unchanged, and the Act's human oversight provisions (Articles 14 and 26) still require that overseers be competent and trained.</p>
+
+                <h3>Designing a Role-Based Literacy Program</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Audience</th><th>What They Need</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>All staff</td><td>What AI is and isn't; the acceptable use policy; how to spot and report concerns; data protection basics when using AI tools</td></tr>
+                        <tr><td>Users and overseers of AI systems</td><td>The specific system's capabilities, limitations, and error patterns; automation bias; when and how to override</td></tr>
+                        <tr><td>Technical teams</td><td>Bias testing, explainability, privacy-preserving techniques, security threats, and documentation duties</td></tr>
+                        <tr><td>Managers and procurement</td><td>Risk classification, vendor due diligence, and contract protections</td></tr>
+                        <tr><td>Leadership and boards</td><td>Strategic risk, accountability, regulatory exposure, and the questions to ask</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Measure Understanding, Not Attendance</div>
+                    <p>Course completion rates show who clicked through training, not who understood it. Scenario-based assessments - like the knowledge checks in this program - give better evidence of literacy.</p>
+                </div>`
+            },
+            {
+                title: 'Speak-Up Channels and Whistleblower Protection',
+                content: `<p>A culture that wants concerns raised must protect the people who raise them. AI-specific law increasingly builds in that protection.</p>
+
+                <h3>Legal Protections</h3>
+                <ul>
+                    <li><strong>EU AI Act Article 87:</strong> applies the EU Whistleblower Protection Directive (2019/1937) to reports of infringements of the AI Act, extending its protections against retaliation and its requirements for reporting channels.</li>
+                    <li><strong>California SB 53 (Transparency in Frontier AI Act):</strong> protects employees of large frontier AI developers who report specified catastrophic-risk concerns, and requires internal anonymous reporting processes.</li>
+                    <li><strong>General whistleblowing and public-interest disclosure laws</strong> in many jurisdictions also cover reports of unlawful AI use by public bodies.</li>
+                </ul>
+
+                <h3>Designing Effective Speak-Up Channels</h3>
+                <ul>
+                    <li>Offer multiple routes, including one that bypasses the reporter's line management</li>
+                    <li>Allow anonymous or confidential reporting</li>
+                    <li>Acknowledge reports promptly and give feedback on what was done</li>
+                    <li>Make clear that concerns about AI ethics, bias, and safety - not only fraud - are in scope</li>
+                    <li>Track retaliation complaints and treat them as serious governance failures</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Channels Are Only as Good as the Response</div>
+                    <p>An anonymous hotline that produces no visible action teaches staff that speaking up is pointless. Publish anonymized summaries of concerns raised and actions taken, so people can see the system works.</p>
+                </div>`
+            },
+            {
+                title: 'Running an AI Ethics Review Board Well',
+                content: `<p>Many organizations create an AI ethics board or review committee. Whether it strengthens culture or becomes window dressing depends on design choices.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Design Question</th><th>Effective Approach</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mandate</td><td>A written terms of reference stating what the board reviews (for example, all high-risk systems) and when</td></tr>
+                        <tr><td>Decision rights</td><td>Clarity on whether its recommendations are advisory or binding, and how disagreements are escalated</td></tr>
+                        <tr><td>Composition</td><td>Technical, legal, policy, operational, and ethics expertise, plus external or community members who bring perspectives the organization lacks</td></tr>
+                        <tr><td>Independence</td><td>Members who are not responsible for delivering the projects they review</td></tr>
+                        <tr><td>Timing</td><td>Review early enough to change design, not only just before launch</td></tr>
+                        <tr><td>Transparency</td><td>Recorded decisions and reasoning; summaries published where appropriate</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Signs of Ethics Washing</div>
+                    <ul>
+                        <li>The board has never changed or stopped a project</li>
+                        <li>It meets after key decisions have been made</li>
+                        <li>Members lack access to the information needed to assess systems</li>
+                        <li>Its existence is publicized but its decisions are not</li>
+                    </ul>
+                    <p>A board that never says "no" or "not yet" is not providing oversight.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -4039,6 +4252,30 @@ const COURSE_5_CONTENT = {
                     type: 'free-text',
                     question: 'What single leadership action does the most to build (or destroy) an organization\'s ethical AI culture, according to this module?',
                     sampleAnswer: 'How leadership visibly responds when someone raises a genuine ethics or governance concern - especially if it means delaying a launch or adding cost - does more to build or destroy the culture than any policy, training program, or values statement. A leader who visibly credits and acts on a raised concern builds trust that the process is real; a leader who dismisses or penalizes someone for raising a concern signals, regardless of stated policy, that raising concerns is unsafe.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which EU AI Act provision extends EU whistleblower protections to people reporting infringements of the Act?',
+                    options: ['Article 4', 'Article 14', 'Article 87', 'Article 99'],
+                    correct: 2,
+                    explanation: 'Article 87 applies the Whistleblower Protection Directive (2019/1937) to reporting AI Act infringements.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An AI ethics board has reviewed 40 projects over three years, approved all of them unchanged, and typically meets a week before launch. This most likely indicates:',
+                    options: [
+                        'Exceptionally well-designed projects',
+                        'A board that is not providing effective oversight - reviewing too late and never changing outcomes',
+                        'That the board should be disbanded because AI has no risks',
+                        'Compliance with ISO/IEC 42001'
+                    ],
+                    correct: 1,
+                    explanation: 'Late timing and a record of never changing or stopping anything are classic signs of ethics washing rather than genuine review.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Design a simple role-based AI literacy plan for a government agency, naming at least three audiences and what each needs.',
+                    sampleAnswer: 'All staff: what AI is, the generative AI acceptable use policy (including what data must never be entered into AI tools), and how to report concerns. Caseworkers who oversee an eligibility system: that system\'s limitations and error patterns, automation bias, and when and how to override. Procurement and managers: risk classification, vendor due diligence, and key contract protections. Leadership and the board: strategic and regulatory risk, accountability, and the oversight questions to ask. I would assess understanding through scenario-based questions rather than completion rates.'
                 }
             ]
         }
@@ -4101,6 +4338,101 @@ const COURSE_5_CONTENT = {
                     <div class="info-box-title">Case in Point</div>
                     <p>Contrast two agencies' responses to a discovered fairness issue: one issues a defensive, minimizing statement and is later found to have known about the issue for months, permanently damaging public trust. The other proactively discloses the issue as soon as confirmed, explains remediation steps clearly, and is subsequently seen as a credible, trustworthy actor - despite the underlying failure being similar in severity.</p>
                 </div>`
+            },
+            {
+                title: 'Public Transparency Mechanisms for Government AI',
+                content: `<p>Proactive, standing transparency - publishing what AI a public body uses before anyone asks - builds more trust than reactive disclosure. Several established models exist.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Mechanism</th><th>Where</th><th>What Is Published</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>City algorithm registers</td><td>Amsterdam and Helsinki (from 2020), followed by other cities</td><td>Plain-language descriptions of algorithmic systems in use, their purpose, data, and human oversight</td></tr>
+                        <tr><td>Algorithmic Transparency Recording Standard (ATRS)</td><td>UK central government</td><td>Standardized records of algorithmic tools used in decision-making</td></tr>
+                        <tr><td>Federal AI use case inventories</td><td>US federal agencies (OMB M-25-21)</td><td>Annual public inventories of AI use cases, identifying high-impact uses</td></tr>
+                        <tr><td>EU database for high-risk AI systems</td><td>European Union (EU AI Act Articles 49 and 71)</td><td>Registration of high-risk systems and, for public authorities, their use - much of it publicly accessible</td></tr>
+                        <tr><td>Algorithmic Impact Assessment publication</td><td>Government of Canada</td><td>Completed impact assessments for automated decision systems</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Write for the Public, Not the Regulator</div>
+                    <p>A register entry that only a data scientist can understand fails its purpose. Good entries answer, in plain language: what does the system do, why do we use it, what data does it use, who checks its outputs, and how can I challenge a decision?</p>
+                </div>`
+            },
+            {
+                title: 'Meaningful Public Engagement',
+                content: `<p>Communication is not only telling people what you have decided. For consequential or contested uses of AI, engaging the public <em>before</em> decisions are made produces better decisions and more legitimate ones.</p>
+
+                <h3>Engagement Methods</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Method</th><th>How It Works</th><th>Best For</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Public consultation</td><td>Open invitation to comment on a proposal</td><td>Broad input; legally required consultations</td></tr>
+                        <tr><td>Citizens' jury or panel</td><td>A small, demographically representative group hears evidence and deliberates to reach recommendations</td><td>Contested ethical trade-offs, such as whether to use facial recognition</td></tr>
+                        <tr><td>Citizens' assembly</td><td>A larger representative body deliberating over several sessions</td><td>Major policy questions about AI's role in public services</td></tr>
+                        <tr><td>Community advisory group</td><td>Ongoing group representing affected communities</td><td>Continuing oversight of a specific system</td></tr>
+                        <tr><td>User research</td><td>Testing with people who will actually be affected</td><td>Designing notices, explanations, and appeal routes</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Engagement Must Be Able to Change the Outcome</div>
+                    <p>If the decision is already made, call the exercise what it is - information, not consultation. Engagement that cannot influence the outcome damages trust more than no engagement at all. Report back to participants on what changed as a result of their input, and why other suggestions were not adopted.</p>
+                </div>`
+            },
+            {
+                title: 'Communicating Error Rates and Uncertainty Honestly',
+                content: `<p>How statistics are presented shapes how they are understood. Decision-makers and the public routinely misread percentages and probabilities, so communicators bear responsibility for presenting AI performance clearly.</p>
+
+                <h3>Use Natural Frequencies</h3>
+                <p>Research on risk communication (notably by Gerd Gigerenzer and colleagues) shows people understand <strong>natural frequencies</strong> far better than percentages or conditional probabilities.</p>
+                <div class="info-box example">
+                    <div class="info-box-title">Same Facts, Different Clarity</div>
+                    <p><strong>Percentage framing:</strong> "The fraud model is 97% accurate."</p>
+                    <p><strong>Natural frequency framing:</strong> "Out of every 10,000 claims, about 100 are actually fraudulent. The model correctly flags about 90 of those. It also wrongly flags about 290 genuine claims. So of the roughly 380 claims it flags, only about 1 in 4 is actually fraud."</p>
+                    <p>Both can describe the same system. Only the second reveals that most flagged people are innocent - a fact that should shape how flagged cases are handled.</p>
+                </div>
+
+                <h3>Other Principles</h3>
+                <ul>
+                    <li><strong>Report both error types</strong> - false positives and false negatives - and who bears each.</li>
+                    <li><strong>Report subgroup differences</strong>, not just averages.</li>
+                    <li><strong>Avoid false precision:</strong> "about 3%" with a stated margin of error is more honest than "2.847%."</li>
+                    <li><strong>Say what you don't know</strong>, including where data is too thin to draw conclusions.</li>
+                </ul>`
+            },
+            {
+                title: 'Disclosure Duties and Writing Good Notices',
+                content: `<p>Telling people when AI is involved is increasingly a legal requirement, not just good practice.</p>
+
+                <h3>Key Disclosure Obligations</h3>
+                <ul>
+                    <li><strong>EU AI Act Article 50(1):</strong> people must be informed that they are interacting with an AI system (such as a chatbot), unless this is obvious from the context.</li>
+                    <li><strong>Article 50(2):</strong> providers of systems generating synthetic audio, images, video, or text must mark outputs in a machine-readable format as artificially generated (applicable from 2 December 2026).</li>
+                    <li><strong>Article 50(3)-(4):</strong> deployers must inform people exposed to emotion recognition or biometric categorization, and disclose deepfakes and AI-generated text published to inform the public on matters of public interest (unless subject to human editorial review and responsibility).</li>
+                    <li><strong>Article 26(11):</strong> deployers of high-risk systems that make or assist decisions about people must inform those people.</li>
+                    <li><strong>Texas TRAIGA:</strong> government agencies must disclose to consumers when they are interacting with AI.</li>
+                    <li><strong>GDPR Articles 13-14:</strong> information on automated decision-making, including meaningful information about the logic involved.</li>
+                </ul>
+
+                <h3>What a Good Notice Includes</h3>
+                <ol>
+                    <li>That AI is being used, and for what</li>
+                    <li>What role it plays (does it decide, or assist a human who decides?)</li>
+                    <li>What information it uses about the person</li>
+                    <li>How to get an explanation of a decision</li>
+                    <li>How to request human review or appeal, with deadlines</li>
+                    <li>Where to find more information (such as a register entry)</li>
+                </ol>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Test Notices With Real People</div>
+                    <p>Notices written by lawyers for compliance often fail the people they're meant for. Test drafts with members of the affected population, including people with lower literacy or limited proficiency in the main language, and revise until they are understood.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -4121,6 +4453,35 @@ const COURSE_5_CONTENT = {
                     type: 'free-text',
                     question: 'Why does proactive, honest incident disclosure often preserve more trust than a delayed or defensive response, even though it means admitting a failure sooner?',
                     sampleAnswer: 'Delayed or defensive disclosure, if later revealed to have concealed a known issue, is typically perceived as a deliberate cover-up, which damages trust far more severely and durably than the original failure itself. Proactive disclosure - even while some details are still being investigated - signals that the organization takes the issue seriously and is not trying to hide it, which tends to preserve stakeholder and public trust even through a genuine failure.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under EU AI Act Article 50(1), when must people be told they are interacting with an AI system such as a chatbot?',
+                    options: [
+                        'Never - disclosure is optional',
+                        'Unless it is obvious from the context, they must be informed they are interacting with AI',
+                        'Only if they ask',
+                        'Only for systems classified as high-risk'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 50(1) requires that people be informed they are interacting with an AI system unless this is obvious from the circumstances - regardless of whether the system is high-risk.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which risk communication technique is most effective for helping non-specialists understand an AI system\'s error rates?',
+                    options: [
+                        'Reporting a single overall accuracy percentage',
+                        'Natural frequencies, e.g., "out of 10,000 cases, about X are wrongly flagged"',
+                        'Using many decimal places to show precision',
+                        'Presenting only the false negative rate'
+                    ],
+                    correct: 1,
+                    explanation: 'Research shows people understand natural frequencies much better than percentages or conditional probabilities, which helps reveal facts like how many flagged people are actually innocent.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Draft the key points of a plain-language notice for citizens whose benefit applications are prioritized with the help of an AI system.',
+                    sampleAnswer: 'We use a computer system to help decide the order in which applications are reviewed. It does not decide whether you receive a benefit - a caseworker makes that decision. The system uses information from your application, such as your household and circumstances. If you want to know how your application was handled, you can ask for an explanation. If you disagree with a decision, you can request a review by a different member of staff within [X] days. More information about this system, including how we check it for fairness, is available at [register link].'
                 }
             ]
         }
@@ -4183,6 +4544,104 @@ const COURSE_5_CONTENT = {
                     <div class="info-box-title">A Common Gap</div>
                     <p>Many boards receive detailed reports on financial and cybersecurity risk but little to no aggregate visibility into AI risk, even as AI systems increasingly influence consequential decisions. Closing this reporting gap is a core strategic leadership responsibility, not merely a technical governance function's job.</p>
                 </div>`
+            },
+            {
+                title: 'Integrating AI Into Enterprise Risk Management',
+                content: `<p>AI risk should not live in a separate silo. It should be managed through the organization's existing enterprise risk management (ERM) framework, with AI-specific adaptations.</p>
+
+                <h3>The Standards Lineage</h3>
+                <ul>
+                    <li><strong>ISO 31000:2018</strong> - the general international standard for risk management: principles, framework, and the process of identifying, analyzing, evaluating, treating, monitoring, and communicating risk.</li>
+                    <li><strong>ISO/IEC 23894:2023</strong> - guidance on AI risk management that explicitly adapts ISO 31000 to AI, adding AI-specific risk sources and considerations across the lifecycle.</li>
+                    <li><strong>COSO ERM</strong> - an enterprise risk framework widely used in finance and audit, which organizations often extend to AI.</li>
+                    <li><strong>NIST AI RMF</strong> - designed to be compatible with existing risk frameworks rather than replace them (see Course 3, Module 3.2).</li>
+                </ul>
+
+                <h3>An AI Risk Taxonomy for the Enterprise Register</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Examples</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rights and fairness</td><td>Discrimination, privacy violations, lack of due process</td></tr>
+                        <tr><td>Safety and reliability</td><td>Erroneous outputs, model drift, hallucination</td></tr>
+                        <tr><td>Security</td><td>Adversarial attacks, prompt injection, data leakage</td></tr>
+                        <tr><td>Legal and regulatory</td><td>Non-compliance with AI, data protection, or sectoral law</td></tr>
+                        <tr><td>Third-party and supply chain</td><td>Vendor failure, foundation model changes, lock-in</td></tr>
+                        <tr><td>Operational</td><td>Loss of manual capability, skills gaps, cost overruns</td></tr>
+                        <tr><td>Strategic and reputational</td><td>Loss of public trust, political consequences</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Use the Language the Board Already Knows</div>
+                    <p>Expressing AI risks in the same scales, categories, and reporting formats as other enterprise risks makes them comparable - and makes it much more likely the board will engage with them.</p>
+                </div>`
+            },
+            {
+                title: 'Setting an AI Risk Appetite',
+                content: `<p>A <strong>risk appetite statement</strong> defines how much risk of different kinds the organization is willing to accept in pursuit of its objectives. Without one, every AI decision is made against an unstated - and therefore inconsistent - tolerance. Setting it is a governing body responsibility (see ISO/IEC 38507 in Module 5.1).</p>
+
+                <h3>Example Appetite Statements</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Area</th><th>Example Statement</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rights-affecting decisions</td><td>"We have a <strong>very low</strong> appetite for AI-related risk to individuals' rights. No AI system will make a final adverse decision about eligibility for essential services without meaningful human review."</td></tr>
+                        <tr><td>Fairness</td><td>"We will not deploy a system where error rates for any protected group exceed those for the best-served group by more than an approved, documented tolerance."</td></tr>
+                        <tr><td>Internal productivity</td><td>"We have a <strong>moderate</strong> appetite for risk in using approved generative AI tools for internal drafting, subject to the acceptable use policy and human review of outputs."</td></tr>
+                        <tr><td>Prohibited uses</td><td>"We have <strong>zero</strong> appetite for uses prohibited by law or inconsistent with our values, including social scoring and covert emotion recognition."</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Make It Operational</div>
+                    <p>An appetite statement only matters if it translates into specific tolerances that review processes can check: thresholds, prohibited uses, and mandatory controls. "We take AI risk seriously" is not an appetite statement.</p>
+                </div>`
+            },
+            {
+                title: 'Lessons From Banking: Model Risk Management and SR 11-7',
+                content: `<p>Financial services have managed "model risk" for over a decade, and their approach is directly relevant to government AI. The cornerstone is the US Federal Reserve and Office of the Comptroller of the Currency's <strong>Supervisory Guidance on Model Risk Management</strong> (SR 11-7 / OCC 2011-12, April 2011).</p>
+
+                <h3>Core Concepts</h3>
+                <ul>
+                    <li><strong>Model risk</strong> arises from models that are fundamentally flawed and from models used incorrectly or inappropriately - both design and use matter.</li>
+                    <li><strong>Effective challenge:</strong> critical analysis by objective, informed parties who can identify limitations and assumptions and produce appropriate change. Effective challenge requires competence, influence, and incentives - a reviewer without authority or expertise is not effective challenge.</li>
+                    <li><strong>Independent validation</strong> covering conceptual soundness, ongoing monitoring, and outcomes analysis (comparing predictions to actual results).</li>
+                    <li><strong>Model inventory</strong> of all models in use, with their purpose, owners, and validation status.</li>
+                    <li><strong>Governance</strong>: board-approved policies, clear roles, and internal audit review of the whole framework.</li>
+                </ul>
+
+                <div class="info-box example">
+                    <div class="info-box-title">Why Government Should Borrow This</div>
+                    <p>SR 11-7 anticipated, years before current AI laws, the core ideas of inventories, independent validation, ongoing monitoring, and effective challenge. Its concept of effective challenge is especially useful: it asks not merely whether a review occurred, but whether the reviewer had the competence, influence, and incentive to change the outcome. This course's companion "Model Risk Management" book course explores these practices in depth.</p>
+                </div>`
+            },
+            {
+                title: 'Concentration, Dependency, and Systemic Risk',
+                content: `<p>Some AI risks only become visible at the portfolio level, when many systems share a common dependency.</p>
+
+                <h3>Sources of Concentration Risk</h3>
+                <ul>
+                    <li><strong>Foundation model concentration:</strong> many of an organization's AI tools may depend on a small number of foundation model providers. A change, outage, price rise, or withdrawal by one provider can affect many services at once.</li>
+                    <li><strong>Cloud infrastructure concentration:</strong> many systems may run on a single cloud provider or region.</li>
+                    <li><strong>Correlated failures:</strong> systems built on the same model may share the same blind spots or vulnerabilities, so one failure mode can appear everywhere simultaneously.</li>
+                    <li><strong>Skills concentration:</strong> knowledge of critical systems held by very few staff or a single contractor.</li>
+                </ul>
+
+                <h3>Managing It</h3>
+                <ul>
+                    <li>Map dependencies in the AI inventory and risk register (see the register fields earlier in this module)</li>
+                    <li>Run scenario exercises: "Our main foundation model provider withdraws service with 30 days' notice - what happens?"</li>
+                    <li>Maintain fallback options and tested manual processes for critical services</li>
+                    <li>Consider multi-provider strategies where the criticality justifies the cost</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Systemic Risk Beyond the Organization</div>
+                    <p>Regulators share this concern at a societal level: the EU AI Act's special regime for general-purpose AI models with "systemic risk" exists precisely because failures in widely used models can propagate across thousands of downstream applications.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -4203,6 +4662,30 @@ const COURSE_5_CONTENT = {
                     type: 'free-text',
                     question: 'What should an effective executive AI risk report prioritize, and what is a common failure mode to avoid?',
                     sampleAnswer: 'An effective report should lead with a small number of the highest-priority risks and their current status, clearly distinguish between risks being actively mitigated versus risks knowingly accepted (with named ownership), and show trend over time rather than just a snapshot. A common failure mode is producing an exhaustive, undifferentiated list of every identified risk with no prioritization, which boards and executives will not meaningfully engage with, effectively defeating the purpose of the report.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which standard provides guidance on AI risk management by explicitly adapting the general ISO 31000 risk management standard?',
+                    options: ['ISO/IEC 42001', 'ISO/IEC 23894', 'ISO 9001', 'ISO/IEC 27001'],
+                    correct: 1,
+                    explanation: 'ISO/IEC 23894:2023 adapts ISO 31000 risk management principles and processes to AI.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In SR 11-7\'s model risk management guidance, what does "effective challenge" require?',
+                    options: [
+                        'That every model be approved by a regulator',
+                        'Critical analysis by objective, informed parties with the competence, influence, and incentives to bring about change',
+                        'That models be rebuilt annually',
+                        'That only the model developer review the model'
+                    ],
+                    correct: 1,
+                    explanation: 'Effective challenge is defined by the reviewer\'s ability to actually change outcomes - which depends on competence, influence, and incentives - not merely on a review taking place.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Write a short AI risk appetite statement for rights-affecting decisions in a government agency, and explain how it would be used in practice.',
+                    sampleAnswer: 'Example: "We have a very low appetite for AI-related risk to individuals\' rights. No AI system will make a final adverse decision on eligibility for essential services without meaningful human review; error-rate disparities between protected groups must stay within approved, documented tolerances; and any use prohibited by law has zero tolerance." In practice, review processes would check every proposed system against these tolerances: a system without human review of adverse decisions, or exceeding fairness tolerances, could not be approved without an explicit, recorded exception decided at board level.'
                 }
             ]
         }
@@ -4212,19 +4695,76 @@ const COURSE_5_CONTENT = {
         sections: [
             {
                 title: 'Emerging Trends Leaders Must Track',
-                content: `<p>AI governance is one of the fastest-moving policy and technology areas any leader will manage. Strategic leaders need mechanisms to stay current, since the specific facts (which regulations are in force, which frameworks are current) will keep changing after this course is completed.</p>
+                content: `<p>AI governance is one of the fastest-moving policy and technology areas any leader will manage. The specific facts - which regulations are in force, which frameworks are current - will keep changing after this course is completed. As of December 2026, these are the trends most likely to shape the next few years.</p>
 
                 <h3>Trends Shaping the Next Phase of AI Governance</h3>
                 <ul>
-                    <li><strong>Agentic AI:</strong> The shift from AI systems that produce a single output for human review toward autonomous agents that plan and take multi-step actions is creating governance challenges (unauthorized privilege escalation, goal drift) that most current frameworks were not designed around - covered in depth in Course 3's Global Regulatory Landscape module.</li>
-                    <li><strong>Regulatory fragmentation versus harmonization:</strong> Jurisdictions are moving in different directions simultaneously - the EU pursuing (and now partially delaying) comprehensive regulation, the US shifting toward a deregulatory federal posture while individual states legislate independently, and international bodies alternating between safety-focused and adoption-focused framing across successive summits.</li>
-                    <li><strong>Frontier model governance:</strong> As the most capable AI models grow more powerful, dedicated governance approaches for "frontier" models (such as California's SB 53 safety and disclosure requirements) are emerging as a distinct regulatory category from general-purpose AI rules.</li>
-                    <li><strong>Standards maturation:</strong> ISO/IEC 42001 and its companion standards (impact assessment, certification body requirements) are maturing from novel to expected baseline practice, similar to the trajectory ISO 27001 followed for information security.</li>
+                    <li><strong>Agentic AI moves from pilot to production:</strong> autonomous agents that plan and take multi-step actions create risks - unauthorized actions, goal drift, hijacking through prompt injection - that most current policies were not designed for. The first dedicated frameworks (Singapore's agentic AI framework, now at version 1.5, and the UC Berkeley agentic profile) exist, and IEEE standards are in development, but practice is still maturing (see Course 3, Module 3.4).</li>
+                    <li><strong>Regulatory recalibration:</strong> the EU has simplified and delayed parts of the AI Act through the 2026 Digital Omnibus while keeping its core structure; the US federal government favors deregulation and challenges state laws while states keep legislating; South Korea has a comprehensive law in force. Expect continued divergence rather than global convergence in the near term.</li>
+                    <li><strong>Content provenance becomes mandatory:</strong> labeling and machine-readable marking of AI-generated content is now required in several jurisdictions - the EU (Article 50(2), applicable from 2 December 2026), China (since September 2025), and California (SB 942). Agencies that publish or receive content at scale will need provenance practices.</li>
+                    <li><strong>Frontier model governance as a distinct category:</strong> the most capable models face their own regimes - the EU's systemic-risk GPAI rules and Code of Practice, and California's SB 53 - focused on evaluations, safety frameworks, and incident reporting.</li>
+                    <li><strong>Standards maturation:</strong> ISO/IEC 42001 and its companions (42005 impact assessment, 42006 certification bodies) are becoming expected baseline practice, and EU harmonised standards for high-risk systems are expected ahead of the 2027 deadline.</li>
                 </ul>
 
                 <div class="info-box important">
                     <div class="info-box-title">The One Durable Certainty</div>
                     <p>The specific regulations, frameworks, and dates in this course will continue to change. What will not change is the underlying need for the governance capabilities this program builds: risk assessment, human oversight, monitoring, documentation, and an organizational culture that takes ethical AI seriously.</p>
+                </div>`
+            },
+            {
+                title: 'Frontier AI Safety: Evaluations and Capability Thresholds',
+                content: `<p>Beyond the everyday risks of deployed AI systems, governments and leading developers increasingly focus on risks from the most capable "frontier" models - for example, misuse to assist cyberattacks or the development of chemical or biological weapons, or loss of control over highly autonomous systems.</p>
+
+                <h3>Key Mechanisms</h3>
+                <ul>
+                    <li><strong>International AI Safety Report:</strong> first published in January 2025 following the Bletchley Park summit, chaired by Yoshua Bengio and authored by around 100 international experts, it synthesizes the scientific evidence on capabilities and risks of general-purpose AI - a useful neutral reference for leaders.</li>
+                    <li><strong>Frontier safety frameworks:</strong> several leading developers publish frameworks defining capability thresholds which, if reached in evaluations, trigger stronger safeguards or a decision not to deploy. California's SB 53 now requires large frontier developers to publish such frameworks.</li>
+                    <li><strong>EU systemic-risk regime:</strong> GPAI models presumed to have systemic risk (training compute above 10<sup>25</sup> FLOPs, or designated) must perform evaluations including adversarial testing, assess and mitigate systemic risks, and report serious incidents. The Code of Practice's Safety and Security chapter sets out how.</li>
+                    <li><strong>Government evaluation bodies:</strong> national AI safety and security institutes - including the UK AI Security Institute and the US Center for AI Standards and Innovation - test frontier models and coordinate internationally.</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Why This Matters to a Government Agency</div>
+                    <p>Most agencies will never build a frontier model, but many will deploy products built on one. A provider's published safety framework, evaluation results, and Code of Practice commitments are legitimate due diligence evidence when procuring foundation-model-based tools.</p>
+                </div>`
+            },
+            {
+                title: 'AI and the Environment',
+                content: `<p>Training and running AI systems consumes significant electricity and, for data center cooling, water. Environmental impact is increasingly treated as an AI governance issue rather than solely a facilities concern.</p>
+
+                <h3>The Scale of the Issue</h3>
+                <p>The International Energy Agency's <em>Energy and AI</em> report (April 2025) projected that global data center electricity consumption could roughly double by 2030, to around 945 TWh, with AI a major driver. Local impacts - on grid capacity and water supply where large data centers cluster - can be significant even where global shares appear modest.</p>
+
+                <h3>Where It Appears in Governance Frameworks</h3>
+                <ul>
+                    <li><strong>UNESCO Recommendation on the Ethics of AI:</strong> environment and ecosystem flourishing is one of its four core values (see Course 1, Module 1.2).</li>
+                    <li><strong>OECD AI Principles:</strong> "inclusive growth, sustainable development and well-being" includes environmental sustainability.</li>
+                    <li><strong>EU AI Act:</strong> GPAI model providers' technical documentation must include known or estimated energy consumption of the model (Annex XI).</li>
+                </ul>
+
+                <h3>Practical Levers for Public Bodies</h3>
+                <ul>
+                    <li><strong>Right-size the model:</strong> a smaller or task-specific model often meets the need at a fraction of the energy cost of the largest general-purpose model.</li>
+                    <li><strong>Ask in procurement:</strong> request energy use information and providers' energy sourcing and efficiency commitments.</li>
+                    <li><strong>Question the need:</strong> include environmental cost in the initial "is AI the right solution?" assessment.</li>
+                </ul>`
+            },
+            {
+                title: 'AI and the Public-Sector Workforce',
+                content: `<p>AI changes how public servants work. Leaders are responsible for managing that change fairly - and doing so well is also essential to safe AI, because effective human oversight depends on a skilled, engaged workforce.</p>
+
+                <h3>Key Considerations</h3>
+                <ul>
+                    <li><strong>Augmentation vs. automation:</strong> the OECD's Employment Outlook 2023, focused on AI and the labor market, found that AI is changing the tasks within jobs more than eliminating jobs outright - so redesigning roles thoughtfully matters as much as headcount decisions.</li>
+                    <li><strong>Consultation:</strong> EU AI Act Article 26(7) requires deployers to inform workers' representatives and affected workers before putting a high-risk AI system into use in the workplace. Many jurisdictions have broader consultation duties through employment law and collective agreements.</li>
+                    <li><strong>Deskilling risk:</strong> when AI takes over tasks, staff can lose the expertise needed to oversee it, catch its errors, or take over if it fails. Deliberately preserve and exercise core skills.</li>
+                    <li><strong>Reskilling and new roles:</strong> AI creates demand for oversight, evaluation, data stewardship, and AI governance roles; invest in moving people into them.</li>
+                    <li><strong>AI in employment decisions:</strong> using AI for hiring, performance, or workforce management is high-risk under the EU AI Act (Annex III) and subject to specific rules in several US jurisdictions (see Course 3, Module 3.4).</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">The Oversight Paradox</div>
+                    <p>If efficiency gains from AI are fully converted into staff reductions, the remaining staff may lack the time to oversee the AI meaningfully - eroding the very safeguard that makes its use acceptable. Plan oversight capacity as part of any AI business case.</p>
                 </div>`
             },
             {
@@ -4253,6 +4793,8 @@ const COURSE_5_CONTENT = {
                     <li>Could our governance policies absorb a significant new regulatory requirement without a complete redesign?</li>
                     <li>Have we assessed whether any of our AI systems are moving toward more autonomous, agentic behavior that our current oversight model wasn't designed for?</li>
                     <li>Do we have genuine visibility into our aggregate AI risk exposure at the executive and board level (Module 5.4), not just individual project sign-offs?</li>
+                    <li>Do we know which of our tools depend on frontier models, and have we reviewed their providers' safety commitments?</li>
+                    <li>Have we considered the environmental and workforce effects of our AI use, not only its efficiency gains?</li>
                     <li>Is our organizational culture one where people would actually raise a concern about a new AI capability before it becomes a public incident?</li>
                 </ul>
 
@@ -4280,6 +4822,30 @@ const COURSE_5_CONTENT = {
                     type: 'free-text',
                     question: 'What is "horizon scanning" in the context of AI governance, and why does this course recommend assigning it explicit ownership rather than leaving it to ad hoc awareness?',
                     sampleAnswer: 'Horizon scanning is the practice of actively and systematically monitoring regulatory, technological, and industry developments relevant to an organization\'s AI systems, rather than only reacting after a change has already taken effect. Assigning explicit ownership matters because ad hoc awareness - relying on individuals to notice developments incidentally - reliably misses important changes, especially in a field moving as quickly as AI governance; without a named owner and a defined process, the organization is likely to discover major shifts (like a regulatory delay or a new governance framework) too late to prepare properly.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Under the EU AI Act, from when must providers mark AI-generated content in a machine-readable format (Article 50(2))?',
+                    options: ['2 February 2025', '2 August 2025', '2 December 2026', '2 August 2028'],
+                    correct: 2,
+                    explanation: 'The Article 50(2) machine-readable marking duty applies from 2 December 2026, after a short deferral under the 2026 amendment.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'What is the "oversight paradox" described in this module?',
+                    options: [
+                        'Oversight always slows AI down',
+                        'Converting all AI efficiency gains into staff cuts can leave too little capacity for the human oversight that makes AI use acceptable',
+                        'More oversight always means more errors',
+                        'Regulators cannot oversee AI'
+                    ],
+                    correct: 1,
+                    explanation: 'If staff reductions remove the time needed for meaningful review, the safeguard justifying the AI\'s use erodes; oversight capacity must be planned into business cases.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Your agency is choosing between a very large general-purpose model and a smaller task-specific model for document classification. Beyond accuracy and cost, what governance factors from this module would you weigh?',
+                    sampleAnswer: 'Environmental impact: a smaller, task-specific model usually uses far less energy, consistent with the sustainability values in the UNESCO Recommendation and OECD Principles. Dependency and concentration risk: relying on a single frontier model provider for many services increases exposure to that provider\'s changes or withdrawal. Explainability and testability: a narrower model is often easier to evaluate and monitor. If the large model were chosen, I would review the provider\'s safety framework and Code of Practice commitments and request energy information. I would choose the smallest model that reliably meets the requirement.'
                 }
             ]
         }
@@ -4302,6 +4868,56 @@ const COURSE_5_CONTENT = {
 
                 <h3>Program Completion</h3>
                 <p>Having completed all five courses - AI Governance Foundations, Technical AI Ethics & Safety, Regulatory Compliance & Risk Management, AI Implementation & Operations, and Strategic Leadership & Governance - you have covered the full spectrum from foundational AI literacy through executive-level governance strategy. Consider the two book-based courses (Principles of AI Governance, and Model Risk Management) for additional depth grounded in a single authoritative text.</p>`
+            },
+            {
+                title: 'Capstone Tool: An AI Governance Maturity Model',
+                content: `<p>Use this five-level model to assess where your organization stands today and to set a realistic target. Rate each dimension separately - most organizations are uneven, and the weakest dimension usually limits the others.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Dimension</th><th>Level 1: Ad hoc</th><th>Level 3: Defined</th><th>Level 5: Optimizing</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Inventory and visibility</strong></td><td>No list of AI systems; shadow AI unknown</td><td>Maintained inventory with risk classifications</td><td>Real-time inventory linked to risk register, monitoring, and public transparency entries</td></tr>
+                        <tr><td><strong>Policy and accountability</strong></td><td>Principles only, or nothing</td><td>Board-approved AI policy, standards, and named owners for each system</td><td>Policies reviewed against horizon scanning; accountability tested through audit</td></tr>
+                        <tr><td><strong>Risk and impact assessment</strong></td><td>Informal, inconsistent</td><td>Standard process aligned to NIST AI RMF / ISO/IEC 42001; DPIAs and FRIAs where required</td><td>Assessments informed by incident data and stakeholder input; risk appetite drives decisions</td></tr>
+                        <tr><td><strong>Technical assurance</strong></td><td>Accuracy testing only</td><td>Fairness, robustness, and explainability testing before launch</td><td>Automated evaluation gates, continuous monitoring, red-teaming, independent validation</td></tr>
+                        <tr><td><strong>Human oversight</strong></td><td>Nominal sign-off</td><td>Trained, authorized reviewers with defined override processes</td><td>Oversight effectiveness measured and reported; workloads designed for genuine review</td></tr>
+                        <tr><td><strong>Third parties</strong></td><td>Standard IT contracts</td><td>AI-specific due diligence and contract clauses</td><td>Supply-chain mapping including foundation models; concentration risk managed</td></tr>
+                        <tr><td><strong>Incidents and learning</strong></td><td>Reactive, blame-focused</td><td>Defined incident process mapped to legal notification duties</td><td>Blameless reviews, near-miss reporting, lessons shared externally</td></tr>
+                        <tr><td><strong>Culture and literacy</strong></td><td>Concerns discouraged</td><td>Role-based literacy program; safe speak-up channels</td><td>Concerns raised early and routinely; leadership visibly acts on them</td></tr>
+                    </tbody>
+                </table>
+                <p>(Level 2, "Developing," and Level 4, "Managed," fall between the levels shown.)</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">How to Use It</div>
+                    <p>For organizations deploying high-risk AI, Level 3 across all dimensions is a reasonable minimum target before the EU's December 2027 high-risk deadline - and a sensible benchmark elsewhere. Prioritize the lowest-scoring dimensions first, starting with inventory: every other dimension depends on knowing what AI you have.</p>
+                </div>`
+            },
+            {
+                title: 'Program Reference Map: The Authorities Behind This Curriculum',
+                content: `<p>This program is grounded in the following primary sources. Bookmark them - and check them directly for updates, since the field continues to move.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Key Sources</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Values and principles</td><td>OECD AI Principles (2019, updated 2024); UNESCO Recommendation on the Ethics of AI (2021)</td></tr>
+                        <tr><td>Binding law - EU</td><td>EU AI Act (Regulation (EU) 2024/1689, as amended in 2026); GDPR (Regulation (EU) 2016/679); GPAI Code of Practice (2025); EDPB opinions and guidelines</td></tr>
+                        <tr><td>Binding law - other</td><td>Council of Europe Framework Convention on AI; South Korea AI Basic Act; US state and local laws (Texas TRAIGA, California SB 53/AB 2013/SB 942, Colorado SB 26-189, NYC Local Law 144); UK Data (Use and Access) Act 2025</td></tr>
+                        <tr><td>Government policy</td><td>OMB M-25-21 and M-25-22 (US federal); Canada's Directive on Automated Decision-Making; UK Algorithmic Transparency Recording Standard; Singapore Model AI Governance Frameworks, including agentic AI</td></tr>
+                        <tr><td>Frameworks and guidance</td><td>NIST AI RMF 1.0 and Generative AI Profile (AI 600-1); NIST SP 1270 (bias); NIST IR 8312 (explainability); NIST AI 100-2 (adversarial ML); NIST SP 800-226 (differential privacy); SR 11-7 (model risk)</td></tr>
+                        <tr><td>International standards</td><td>ISO/IEC 42001 (AI management system); 23894 (AI risk); 42005 (impact assessment); 42006 (certification bodies); 38507 (governance by governing bodies); 22989 (terminology); TR 24027 (bias); TR 29119-11 (testing)</td></tr>
+                        <tr><td>Evidence and incidents</td><td>International AI Safety Report; OECD AI Incidents and Hazards Monitor; AI Incident Database</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Currency Statement</div>
+                    <p>Content in this program reflects the state of these sources as of December 2026. Where developments were still unfolding - such as litigation over US state AI laws and the publication of EU harmonised standards - the relevant modules say so. Before relying on any specific obligation for a compliance decision, confirm its current status against the primary source or with legal counsel.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -4331,9 +4947,38 @@ const COURSE_5_CONTENT = {
                     explanation: 'Enterprise-level risk visibility - via a maintained risk register and board-level reporting - is necessary to catch aggregate risk concentration and cross-system interaction effects that individual project reviews cannot surface.'
                 },
                 {
+                    type: 'multiple-choice',
+                    question: 'In the maturity model, which dimension should most organizations address first, and why?',
+                    options: [
+                        'Culture, because it is the hardest to change',
+                        'Inventory and visibility, because every other governance activity depends on knowing what AI systems exist',
+                        'Third parties, because vendors cause most incidents',
+                        'Technical assurance, because testing is cheapest'
+                    ],
+                    correct: 1,
+                    explanation: 'Risk assessment, oversight, monitoring, and reporting all require knowing which AI systems the organization uses - so inventory is the foundation.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which pairing correctly matches a source to its main purpose?',
+                    options: [
+                        'ISO/IEC 38507 - adversarial attack taxonomy',
+                        'NIST AI 100-2 - governance guidance for boards',
+                        'ISO/IEC 38507 - governance of AI by governing bodies; NIST AI 100-2 - adversarial machine learning taxonomy',
+                        'SR 11-7 - EU data protection law'
+                    ],
+                    correct: 2,
+                    explanation: 'ISO/IEC 38507 addresses governing bodies; NIST AI 100-2 is the adversarial ML taxonomy; SR 11-7 is US banking model risk guidance.'
+                },
+                {
                     type: 'free-text',
                     question: 'As a capstone reflection: identify one specific AI governance capability from this entire program (any course) that you believe your own organization (or a hypothetical government agency) most needs to strengthen, and explain why, using concepts from at least two different courses in this program.',
                     sampleAnswer: 'Example answer: Our organization most needs to strengthen post-deployment monitoring (Course 4). We do thorough risk assessment and fairness testing before launch (Course 1\'s risk assessment framework, Course 2\'s fairness metrics), but have no structured process for ongoing drift detection or subgroup performance monitoring after go-live. This matters because, as covered in Course 4, pre-deployment validation only certifies a system against conditions at launch - without continuous monitoring, we could develop the exact kind of undetected fairness degradation described in the Course 3 regulatory modules, only discovering it after a complaint, audit, or media investigation rather than through our own governance processes.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Using the maturity model, rate a hypothetical agency that has an AI policy and an inventory but no fairness testing, nominal human sign-off, and no incident process. Recommend its top two priorities.',
+                    sampleAnswer: 'The agency is roughly Level 3 on policy and inventory but Level 1 on technical assurance, human oversight, and incidents. Its top priorities should be (1) technical assurance - introduce subgroup fairness and robustness testing before launch for its high-risk systems, since it currently has no evidence its systems treat people fairly; and (2) human oversight - train and authorize reviewers, set workloads that allow genuine review, and measure override rates, because nominal sign-off provides no real safeguard and may leave decisions effectively solely automated. An incident process mapped to notification duties should follow closely, ideally before the EU high-risk deadline if it applies.'
                 }
             ]
         }
