@@ -214,10 +214,88 @@ const COURSE_DATA = {
                                     <div class="info-box-title">Communication Tip</div>
                                     <p>When speaking with technical teams, don't hesitate to ask for explanations in plain language. Good technologists can explain complex concepts simply - if they can't, that itself is a warning sign about the project's governance.</p>
                                 </div>`
+                            },
+                            {
+                                title: 'How the Authorities Actually Define "AI System"',
+                                content: `<p>Governance obligations attach to a legal or technical definition, not a vibe - so the precise wording of "what counts as AI" determines what rules apply to a given piece of software. Three authoritative definitions now anchor almost all global AI policy, and they have converged significantly since 2024.</p>
+
+                                <h3>ISO/IEC 22989:2022 - AI Concepts and Terminology</h3>
+                                <p>The International Organization for Standardization's foundational AI vocabulary standard defines an <strong>AI system</strong> as an "engineered system that generates outputs such as content, forecasts, recommendations or decisions for a given set of human-defined objectives." This standard underpins the terminology used across the whole ISO/IEC AI standards family, including ISO/IEC 42001 (covered in Course 3).</p>
+
+                                <h3>The EU AI Act's Legal Definition (Article 3(1))</h3>
+                                <p>The EU AI Act defines an AI system as "a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments." This wording was deliberately aligned with the OECD's own definition to promote international interoperability - a rare case of a binding law and a voluntary international standard using near-identical language on purpose.</p>
+
+                                <h3>The OECD's Definition</h3>
+                                <p>The Organisation for Economic Co-operation and Development, whose 2019 AI Principles were the first intergovernmental AI policy standard (adopted by over 45 countries), updated its own definition in 2024 to match the EU AI Act's wording precisely, cementing this as the closest thing to a global consensus definition.</p>
+
+                                <div class="info-box important">
+                                    <div class="info-box-title">Why "Inference" Is the Key Word</div>
+                                    <p>Notice that all three definitions center on <em>inference</em> - deriving outputs from inputs toward an objective, rather than following only explicitly pre-programmed steps. This is precisely why simple rule-based "if-then" systems with no learned or inferred behavior generally fall outside AI governance frameworks, while even fairly simple statistical scoring models fall inside them. When in doubt about whether a system needs AI governance applied to it, ask: does it infer a conclusion from patterns in data, or does it simply execute a fixed, human-authored rule?</p>
+                                </div>`
+                            },
+                            {
+                                title: 'Foundation Models and General-Purpose AI',
+                                content: `<p>Since roughly 2022, a new category of AI system has reshaped the governance landscape: large-scale models trained on broad data that can be adapted to a wide range of downstream tasks, commonly called <strong>foundation models</strong> or, in EU AI Act terminology, <strong>general-purpose AI (GPAI) models</strong>.</p>
+
+                                <h3>What Makes GPAI Different</h3>
+                                <ul>
+                                    <li><strong>Single model, many uses:</strong> Unlike a model built for one specific task (e.g., one benefits-eligibility model), a single foundation model can power a chatbot, a document summarizer, and a code assistant simultaneously.</li>
+                                    <li><strong>Emergent capabilities:</strong> Larger models sometimes exhibit capabilities their developers did not specifically design or test for, complicating pre-deployment risk assessment.</li>
+                                    <li><strong>Supply chain governance:</strong> A government agency "building" an AI system is often really fine-tuning or prompting someone else's foundation model, creating a governance relationship with an upstream provider the agency doesn't control (see Course 4's procurement module).</li>
+                                </ul>
+
+                                <h3>The EU AI Act's GPAI-Specific Regime</h3>
+                                <p>Recognizing this category needed distinct rules, the EU AI Act created obligations specifically for GPAI model providers (Articles 53-55), which became applicable in August 2025 - a year ahead of the (now-postponed) high-risk system rules. These require technical documentation, copyright-compliance policies, and, for the most capable "systemic risk" models, additional model evaluation, adversarial testing, and incident reporting duties.</p>
+
+                                <div class="info-box warning">
+                                    <div class="info-box-title">A Governance Trap to Avoid</div>
+                                    <p>Don't assume that because your agency merely "uses" a foundation-model-based product rather than training one from scratch, GPAI-specific rules are irrelevant to you. Your agency is still a "deployer" of whatever application sits on top of that model, subject to deployer obligations under the frameworks covered in Course 3 - the GPAI provider's compliance does not substitute for your own.</p>
+                                </div>`
+                            },
+                            {
+                                title: 'A Global Snapshot of AI Adoption in Government',
+                                content: `<p>Government AI adoption is now a global, tracked phenomenon rather than a scattering of isolated pilots. The OECD's AI Policy Observatory (OECD.AI) and similar national observatories catalog thousands of national AI policy initiatives across member and partner countries, giving managers a frame of reference for how their own agency's AI journey compares.</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Region / Country</th><th>Characteristic Approach</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>European Union</td><td>Comprehensive, binding, risk-tiered regulation (the AI Act) layered on existing data protection law (GDPR)</td></tr>
+                                        <tr><td>United States</td><td>Sector-specific and state-driven regulation following the 2025 federal policy shift toward deregulation (see Course 3)</td></tr>
+                                        <tr><td>United Kingdom</td><td>A "pro-innovation," principles-based approach distributing AI oversight across existing sectoral regulators rather than one new AI law</td></tr>
+                                        <tr><td>Singapore</td><td>Voluntary, practical governance frameworks (including early leadership on agentic AI governance - see Course 3) paired with light-touch regulation</td></tr>
+                                        <tr><td>Canada</td><td>A federal Directive on Automated Decision-Making specifically for government AI use, with a built-in Algorithmic Impact Assessment tool</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box tip">
+                                    <div class="info-box-title">Practical Tip</div>
+                                    <p>Before designing your own agency's AI governance approach from scratch, check whether your jurisdiction already has a government-specific framework (like Canada's Directive, or an equivalent in your own country) - adapting an existing, tested government-specific tool is usually faster and more defensible than building one from first principles.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
                             questions: [
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'What word is central to the EU AI Act, ISO/IEC 22989, and the OECD\'s definitions of an "AI system," distinguishing it from a simple rule-based program?',
+                                    options: ['Output', 'Inference', 'Hardware', 'Automation'],
+                                    correct: 1,
+                                    explanation: 'All three authoritative definitions center on a system inferring outputs (predictions, content, recommendations, or decisions) from inputs toward an objective, rather than merely executing fixed, pre-programmed rules - this is the key test for whether AI governance frameworks apply.'
+                                },
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'Under the EU AI Act, when did obligations specifically for general-purpose AI (GPAI) model providers become applicable, relative to the high-risk system rules?',
+                                    options: [
+                                        'A year later than high-risk rules',
+                                        'A year earlier (August 2025), ahead of the high-risk system rules',
+                                        'On exactly the same date',
+                                        'GPAI models have no specific obligations'
+                                    ],
+                                    correct: 1,
+                                    explanation: 'GPAI model provider obligations (Articles 53-55) became applicable in August 2025, a full year before the (now-postponed) high-risk system rules were originally due.'
+                                },
                                 {
                                     type: 'multiple-choice',
                                     question: 'Which type of machine learning would be most appropriate for identifying unusual patterns in procurement data without pre-labeled examples of fraud?',
@@ -246,6 +324,11 @@ const COURSE_DATA = {
                                     type: 'free-text',
                                     question: 'Why does government AI deployment carry different responsibilities compared to private sector AI? Provide two specific reasons.',
                                     sampleAnswer: 'Government AI affects citizens who cannot choose alternative providers and must serve all populations including vulnerable groups. Additionally, government AI is subject to public accountability, administrative law, and due process requirements that don\'t apply to private businesses.'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'Your agency licenses a chatbot built on a third-party foundation model. A colleague says "the vendor handles AI compliance, so we don\'t need to worry about it." Is this correct?',
+                                    sampleAnswer: 'No. The vendor, as the GPAI model provider, has its own compliance obligations (technical documentation, copyright policies, and for systemic-risk models, additional testing), but the agency is a separate "deployer" of the chatbot application built on top of that model. Deployer obligations - such as ensuring appropriate use, human oversight, and monitoring - fall on the agency regardless of the vendor\'s own compliance status, so the agency still needs its own governance review before deployment.'
                                 }
                             ]
                         }
@@ -470,6 +553,69 @@ const COURSE_DATA = {
                                     <div class="info-box-title">Starting Point</div>
                                     <p>If you're not sure where to start, begin by asking: "Who could be harmed by this system, and how would we know?" This simple question opens space for ethical reflection.</p>
                                 </div>`
+                            },
+                            {
+                                title: 'The OECD AI Principles: The First Global Standard',
+                                content: `<p>Adopted in May 2019 by OECD member countries (and subsequently endorsed by the G20), the OECD AI Principles were the first intergovernmental standard on AI, and remain the most widely referenced values framework a decade of national AI strategies have built upon. They were substantively updated in May 2024 to address generative AI and broaden their scope.</p>
+
+                                <h3>Five Values-Based Principles</h3>
+                                <ol>
+                                    <li><strong>Inclusive growth, sustainable development and well-being:</strong> AI should benefit people and the planet.</li>
+                                    <li><strong>Human rights and democratic values, including fairness and privacy:</strong> AI should respect the rule of law, human rights, and democratic values throughout its lifecycle.</li>
+                                    <li><strong>Transparency and explainability:</strong> There should be transparency and responsible disclosure around AI systems.</li>
+                                    <li><strong>Robustness, security and safety:</strong> AI systems should function appropriately and not pose unreasonable safety risks.</li>
+                                    <li><strong>Accountability:</strong> Organizations and individuals developing, deploying, or operating AI systems should be held accountable for their proper functioning.</li>
+                                </ol>
+
+                                <h3>Five Recommendations for Policymakers</h3>
+                                <p>The Principles also set out recommendations directed at governments: investing in AI research and development; fostering a digital ecosystem for AI; shaping an enabling policy environment; building human capacity and preparing for labor market transition; and international co-operation for trustworthy AI.</p>
+
+                                <div class="info-box important">
+                                    <div class="info-box-title">Why This Still Matters in 2026</div>
+                                    <p>Nearly every binding AI law since 2019 - including the EU AI Act and the frameworks covered in Course 3 - traces its underlying values directly back to these five OECD principles. Learning them gives you a template for interpreting almost any newer, more specific regulation you'll encounter: ask which of the five values a given legal requirement is actually trying to protect.</p>
+                                </div>`
+                            },
+                            {
+                                title: 'The UNESCO Recommendation on the Ethics of AI',
+                                content: `<p>In November 2021, all 193 UNESCO Member States unanimously adopted the Recommendation on the Ethics of Artificial Intelligence - the first global standard-setting instrument on AI ethics agreed at this scale, and notably broader in geographic reach than the OECD Principles (which cover OECD/G20 members).</p>
+
+                                <h3>Four Core Values</h3>
+                                <ul>
+                                    <li><strong>Human rights and human dignity:</strong> AI must not undermine fundamental rights or be used in ways incompatible with human dignity.</li>
+                                    <li><strong>Living in peaceful, just, and interconnected societies:</strong> AI should not be used to increase societal division or conflict.</li>
+                                    <li><strong>Ensuring diversity and inclusiveness:</strong> AI governance must account for the needs of different groups, especially marginalized or vulnerable populations.</li>
+                                    <li><strong>Environment and ecosystem flourishing:</strong> AI's environmental footprint (energy and water use in training and operating large models) is treated as a first-order ethical concern, not an afterthought.</li>
+                                </ul>
+
+                                <h3>Eleven Policy Action Areas</h3>
+                                <p>Beyond values, the Recommendation sets out specific policy areas - including data governance, environment and ecosystems, gender, education and research, health and social well-being, and economy and labor - giving governments a structured checklist for translating ethics into national policy, not just an abstract values statement.</p>
+
+                                <div class="info-box example">
+                                    <div class="info-box-title">Distinctive Contribution</div>
+                                    <p>Unlike most Western-originated frameworks, UNESCO's Recommendation explicitly foregrounds environmental sustainability and gender equality as core ethical pillars, reflecting its broader and more globally representative membership. When operating in an international or developing-country context, UNESCO's framework is often the more directly relevant reference point than EU- or US-centric guidance.</p>
+                                </div>`
+                            },
+                            {
+                                title: 'From Abstract Principles to Binding Obligations',
+                                content: `<p>A common critique of ethics principles is that they are aspirational and unenforceable. Increasingly, however, specific binding laws translate these abstract values directly into concrete, auditable legal requirements - understanding this mapping helps you see ethics and compliance as one continuous spectrum rather than two separate activities.</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Ethical Principle</th><th>Binding Legal Expression</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Transparency</td><td>EU AI Act Article 13 (information for deployers) and Article 50 (transparency obligations for certain AI systems, including labeling of AI-generated content)</td></tr>
+                                        <tr><td>Human oversight</td><td>EU AI Act Article 14; GDPR Article 22's right not to be subject to solely automated decisions</td></tr>
+                                        <tr><td>Accountability</td><td>EU AI Act Article 9's risk management system requirement; ISO/IEC 42001's management system clauses (Course 3)</td></tr>
+                                        <tr><td>Fairness / non-discrimination</td><td>EU AI Act Article 10's data governance and bias-examination requirements; existing civil rights and equality law</td></tr>
+                                        <tr><td>Privacy</td><td>GDPR's full suite of data subject rights and lawful-basis requirements</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box tip">
+                                    <div class="info-box-title">A Practical Habit</div>
+                                    <p>When you encounter a specific legal requirement that seems arbitrary or bureaucratic, trace it back to the underlying ethical principle it operationalizes. This almost always reveals the requirement's actual purpose and makes compliance feel like fulfilling a value rather than satisfying a checkbox.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
@@ -497,6 +643,23 @@ const COURSE_DATA = {
                                     ],
                                     correct: 2,
                                     explanation: 'There are no universal solutions to ethical tensions. The recommended approach involves stakeholder analysis, impact assessment, documentation, and review mechanisms.'
+                                },
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'What distinguishes the UNESCO Recommendation on the Ethics of AI from the OECD AI Principles?',
+                                    options: [
+                                        'UNESCO\'s Recommendation is legally binding in every country',
+                                        'It was adopted by all 193 UNESCO Member States (broader reach than the OECD/G20) and explicitly foregrounds environmental sustainability and gender equality',
+                                        'It only applies to private companies, not governments',
+                                        'It replaced the OECD Principles entirely'
+                                    ],
+                                    correct: 1,
+                                    explanation: 'UNESCO\'s Recommendation was adopted by all 193 Member States - broader geographic reach than the OECD/G20-focused Principles - and distinctively treats environmental and gender concerns as core ethical pillars.'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'Choose one of the five OECD AI values-based principles and explain how it is expressed as a specific binding requirement in the EU AI Act.',
+                                    sampleAnswer: 'Example: the OECD\'s "transparency and explainability" principle is expressed concretely in EU AI Act Article 13, which requires high-risk AI systems to be accompanied by instructions enabling deployers to understand and correctly use the system, and in Article 50, which requires disclosure when a person is interacting with an AI system or viewing AI-generated content. This shows how an abstract value (transparency) becomes a specific, auditable legal obligation (mandatory disclosure and documentation).'
                                 }
                             ]
                         }
@@ -666,6 +829,51 @@ const COURSE_DATA = {
                                     <div class="info-box-title">Key Message</div>
                                     <p>AI governance isn't about slowing down innovation - it's about sustainable innovation that delivers lasting value without creating liability landmines.</p>
                                 </div>`
+                            },
+                            {
+                                title: 'Quantifying Governance Return on Investment',
+                                content: `<p>Leadership audiences respond best to numbers. While every organization's figures differ, a structured cost comparison makes the business case concrete rather than aspirational.</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Cost Category</th><th>Proactive Governance</th><th>Reactive Remediation (Post-Failure)</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Direct financial</td><td>Staff time for risk assessment, testing, documentation</td><td>Compensation payments, legal settlements, regulatory fines (EU AI Act penalties can reach up to 7% of global annual turnover for the most serious infringements)</td></tr>
+                                        <tr><td>Operational</td><td>Modest delay to incorporate review checkpoints</td><td>Emergency system shutdown, manual reprocessing of affected cases, crisis-mode overtime</td></tr>
+                                        <tr><td>Reputational</td><td>Minimal - governance activity is rarely newsworthy</td><td>Sustained negative media coverage, parliamentary or congressional inquiries, lasting erosion of public trust</td></tr>
+                                        <tr><td>Talent</td><td>Attracts staff who want to work responsibly</td><td>Difficulty recruiting after a public scandal; existing staff morale damage</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <h3>A Framework for Presenting This to Finance</h3>
+                                <p>Rather than presenting governance spend as a pure cost center, frame it as risk-adjusted insurance: estimate the probability and cost of a plausible failure scenario for your specific system, and compare that expected cost against the (typically much smaller and one-time) cost of the governance activity that would prevent or substantially mitigate it.</p>
+
+                                <div class="info-box tip">
+                                    <div class="info-box-title">Practical Tip</div>
+                                    <p>Keep a running internal log of "near misses" - cases where a governance check caught a problem before it reached production. These are your best evidence for renewal of governance budget, since the counterfactual cost (what would have happened without the check) is concrete and specific to your own organization.</p>
+                                </div>`
+                            },
+                            {
+                                title: 'International Case Studies: Patterns Across Jurisdictions',
+                                content: `<p>Examining AI governance failures across different countries reveals recurring patterns that transcend any single legal system - useful evidence when making the business case to leaders who might otherwise assume "that couldn't happen here."</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Case</th><th>Country</th><th>Root Cause Pattern</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Childcare benefits fraud detection ("toeslagenaffaire")</td><td>Netherlands</td><td>Discriminatory proxy variables (dual nationality) combined with no effective human appeal process</td></tr>
+                                        <tr><td>Unemployment fraud detection (MiDAS system)</td><td>United States (Michigan)</td><td>Automated fraud determination with no human review before penalties were issued, despite a 93% error rate</td></tr>
+                                        <tr><td>Exam grading algorithm</td><td>United Kingdom</td><td>A statistical model that systematically downgraded high-performing students from lower-resourced schools, deployed without adequate public consultation</td></tr>
+                                        <tr><td>Robodebt automated debt recovery</td><td>Australia</td><td>Unlawful reversal of the burden of proof onto citizens, later found by a Royal Commission to have caused significant harm, including loss of life</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box warning">
+                                    <div class="info-box-title">The Common Thread</div>
+                                    <p>Notice that none of these four failures, across four different legal systems and continents, were caused primarily by a technical model error. Each involved a governance failure: missing human oversight, no meaningful appeal mechanism, inadequate consultation, or data proxies for protected characteristics. This is the single strongest argument that AI governance - not just AI engineering - is what prevents real-world harm.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
@@ -686,6 +894,23 @@ const COURSE_DATA = {
                                     type: 'free-text',
                                     question: 'Describe two ways that governance disciplines can actually improve AI system quality (not just compliance).',
                                     sampleAnswer: 'First, data governance requirements for documentation and bias checking often uncover data quality issues that would degrade model performance. Second, fairness testing across subgroups frequently reveals edge cases and failure modes that general accuracy testing misses, leading to more robust systems.'
+                                },
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'Comparing the Dutch childcare benefits scandal, Michigan\'s MiDAS system, the UK exam grading algorithm, and Australia\'s Robodebt program, what is the common root cause pattern across all four, despite occurring in four different legal systems?',
+                                    options: [
+                                        'All four involved the exact same vendor and software product',
+                                        'Each involved a governance failure (missing human oversight, no appeal mechanism, inadequate consultation, or improper proxy data) rather than primarily a technical model error',
+                                        'All four systems used the same machine learning algorithm',
+                                        'None of the four caused any real-world harm to citizens'
+                                    ],
+                                    correct: 1,
+                                    explanation: 'Across all four cases, the proximate cause of serious harm was a governance gap - not a technical bug - reinforcing that governance, not just engineering quality, is what prevents real-world damage.'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'How would you frame AI governance spending to a finance director who sees it purely as a cost center?',
+                                    sampleAnswer: 'Frame governance spend as risk-adjusted insurance rather than pure overhead: estimate the probability and cost of a plausible failure scenario specific to the system in question (including potential regulatory penalties, remediation costs, and reputational damage), then compare that expected cost against the smaller, one-time cost of the governance activities that would prevent or substantially reduce it. Supporting this with a log of documented "near misses" - cases where governance review caught a real problem before deployment - turns an abstract argument into concrete, organization-specific evidence.'
                                 }
                             ]
                         }
@@ -854,6 +1079,47 @@ const COURSE_DATA = {
                                     <div class="info-box-title">Documentation Requirement</div>
                                     <p>Document your stakeholder mapping and engagement activities. This demonstrates due diligence and helps with regulatory compliance, particularly under frameworks like the EU AI Act that require stakeholder consideration.</p>
                                 </div>`
+                            },
+                            {
+                                title: 'Fundamental Rights Impact Assessments: Stakeholder Identification as a Legal Requirement',
+                                content: `<p>Stakeholder mapping is not only good practice - under the EU AI Act, it is a specific legal obligation for certain deployers of high-risk AI systems. Article 27 requires deployers that are bodies governed by public law (which includes most government agencies) to conduct a Fundamental Rights Impact Assessment (FRIA) before putting a high-risk AI system into use.</p>
+
+                                <h3>What a FRIA Must Identify</h3>
+                                <ul>
+                                    <li>A description of the deployer's processes for using the system, and the intended purpose</li>
+                                    <li>The categories of natural persons and groups likely to be affected by the system's use in the specific context</li>
+                                    <li>The specific risks of harm to the fundamental rights of those affected persons or groups</li>
+                                    <li>A description of the human oversight measures to be implemented</li>
+                                    <li>The measures to be taken in case the risks materialize</li>
+                                </ul>
+
+                                <div class="info-box important">
+                                    <div class="info-box-title">Note on Timing (Updated for 2026)</div>
+                                    <p>As covered in Course 3, the Digital Omnibus simplification package postponed the EU AI Act's high-risk system obligations (including the FRIA requirement) to December 2, 2027. This gives public bodies additional lead time to build FRIA capability now, rather than scrambling once the obligation becomes legally enforceable - early FRIA practice is also simply good stakeholder governance regardless of the specific compliance deadline.</p>
+                                </div>
+
+                                <p>Notice how directly Article 27's required content overlaps with the stakeholder mapping taught in this module: "categories of natural persons and groups likely to be affected" is precisely the stakeholder identification exercise, now elevated to a specific, auditable legal deliverable rather than an optional best practice.</p>`
+                            },
+                            {
+                                title: 'Participatory Design: Moving Beyond Consultation',
+                                content: `<p>Traditional stakeholder engagement often means informing or consulting affected groups after key design decisions are already made. Participatory and co-design methods go further, involving affected communities directly in shaping the system itself.</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Approach</th><th>Level of Involvement</th><th>Best Suited For</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Inform</td><td>One-way communication after decisions are made</td><td>Low-risk systems with minimal differential impact</td></tr>
+                                        <tr><td>Consult</td><td>Seek feedback on a proposed design before finalizing</td><td>Medium-risk systems, standard public consultation requirements</td></tr>
+                                        <tr><td>Involve / Collaborate</td><td>Affected groups participate in working sessions shaping requirements</td><td>High-risk systems affecting a specific, identifiable community</td></tr>
+                                        <tr><td>Co-design</td><td>Affected individuals are full design partners from the outset, including problem framing</td><td>Systems deeply affecting a historically marginalized or vulnerable population</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box example">
+                                    <div class="info-box-title">Why This Matters Practically</div>
+                                    <p>A disability benefits eligibility system designed via co-design with disabled citizens' advisory groups is far more likely to correctly anticipate edge cases (unusual application patterns, accessibility needs in the review interface) than one designed purely by technical teams and reviewed afterward by the same groups. The deepest level of engagement doesn't just build trust - it produces a better-functioning system.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
@@ -874,6 +1140,23 @@ const COURSE_DATA = {
                                     type: 'free-text',
                                     question: 'Your agency is deploying an AI system to prioritize social services cases. Identify three external stakeholder groups and describe their likely interests.',
                                     sampleAnswer: 'Service users (fair prioritization of their cases, understanding of decisions), advocacy groups (protection of vulnerable populations, non-discrimination), regulators (compliance with data protection and administrative law). Each has different interests in how the system operates and different engagement needs.'
+                                },
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'Under the EU AI Act, which deployers are specifically required to conduct a Fundamental Rights Impact Assessment (Article 27) before using a high-risk AI system?',
+                                    options: [
+                                        'Only private technology companies',
+                                        'Bodies governed by public law (which includes most government agencies), among other specified deployers',
+                                        'No deployers - only providers have documentation obligations',
+                                        'Only deployers operating outside the EU'
+                                    ],
+                                    correct: 1,
+                                    explanation: 'Article 27 specifically obligates deployers that are bodies governed by public law - covering most government agencies - to conduct a FRIA before putting a high-risk AI system into use (an obligation now scheduled to apply from December 2027 per the Digital Omnibus timeline).'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'What is the key difference between "consulting" affected stakeholders and genuinely "co-designing" a system with them?',
+                                    sampleAnswer: 'Consultation seeks feedback on a design that has largely already been decided, giving stakeholders a voice but limited influence over fundamental choices. Co-design makes affected individuals full partners from the outset, including in how the problem itself is framed - not just reacting to proposed solutions. Co-design tends to surface edge cases and real-world needs (such as accessibility requirements) that a purely technical team reviewing a near-final design would likely miss, producing a better-functioning system as well as a more trusted one.'
                                 }
                             ]
                         }
@@ -1070,6 +1353,48 @@ const COURSE_DATA = {
                                     <li>Failing to consider cumulative or systemic effects</li>
                                     <li>Assessing in isolation without stakeholder input</li>
                                 </ul>`
+                            },
+                            {
+                                title: 'Grounding Your Process in the NIST AI Risk Management Framework',
+                                content: `<p>The five-step process in this module deliberately mirrors the structure of the U.S. National Institute of Standards and Technology's AI Risk Management Framework (AI RMF 1.0), covered in full in Course 3. Understanding this connection now means you're already learning an internationally recognized framework, not just an in-house method.</p>
+
+                                <h3>How This Module Maps to the NIST AI RMF's "Map" Function</h3>
+                                <p>The NIST AI RMF's <strong>Map</strong> function is specifically about establishing context before measuring or managing risk - precisely what Steps 1 and 2 of this module's process do. Within Map, NIST defines specific categories, including:</p>
+                                <ul>
+                                    <li><strong>MAP 1:</strong> Context is established and understood (your Step 1 - defining the AI system)</li>
+                                    <li><strong>MAP 2:</strong> Categorization of the AI system is performed (matching risk factors to system type)</li>
+                                    <li><strong>MAP 5:</strong> Impacts to individuals, groups, communities, organizations, and society are characterized (your Step 2 - identifying potential harms)</li>
+                                </ul>
+
+                                <div class="info-box tip">
+                                    <div class="info-box-title">Why Learn the NIST Codes Now</div>
+                                    <p>If your organization later adopts NIST AI RMF terminology formally (common when working with US federal agencies or vendors), you'll already recognize that "establishing context" and "identifying potential harms" are not generic good practice invented in-house - they are the same activities NIST's internationally referenced framework names MAP 1 and MAP 5.</p>
+                                </div>`
+                            },
+                            {
+                                title: 'The EU AI Act\'s Annex III: A Concrete High-Risk Checklist',
+                                content: `<p>Rather than leaving "high risk" as a vague judgment call, the EU AI Act's Annex III provides a specific, enumerated list of use cases automatically classified as high-risk when certain conditions are met - an excellent real-world checklist for your own risk classification step, even outside the EU.</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Annex III Category</th><th>Example Government Use</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Biometric identification and categorization</td><td>Facial recognition for identity verification at border control</td></tr>
+                                        <tr><td>Critical infrastructure management</td><td>AI safety components in water, energy, or transport systems</td></tr>
+                                        <tr><td>Education and vocational training</td><td>Automated exam scoring or admission decisions</td></tr>
+                                        <tr><td>Employment and worker management</td><td>AI-assisted recruitment or performance evaluation for civil servants</td></tr>
+                                        <tr><td>Access to essential private and public services</td><td>Benefits eligibility determination, credit scoring for public loan programs</td></tr>
+                                        <tr><td>Law enforcement</td><td>Risk assessment tools for policing or crime prediction</td></tr>
+                                        <tr><td>Migration, asylum, and border control</td><td>Automated visa or asylum application assessment</td></tr>
+                                        <tr><td>Administration of justice and democratic processes</td><td>AI tools assisting judicial research or decision-making</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box important">
+                                    <div class="info-box-title">Use This List Even If You're Not in the EU</div>
+                                    <p>Even organizations entirely outside EU jurisdiction can use Annex III as a practical, field-tested starting checklist for "does this system need our highest level of risk scrutiny?" - it represents years of expert deliberation about which categories of AI use carry the greatest potential for serious harm, independent of whether EU law technically applies to your organization.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
@@ -1097,6 +1422,18 @@ const COURSE_DATA = {
                                     ],
                                     correct: 2,
                                     explanation: 'The highest risks occur when multiple factors combine: consequential decisions, vulnerable populations, irreversibility, and low transparency.'
+                                },
+                                {
+                                    type: 'multiple-choice',
+                                    question: 'Which NIST AI RMF function is primarily concerned with establishing context and identifying potential impacts - the same activities as Steps 1 and 2 of this module\'s risk assessment process?',
+                                    options: ['Govern', 'Map', 'Measure', 'Manage'],
+                                    correct: 1,
+                                    explanation: 'The Map function (including categories MAP 1 and MAP 5) establishes context and characterizes potential impacts to individuals, groups, and society - directly paralleling this module\'s Steps 1 and 2.'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'Even if your organization operates entirely outside the EU, why might the EU AI Act\'s Annex III list still be a useful practical tool for your own risk classification process?',
+                                    sampleAnswer: 'Annex III represents years of expert deliberation about which categories of AI use (biometric identification, essential services access, law enforcement, education, employment, etc.) carry the greatest potential for serious harm to individuals. Using it as a checklist - even without any legal obligation to do so - gives an organization a field-tested, specific starting point for deciding which of its own AI systems deserve the most rigorous risk scrutiny, rather than relying purely on internal judgment calls that might miss an important risk category.'
                                 }
                             ]
                         }
@@ -1130,6 +1467,29 @@ const COURSE_DATA = {
                                     <li><strong>Course 2:</strong> Technical AI Ethics & Safety - deeper dive into technical aspects of responsible AI</li>
                                     <li><strong>Course 3:</strong> Regulatory Compliance & Risk Management - detailed regulatory requirements</li>
                                 </ul>`
+                            },
+                            {
+                                title: 'Where to Go Deeper: An Authoritative Reading Map',
+                                content: `<p>This module introduced several authoritative frameworks by name. As a quick-reference map for further reading, here is where each one sits and what it's primarily good for:</p>
+
+                                <table class="content-table">
+                                    <thead>
+                                        <tr><th>Source</th><th>Nature</th><th>Best Used For</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>OECD AI Principles (2019, updated 2024)</td><td>Intergovernmental values statement</td><td>Understanding the "why" behind almost every subsequent binding law</td></tr>
+                                        <tr><td>UNESCO Recommendation on the Ethics of AI (2021)</td><td>Globally adopted (193 states) ethics instrument</td><td>International and development-context work; environmental and gender dimensions</td></tr>
+                                        <tr><td>EU AI Act (2024, as amended 2026)</td><td>Binding law (EU and extraterritorial reach)</td><td>Specific, enforceable compliance obligations - detailed in Course 3</td></tr>
+                                        <tr><td>NIST AI RMF 1.0 (2023)</td><td>Voluntary US-origin framework</td><td>A practical, widely-adopted risk management process structure - detailed in Course 3</td></tr>
+                                        <tr><td>ISO/IEC 42001 (2023)</td><td>Certifiable management system standard</td><td>Building and demonstrating an organizational AI management system - detailed in Course 3</td></tr>
+                                        <tr><td>ISO/IEC 22989 (2022)</td><td>Terminology standard</td><td>Precise, shared vocabulary when writing policy or contracts</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="info-box tip">
+                                    <div class="info-box-title">A Study Habit Worth Building</div>
+                                    <p>When you next read a news story or vendor claim about "ethical AI" or "responsible AI," try to identify which specific authoritative framework (if any) the claim is actually grounded in. Vague claims that can't be traced to a specific standard or legal requirement deserve more scrutiny, not less.</p>
+                                </div>`
                             }
                         ],
                         assessment: {
@@ -1171,9 +1531,21 @@ const COURSE_DATA = {
                                     explanation: 'AI governance builds the trust necessary for public acceptance and creates conditions for sustainable, long-term AI success.'
                                 },
                                 {
+                                    type: 'multiple-choice',
+                                    question: 'Which authoritative source is a certifiable management system standard, distinct from the purely voluntary frameworks and values statements also covered in this course?',
+                                    options: ['OECD AI Principles', 'UNESCO Recommendation on the Ethics of AI', 'ISO/IEC 42001', 'NIST AI RMF'],
+                                    correct: 2,
+                                    explanation: 'ISO/IEC 42001 is a certifiable AI management system standard - an organization can be formally audited and certified against it, unlike the voluntary OECD Principles, UNESCO Recommendation, or NIST AI RMF.'
+                                },
+                                {
                                     type: 'free-text',
                                     question: 'Your agency wants to deploy an AI system to detect potential fraud in social benefits applications. Identify three key risks that should be assessed and one mitigation for each.',
                                     sampleAnswer: '1) Bias risk - the system might disproportionately flag applications from certain demographic groups based on biased historical data. Mitigation: Conduct fairness testing across demographic groups before deployment. 2) False positive risk - legitimate applications flagged as fraudulent could cause hardship for vulnerable citizens. Mitigation: Require human review before any negative action is taken. 3) Transparency risk - affected citizens may not understand why their application was flagged. Mitigation: Provide clear explanations of factors contributing to fraud flags and establish an appeals process.'
+                                },
+                                {
+                                    type: 'free-text',
+                                    question: 'Name one authoritative framework introduced in this course and explain, in your own words, what it is for and who it is primarily aimed at.',
+                                    sampleAnswer: 'Example: the EU AI Act is a binding regulation adopted by the European Union that classifies AI systems by risk level and imposes legal obligations (documentation, risk management, human oversight, and more) scaled to that risk level. It is aimed at both providers (developers) and deployers (organizations using AI systems, including government agencies) operating in or affecting the EU market, regardless of where they are physically based.'
                                 }
                             ]
                         }
