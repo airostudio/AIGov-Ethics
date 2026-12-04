@@ -1165,15 +1165,15 @@ async function updateProfile() {
     const role = document.getElementById('profileRole')?.value;
     const organization = document.getElementById('profileOrg')?.value;
 
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase && appState.user) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient && appState.user) {
         try {
-            const { error } = await supabase.auth.updateUser({
+            const { error } = await supabaseClient.auth.updateUser({
                 data: { name, role, organization }
             });
             if (error) throw error;
 
             // Also update profiles table
-            await supabase.from('profiles').upsert({
+            await supabaseClient.from('profiles').upsert({
                 id: appState.user.id,
                 full_name: name,
                 role: role,
@@ -1572,9 +1572,9 @@ function hideAuthModal() {
 }
 
 async function signIn(email, password) {
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient) {
         try {
-            const { data, error } = await supabase.auth.signInWithPassword({
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
                 email,
                 password
             });
@@ -1606,9 +1606,9 @@ async function signIn(email, password) {
 async function signUp(signupData) {
     const { name, email, password, role, jobTitle, organization, phone, newsletter } = signupData;
 
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient) {
         try {
-            const { data, error } = await supabase.auth.signUp({
+            const { data, error } = await supabaseClient.auth.signUp({
                 email,
                 password,
                 options: {
@@ -1660,8 +1660,8 @@ async function signUp(signupData) {
 }
 
 async function signOut() {
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase) {
-        await supabase.auth.signOut();
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient) {
+        await supabaseClient.auth.signOut();
     }
 
     appState.user = null;
@@ -1673,8 +1673,8 @@ async function signOut() {
 }
 
 async function checkAuthState() {
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase) {
-        const { data: { session } } = await supabase.auth.getSession();
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) {
             appState.user = session.user;
             updateAuthUI();
@@ -1752,9 +1752,9 @@ function trackLessonView(subcourseId) {
 }
 
 async function saveProgress() {
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase && appState.user) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient && appState.user) {
         try {
-            await supabase.from('user_progress').upsert({
+            await supabaseClient.from('user_progress').upsert({
                 user_id: appState.user.id,
                 progress_data: appState.progress,
                 updated_at: new Date().toISOString()
@@ -1769,9 +1769,9 @@ async function saveProgress() {
 }
 
 async function loadUserProgress() {
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase && appState.user) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient && appState.user) {
         try {
-            const { data, error } = await supabase
+            const { data, error } = await supabaseClient
                 .from('user_progress')
                 .select('progress_data')
                 .eq('user_id', appState.user.id)
@@ -2066,7 +2066,7 @@ async function simulatePurchase(tierId) {
 
 function loadUserTier() {
     // Load tier from Supabase or demo storage
-    if (appState.isSupabaseConnected && typeof supabase !== 'undefined' && supabase && appState.user) {
+    if (appState.isSupabaseConnected && typeof supabaseClient !== 'undefined' && supabaseClient && appState.user) {
         loadTierFromSupabase();
     } else {
         // Demo mode - load from localStorage
@@ -2079,10 +2079,10 @@ function loadUserTier() {
 }
 
 async function loadTierFromSupabase() {
-    if (typeof supabase === 'undefined' || !supabase || !appState.user) return;
+    if (typeof supabaseClient === 'undefined' || !supabaseClient || !appState.user) return;
 
     try {
-        const { data, error } = await supabase
+        const { data, error } = await supabaseClient
             .from('profiles')
             .select('tier_level')
             .eq('id', appState.user.id)

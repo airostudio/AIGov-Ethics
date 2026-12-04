@@ -49,18 +49,21 @@ const CONFIG = {
     }
 };
 
-// Initialize Supabase client (if credentials are configured)
-let supabase = null;
+// Initialize Supabase client (if credentials are configured).
+// Named supabaseClient (not supabase) because the Supabase CDN bundle already declares a
+// global `var supabase` for the library itself; redeclaring that name with `let` here throws
+// "Identifier 'supabase' has already been declared" and aborts this entire script.
+let supabaseClient = null;
 
 function initSupabase() {
     if (CONFIG.supabase.url !== 'YOUR_SUPABASE_URL' &&
         CONFIG.supabase.anonKey !== 'YOUR_SUPABASE_ANON_KEY') {
         try {
-            supabase = window.supabase.createClient(
+            supabaseClient = window.supabase.createClient(
                 CONFIG.supabase.url,
                 CONFIG.supabase.anonKey
             );
-            console.log('Supabase initialized successfully');
+            if (CONFIG.features.debugMode) console.log('Supabase initialized successfully');
             return true;
         } catch (error) {
             console.error('Failed to initialize Supabase:', error);
