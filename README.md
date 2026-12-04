@@ -195,7 +195,7 @@ Course content is based on:
 - [EU AI Act](https://artificialintelligenceact.eu/) - European AI regulation
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [OECD AI Principles](https://oecd.ai/en/ai-principles)
-- [US Blueprint for an AI Bill of Rights](https://www.whitehouse.gov/ostp/ai-bill-of-rights/)
+- US Blueprint for an AI Bill of Rights (2022) - historical reference only; no longer reflects US federal policy following the 2025 policy shift
 - [ISO/IEC 42001](https://www.iso.org/standard/81230.html) - AI Management System Standard
 - [AI Incident Database](https://incidentdatabase.ai/) - Documented AI failures
 

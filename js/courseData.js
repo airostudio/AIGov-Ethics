@@ -470,9 +470,9 @@ const COURSE_DATA = {
                                             <td>Technical implementation guidance</td>
                                         </tr>
                                         <tr>
-                                            <td><strong>US AI Bill of Rights</strong></td>
+                                            <td><strong>US Blueprint for an AI Bill of Rights (2022)</strong></td>
                                             <td>Safe systems, non-discrimination, data privacy, notice & explanation, human alternatives</td>
-                                            <td>Civil rights focus</td>
+                                            <td>Civil rights focus; non-binding, and no longer reflects US federal policy after the 2025 policy shift (see Course 3) - still a useful reference for its principles</td>
                                         </tr>
                                     </tbody>
                                 </table>
