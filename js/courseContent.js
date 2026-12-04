@@ -1191,40 +1191,58 @@ const COURSE_3_CONTENT = {
         sections: [
             {
                 title: 'EU AI Act Overview',
-                content: `<p>The EU AI Act is the world's first comprehensive legal framework for artificial intelligence. It takes a risk-based approach, with different requirements based on the potential harm an AI system could cause.</p>
+                content: `<p>The EU AI Act (Regulation (EU) 2024/1689) is the world's first comprehensive, horizontal legal framework for artificial intelligence. It takes a risk-based approach: the heavier the potential harm an AI system could cause, the stricter the obligations on those who build and use it. Like the GDPR, it has extraterritorial reach and is already shaping AI law and procurement practice well beyond the EU's borders.</p>
 
-                <h3>Key Dates</h3>
-                <ul>
-                    <li><strong>August 2024:</strong> Entry into force</li>
-                    <li><strong>February 2025:</strong> Banned AI practices prohibited</li>
-                    <li><strong>August 2025:</strong> GPAI model obligations and governance rules apply</li>
-                    <li><strong>December 2027:</strong> Full application for Annex III high-risk systems (postponed from the original August 2026 date - see update below)</li>
-                    <li><strong>August 2028:</strong> Obligations apply to high-risk AI embedded in regulated products (Annex I)</li>
-                </ul>
+                <h3>Key Dates (as amended in 2026)</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Date</th><th>What Applies</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 August 2024</td><td>Entry into force</td></tr>
+                        <tr><td>2 February 2025</td><td>Article 5 prohibited practices banned; Article 4 AI literacy provisions</td></tr>
+                        <tr><td>2 August 2025</td><td>General-purpose AI (GPAI) model obligations; governance structure (AI Office, AI Board); penalty regime</td></tr>
+                        <tr><td>2 August 2026</td><td>General date of application for remaining provisions not otherwise deferred, including Article 50 transparency duties</td></tr>
+                        <tr><td>2 December 2026</td><td>Article 50(2) duty on providers to mark AI-generated content in a machine-readable format, after a short deferral granted by the 2026 amendment</td></tr>
+                        <tr><td><strong>2 December 2027</strong></td><td>High-risk obligations for stand-alone systems listed in Annex III (postponed from August 2026)</td></tr>
+                        <tr><td><strong>2 August 2028</strong></td><td>High-risk obligations for AI embedded in products regulated under Annex I legislation (e.g., medical devices, machinery)</td></tr>
+                    </tbody>
+                </table>
 
                 <div class="info-box warning">
-                    <div class="info-box-title">2026 Update: The "Digital Omnibus" Delay</div>
-                    <p>In November 2025 the European Commission proposed a simplification package (the "Digital Omnibus on AI") in response to industry concerns about implementation readiness. Parliament and Council reached agreement in mid-2026, formally postponing the high-risk system obligations that were originally due to apply in August 2026 to <strong>December 2, 2027</strong> (with embedded high-risk systems under Annex I pushed to August 2028). As of today, only the prohibited-practices ban, the GPAI rules, and Article 50 transparency duties (such as AI-generated content labeling) are actually in force - the detailed conformity assessment, technical documentation, and logging requirements for high-risk systems described below are not yet legally required, though agencies should still treat them as the target state to build toward.</p>
+                    <div class="info-box-title">The 2026 "Digital Omnibus" Amendment</div>
+                    <p>In November 2025 the European Commission proposed a "Digital Omnibus on AI" simplification package, citing industry concerns and the slow development of the harmonised technical standards that high-risk providers need to demonstrate compliance. Parliament and Council agreed the package in mid-2026 and the amendment entered into force on <strong>27 July 2026</strong>. Its main effects were to:</p>
+                    <ul>
+                        <li>postpone the high-risk obligations to 2 December 2027 (Annex III) and 2 August 2028 (Annex I);</li>
+                        <li>add new prohibited practices targeting AI systems used to generate non-consensual intimate imagery and child sexual abuse material;</li>
+                        <li>soften the Article 4 AI literacy requirement; and</li>
+                        <li>briefly defer the Article 50(2) machine-readable marking duty to 2 December 2026.</li>
+                    </ul>
+                    <p>As of December 2026, the prohibitions, GPAI rules, governance and penalty provisions, and transparency duties are in force. The detailed high-risk requirements described in this module are <em>not yet</em> legally enforceable - but they are fixed in law with known deadlines, so agencies should treat them as the target state to build toward now.</p>
                 </div>
 
                 <div class="info-box important">
                     <div class="info-box-title">Scope</div>
-                    <p>The EU AI Act applies to providers and deployers of AI systems in the EU market, regardless of where they're established. Government agencies deploying AI are "deployers" with specific obligations.</p>
+                    <p>The Act applies to providers placing AI systems on the EU market or putting them into service there, to deployers located in the EU, and to providers and deployers outside the EU where the system's output is used in the EU. Government agencies that use AI systems are "deployers" with their own specific obligations, and can become "providers" in certain circumstances (see "Roles and Obligations" below).</p>
                 </div>`
             },
             {
                 title: 'Risk Classification System',
-                content: `<p>The EU AI Act categorizes AI systems into four risk levels:</p>
+                content: `<p>The EU AI Act categorizes AI systems into four risk levels, plus a separate regime for general-purpose AI models.</p>
 
-                <h3>Unacceptable Risk (Prohibited)</h3>
-                <p>These AI practices are banned entirely:</p>
-                <ul>
-                    <li>Social scoring by public authorities</li>
-                    <li>Real-time remote biometric identification in public spaces (with exceptions)</li>
-                    <li>Subliminal manipulation causing harm</li>
-                    <li>Exploitation of vulnerabilities (age, disability)</li>
-                    <li>Emotion recognition in workplaces and education (with exceptions)</li>
-                </ul>
+                <h3>Unacceptable Risk: Prohibited Practices (Article 5)</h3>
+                <p>The following are banned outright, regardless of who uses them:</p>
+                <ol>
+                    <li>Subliminal, manipulative, or deceptive techniques that materially distort behavior and cause or are likely to cause significant harm</li>
+                    <li>Exploiting vulnerabilities due to age, disability, or a specific social or economic situation to materially distort behavior, causing significant harm</li>
+                    <li>Social scoring - by public <em>or</em> private actors - that leads to detrimental treatment in unrelated contexts or treatment disproportionate to the behavior</li>
+                    <li>Assessing the risk that a person will commit a criminal offence based solely on profiling or personality traits</li>
+                    <li>Untargeted scraping of facial images from the internet or CCTV to create or expand facial recognition databases</li>
+                    <li>Emotion recognition in workplaces and educational institutions, except for medical or safety reasons</li>
+                    <li>Biometric categorization to infer race, political opinions, trade union membership, religious or philosophical beliefs, sex life, or sexual orientation</li>
+                    <li>Real-time remote biometric identification in publicly accessible spaces for law enforcement, subject to narrow, authorized exceptions</li>
+                    <li>Practices added by the 2026 amendment: AI systems used to generate non-consensual intimate imagery and child sexual abuse material</li>
+                </ol>
 
                 <h3>High-Risk</h3>
                 <p>Systems subject to strict requirements before market placement:</p>
@@ -1340,6 +1358,169 @@ const COURSE_3_CONTENT = {
                     <div class="info-box-title">Deployer Obligations</div>
                     <p>Government agencies deploying high-risk AI must: use systems according to instructions, ensure human oversight, monitor performance, report incidents, and conduct fundamental rights impact assessments.</p>
                 </div>`
+            },
+            {
+                title: 'The Article 6(3) Filter: When an Annex III System Is NOT High-Risk',
+                content: `<p>A system falling within an Annex III area is not automatically high-risk. Article 6(3) provides a filter: an Annex III system is <em>not</em> considered high-risk where it does not pose a significant risk of harm to health, safety, or fundamental rights, including by not materially influencing the outcome of decision-making. This applies where the system is intended to:</p>
+                <ul>
+                    <li>perform a <strong>narrow procedural task</strong> (e.g., converting unstructured documents into structured data);</li>
+                    <li><strong>improve the result of a previously completed human activity</strong> (e.g., polishing the language of a letter a caseworker already drafted);</li>
+                    <li><strong>detect decision-making patterns or deviations</strong> from prior patterns, without replacing or influencing the previously completed human assessment absent proper human review; or</li>
+                    <li>perform a <strong>preparatory task</strong> to an assessment relevant to an Annex III use case.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">The Profiling Override</div>
+                    <p>An Annex III system that performs <strong>profiling of natural persons</strong> is <em>always</em> considered high-risk, regardless of the filter. Most eligibility, risk-scoring, and prioritization systems that evaluate individuals involve profiling - so government agencies should be cautious about relying on Article 6(3).</p>
+                </div>
+
+                <p>A provider relying on the filter must document its assessment before placing the system on the market and register the system in the EU database. The Commission has issued guidelines with practical examples of high-risk and non-high-risk use cases to support consistent classification.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Practical Tip</div>
+                    <p>Treat an Article 6(3) "not high-risk" conclusion as a decision requiring the same rigor and sign-off as any risk classification: record the reasoning, the specific condition relied on, why no profiling occurs, and who approved it. Regulators can challenge the classification.</p>
+                </div>`
+            },
+            {
+                title: 'Roles and Obligations: Provider, Deployer, and Becoming a Provider',
+                content: `<p>Obligations under the Act depend on your <strong>role</strong> in relation to a given AI system. The two roles that matter most for government agencies are defined in Article 3:</p>
+                <ul>
+                    <li><strong>Provider:</strong> the body that develops an AI system (or has it developed) and places it on the market or puts it into service under its own name or trademark.</li>
+                    <li><strong>Deployer:</strong> a body using an AI system under its authority, except for purely personal, non-professional activity.</li>
+                </ul>
+                <p>The Act also defines importers, distributors, and authorized representatives, each with their own duties in the supply chain.</p>
+
+                <h3>Deployer Obligations for High-Risk Systems (Article 26)</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Obligation</th><th>What It Means in Practice</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Use according to instructions</td><td>Implement technical and organizational measures to use the system as the provider's instructions specify</td></tr>
+                        <tr><td>Competent human oversight</td><td>Assign oversight to people with the necessary competence, training, authority, and support</td></tr>
+                        <tr><td>Input data quality</td><td>Where the deployer controls input data, ensure it is relevant and sufficiently representative for the intended purpose</td></tr>
+                        <tr><td>Monitoring and suspension</td><td>Monitor operation; inform the provider and suspend use if the system presents a risk; report serious incidents</td></tr>
+                        <tr><td>Log retention</td><td>Keep automatically generated logs under the deployer's control for at least six months, unless other law requires otherwise</td></tr>
+                        <tr><td>Informing workers</td><td>Inform workers' representatives and affected workers before using a high-risk system in the workplace</td></tr>
+                        <tr><td>Registration (public authorities)</td><td>Public-authority deployers must register their use in the EU database and must not use a high-risk system that is not registered</td></tr>
+                        <tr><td>Informing affected persons</td><td>Inform natural persons that they are subject to the use of a high-risk system when it makes or assists decisions about them</td></tr>
+                        <tr><td>DPIA support</td><td>Use the provider's information to carry out any required GDPR Data Protection Impact Assessment</td></tr>
+                    </tbody>
+                </table>
+
+                <p>Public bodies must additionally conduct a <strong>Fundamental Rights Impact Assessment</strong> under Article 27 before first use (see Course 1, Module 1.4).</p>
+
+                <h3>When a Deployer Becomes a Provider (Article 25)</h3>
+                <p>A deployer, distributor, or importer is treated as a provider - taking on the full provider obligations - if it:</p>
+                <ul>
+                    <li>puts its own name or trademark on a high-risk system already on the market;</li>
+                    <li>makes a <strong>substantial modification</strong> to a high-risk system such that it remains high-risk; or</li>
+                    <li>modifies the intended purpose of a system that was not high-risk in a way that makes it high-risk.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Why This Matters for Agencies</div>
+                    <p>An agency that takes a vendor's general-purpose tool and repurposes it to score benefit applicants, or significantly retrains a procured high-risk model, may become the <em>provider</em> - and inherit obligations for risk management, technical documentation, conformity assessment, and CE marking. Assess role changes before modifying or repurposing any procured AI system.</p>
+                </div>`
+            },
+            {
+                title: 'Conformity Assessment, Standards, and the EU Database',
+                content: `<p>Before a high-risk system can be placed on the market or put into service, its provider must demonstrate that it meets the Act's requirements.</p>
+
+                <h3>The Compliance Chain</h3>
+                <ol>
+                    <li><strong>Meet the Chapter III, Section 2 requirements</strong> (Articles 8-15): risk management, data governance, technical documentation, record-keeping, transparency, human oversight, and accuracy/robustness/cybersecurity.</li>
+                    <li><strong>Operate a quality management system</strong> (Article 17).</li>
+                    <li><strong>Undergo conformity assessment</strong> (Article 43). For most Annex III systems this is an internal-control procedure performed by the provider; certain biometric systems require assessment by an independent notified body. Systems under Annex I follow the conformity route of their sectoral product legislation.</li>
+                    <li><strong>Draw up an EU declaration of conformity</strong> (Article 47) and <strong>affix the CE marking</strong> (Article 48).</li>
+                    <li><strong>Register</strong> the system in the EU database (Article 49).</li>
+                </ol>
+
+                <h3>Harmonised Standards and the Presumption of Conformity</h3>
+                <p>Under Article 40, systems complying with harmonised standards published in the Official Journal are presumed to conform with the requirements those standards cover. European standards bodies CEN and CENELEC (through Joint Technical Committee 21) are developing these standards. Their slow progress was a key reason for the 2026 postponement of high-risk obligations - and as of late 2026, providers should check the Official Journal for which harmonised standards, if any, have actually been cited before relying on a presumption of conformity. Where standards are lacking, Article 41 allows the Commission to adopt common specifications.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Deployer Due Diligence</div>
+                    <p>When procuring a high-risk system, request the EU declaration of conformity, evidence of CE marking, the EU database registration, and the instructions for use. Absence of these after the applicable deadline is a serious compliance red flag.</p>
+                </div>`
+            },
+            {
+                title: 'Post-Market Monitoring and Serious Incident Reporting',
+                content: `<p>Compliance does not end at launch. The Act requires continuous oversight of high-risk systems once they are in use.</p>
+
+                <h3>Post-Market Monitoring (Article 72)</h3>
+                <p>Providers must establish and document a post-market monitoring system proportionate to the risks, actively and systematically collecting and analyzing data on the system's performance throughout its lifetime, based on a post-market monitoring plan that forms part of the technical documentation.</p>
+
+                <h3>Serious Incident Reporting (Article 73)</h3>
+                <p>A "serious incident" includes an incident or malfunction leading to death or serious harm to health, serious and irreversible disruption of critical infrastructure, infringement of obligations protecting fundamental rights, or serious harm to property or the environment. Providers must report to the market surveillance authority:</p>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Situation</th><th>Reporting Deadline</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>General rule</td><td>Immediately after establishing a causal link (or its reasonable likelihood), and no later than <strong>15 days</strong> after becoming aware</td></tr>
+                        <tr><td>Widespread infringement or serious disruption of critical infrastructure</td><td>No later than <strong>2 days</strong></td></tr>
+                        <tr><td>Death of a person</td><td>No later than <strong>10 days</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Deployers that identify a serious incident must immediately inform the provider (Article 26(5)), and the relevant authorities where required.</p>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Build the Reporting Path Before You Need It</div>
+                    <p>A two-day deadline leaves no time to work out who reports, to whom, and with what information. Agencies should pre-agree incident triage criteria, a named reporting owner, and contact routes with each high-risk system's provider (see Course 4, Module 4.4).</p>
+                </div>`
+            },
+            {
+                title: 'Governance, Enforcement, and Penalties',
+                content: `<h3>Who Enforces the Act</h3>
+                <ul>
+                    <li><strong>The AI Office</strong> (within the European Commission) supervises and enforces the GPAI model rules, and supports consistent application across the EU.</li>
+                    <li><strong>National market surveillance authorities</strong> designated by each Member State enforce the rules on AI systems within their territory.</li>
+                    <li><strong>The European AI Board</strong>, composed of Member State representatives, coordinates and advises.</li>
+                    <li>A <strong>scientific panel of independent experts</strong> supports enforcement, including by alerting the AI Office to systemic risks from GPAI models.</li>
+                    <li>The <strong>European Data Protection Supervisor</strong> acts as the authority for EU institutions, bodies, and agencies.</li>
+                </ul>
+
+                <h3>Administrative Fines (Article 99)</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Infringement</th><th>Maximum Fine</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Prohibited practices (Article 5)</td><td>EUR 35 million or 7% of total worldwide annual turnover, whichever is higher</td></tr>
+                        <tr><td>Most other obligations (e.g., provider, deployer, transparency duties)</td><td>EUR 15 million or 3% of worldwide annual turnover</td></tr>
+                        <tr><td>Supplying incorrect, incomplete, or misleading information to authorities</td><td>EUR 7.5 million or 1% of worldwide annual turnover</td></tr>
+                    </tbody>
+                </table>
+                <p>For SMEs and start-ups, each cap is the <em>lower</em> of the two amounts. Fines on GPAI model providers are set separately under Article 101. Member States decide whether and to what extent fines apply to their own public authorities - so the exposure of a national agency depends on national implementing law, but its obligations under the Act apply regardless.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Fines Are Not the Only Consequence</div>
+                    <p>Authorities can also order corrective action, restrict or withdraw a system from the market, and - for public bodies - non-compliance can undermine the lawfulness of decisions made with the system, opening them to legal challenge by affected individuals.</p>
+                </div>`
+            },
+            {
+                title: 'General-Purpose AI Models and the GPAI Code of Practice',
+                content: `<p>Since 2 August 2025, providers of general-purpose AI models have had specific obligations under Articles 53-55.</p>
+
+                <h3>All GPAI Model Providers (Article 53)</h3>
+                <ul>
+                    <li>Maintain technical documentation of the model, including training and testing processes</li>
+                    <li>Provide information and documentation to downstream providers integrating the model into their AI systems</li>
+                    <li>Put in place a policy to comply with EU copyright law, including respecting text-and-data-mining opt-outs</li>
+                    <li>Publish a sufficiently detailed summary of the content used for training, using the AI Office's template</li>
+                </ul>
+
+                <h3>GPAI Models with Systemic Risk (Article 55)</h3>
+                <p>Models with high-impact capabilities - presumed where cumulative training compute exceeds 10<sup>25</sup> floating-point operations, or designated by the Commission - must additionally perform model evaluations including adversarial testing, assess and mitigate systemic risks, report serious incidents to the AI Office, and ensure adequate cybersecurity.</p>
+
+                <h3>The GPAI Code of Practice</h3>
+                <p>Published in July 2025 and assessed as adequate by the Commission and the AI Board, the voluntary Code of Practice gives providers a recognized way to demonstrate compliance. It has three chapters: <strong>Transparency</strong> (including a model documentation form), <strong>Copyright</strong>, and <strong>Safety and Security</strong> (applicable only to systemic-risk models). Most major model providers have signed all or part of it.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">What This Means for Government Buyers</div>
+                    <p>When procuring products built on foundation models, ask which model underlies the product, whether its provider has signed the Code of Practice, and request the downstream documentation Article 53 requires the provider to make available. This documentation directly supports your own deployer risk assessment.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -1361,7 +1542,43 @@ const COURSE_3_CONTENT = {
                         'Using AI for document translation'
                     ],
                     correct: 1,
-                    explanation: 'Social scoring by public authorities is classified as unacceptable risk and is prohibited under the EU AI Act.'
+                    explanation: 'Social scoring leading to detrimental or disproportionate treatment is prohibited under Article 5 - whether carried out by public authorities or private actors.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An Annex III system ranks benefit applicants by predicted fraud risk based on their personal characteristics. Can the provider rely on the Article 6(3) filter to classify it as not high-risk?',
+                    options: [
+                        'Yes - any system can opt out of high-risk status',
+                        'No - a system that performs profiling of natural persons is always considered high-risk',
+                        'Yes - provided a human reviews some of the cases',
+                        'Only if the agency is outside the EU'
+                    ],
+                    correct: 1,
+                    explanation: 'Article 6(3) states that an Annex III system performing profiling of natural persons is always high-risk, regardless of the filter conditions.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'An agency buys a general-purpose AI tool and substantially retrains it to score housing applicants. Under Article 25, what is the likely consequence?',
+                    options: [
+                        'None - the original vendor remains solely responsible',
+                        'The agency may be treated as the provider of a high-risk system and take on full provider obligations',
+                        'The tool becomes exempt from the Act',
+                        'Only the agency\'s data protection officer is affected'
+                    ],
+                    correct: 1,
+                    explanation: 'Modifying a system\'s intended purpose so that it becomes high-risk, or substantially modifying a high-risk system, can make the deployer a provider under Article 25.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'A provider learns that its high-risk system caused a serious and irreversible disruption to critical infrastructure. What is the maximum reporting deadline under Article 73?',
+                    options: ['2 days', '10 days', '15 days', '30 days'],
+                    correct: 0,
+                    explanation: 'Widespread infringements and serious disruption of critical infrastructure must be reported no later than 2 days after awareness; death within 10 days; other serious incidents within 15 days.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'As of December 2026, a colleague says "the EU AI Act doesn\'t apply yet because it was delayed." Explain what is and is not currently in force.',
+                    sampleAnswer: 'Only the high-risk system obligations were postponed - to 2 December 2027 for Annex III systems and 2 August 2028 for AI embedded in regulated products. Much of the Act already applies: the Article 5 prohibitions (since February 2025), GPAI model obligations and the governance and penalty provisions (since August 2025), and the general provisions including Article 50 transparency duties (since August 2026, with the machine-readable marking duty applying from 2 December 2026). The high-risk requirements are fixed in law with known deadlines, so agencies should be preparing for them now.'
                 }
             ]
         }
@@ -1425,6 +1642,125 @@ const COURSE_3_CONTENT = {
                     <div class="info-box-title">Stay Current</div>
                     <p>NIST guidance in this area continues to evolve rapidly. Treat this section as a snapshot rather than an exhaustive or permanent list, and check nist.gov/itl/ai-risk-management-framework directly before citing a specific document in a compliance filing.</p>
                 </div>`
+            },
+            {
+                title: 'Inside the Govern Function: Categories GOVERN 1-6',
+                content: `<p>Each of the four functions is broken into numbered <strong>categories</strong>, and each category into more specific <strong>subcategories</strong> (e.g., GOVERN 1.1). Knowing the categories lets you read NIST-aligned policies, vendor attestations, and audit reports fluently.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Outcome</th><th>Example Evidence</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>GOVERN 1</strong></td><td>Policies, processes, procedures, and practices for mapping, measuring, and managing AI risk are in place, transparent, and implemented effectively</td><td>Approved AI policy; documented risk tolerance; AI system inventory</td></tr>
+                        <tr><td><strong>GOVERN 2</strong></td><td>Accountability structures empower appropriate teams and individuals, who are responsible and trained</td><td>Named system owners; RACI charts; role-specific training records</td></tr>
+                        <tr><td><strong>GOVERN 3</strong></td><td>Workforce diversity, equity, inclusion, and accessibility processes are prioritized in AI risk management</td><td>Diverse review panels; accessibility considered in design reviews</td></tr>
+                        <tr><td><strong>GOVERN 4</strong></td><td>Organizational teams are committed to a culture that considers and communicates AI risk</td><td>Safe escalation channels; documented "critical thinking" practices</td></tr>
+                        <tr><td><strong>GOVERN 5</strong></td><td>Processes exist for robust engagement with relevant AI actors</td><td>Mechanisms to collect and act on feedback from affected communities</td></tr>
+                        <tr><td><strong>GOVERN 6</strong></td><td>Policies address AI risks and benefits arising from third-party software, data, and supply chain</td><td>Vendor due diligence; contractual audit rights (see Course 4)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Note GOVERN 1.6</div>
+                    <p>Subcategory GOVERN 1.6 calls for mechanisms to inventory AI systems, resourced according to organizational risk priorities. An AI inventory is the foundation of almost every other governance activity: you cannot assess, monitor, or report on systems you do not know you have.</p>
+                </div>`
+            },
+            {
+                title: 'Map, Measure, and Manage: The Full Category Structure',
+                content: `<h3>MAP - Establish Context and Identify Risks</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MAP 1</td><td>Context is established and understood (intended purpose, users, deployment setting, legal requirements)</td></tr>
+                        <tr><td>MAP 2</td><td>Categorization of the AI system is performed (tasks, methods, knowledge limits)</td></tr>
+                        <tr><td>MAP 3</td><td>AI capabilities, targeted usage, goals, and expected benefits and costs are understood against appropriate benchmarks</td></tr>
+                        <tr><td>MAP 4</td><td>Risks and benefits are mapped for all components, including third-party software and data</td></tr>
+                        <tr><td>MAP 5</td><td>Impacts to individuals, groups, communities, organizations, and society are characterized</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>MEASURE - Analyze and Assess</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MEASURE 1</td><td>Appropriate methods and metrics are identified and applied</td></tr>
+                        <tr><td>MEASURE 2</td><td>AI systems are evaluated for trustworthy characteristics (validity, safety, security, fairness, privacy, explainability, and more)</td></tr>
+                        <tr><td>MEASURE 3</td><td>Mechanisms for tracking identified AI risks over time are in place</td></tr>
+                        <tr><td>MEASURE 4</td><td>Feedback about the efficacy of measurement is gathered and assessed</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>MANAGE - Prioritize and Act</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Category</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MANAGE 1</td><td>Risks identified through Map and Measure are prioritized, responded to, and managed (including the decision whether to proceed at all)</td></tr>
+                        <tr><td>MANAGE 2</td><td>Strategies to maximize benefits and minimize negative impacts are planned, implemented, and documented with input from relevant AI actors</td></tr>
+                        <tr><td>MANAGE 3</td><td>AI risks and benefits from third-party entities are managed</td></tr>
+                        <tr><td>MANAGE 4</td><td>Risk treatments, including response, recovery, and communication plans, are documented and monitored regularly</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">MANAGE 1 Includes "Don't Deploy"</div>
+                    <p>A frequently overlooked point: MANAGE 1 explicitly contemplates a determination of whether the AI system achieves its intended purpose and whether development or deployment should proceed. Declining to deploy is a legitimate - sometimes the correct - risk management outcome.</p>
+                </div>`
+            },
+            {
+                title: 'Putting the Framework to Work: Playbook, Profiles, and Crosswalks',
+                content: `<p>The AI RMF is intentionally outcome-focused; it says <em>what</em> to achieve, not exactly <em>how</em>. NIST provides companion resources that make it actionable.</p>
+
+                <h3>The AI RMF Playbook</h3>
+                <p>An online companion listing suggested actions, documentation, and references for every subcategory. Teams typically use it to translate an outcome like "MEASURE 2.11: fairness and bias are evaluated" into concrete tasks.</p>
+
+                <h3>Profiles: Current State vs. Target State</h3>
+                <p>A <strong>profile</strong> applies the framework to a specific context. Organizations build:</p>
+                <ul>
+                    <li>a <strong>Current Profile</strong> describing which outcomes they achieve today;</li>
+                    <li>a <strong>Target Profile</strong> describing the outcomes they need given their risk tolerance and obligations; and</li>
+                    <li>a prioritized plan to close the gap.</li>
+                </ul>
+                <p>Use-case profiles (for example, for benefits administration or hiring) and cross-sectoral profiles (such as the Generative AI Profile) adapt the framework to particular settings.</p>
+
+                <h3>Crosswalks</h3>
+                <p>NIST and others publish crosswalks mapping AI RMF categories to ISO/IEC 42001, the EU AI Act, and the OECD Principles. These let an organization implement one integrated control set and show compliance across multiple frameworks, rather than running parallel programs.</p>
+
+                <div class="info-box example">
+                    <div class="info-box-title">Worked Example</div>
+                    <p>An agency's current profile shows it meets MAP 1 (context documented) but not MEASURE 2.11 (no subgroup fairness testing) or GOVERN 1.6 (no AI inventory). Its target profile, driven by an upcoming high-risk deployment, requires all three. The resulting plan prioritizes building the inventory first, because every other activity depends on knowing what systems exist.</p>
+                </div>`
+            },
+            {
+                title: 'US Federal Agencies: OMB Requirements and the Institutional Landscape',
+                content: `<p>For US federal agencies, AI governance is not voluntary. Office of Management and Budget (OMB) memoranda set binding requirements, and they reference NIST practices heavily.</p>
+
+                <h3>OMB Memorandum M-25-21 (April 2025)</h3>
+                <p>"Accelerating Federal Use of AI through Innovation, Governance, and Public Trust" replaced the earlier M-24-10. Key requirements include:</p>
+                <ul>
+                    <li>Each agency designates a <strong>Chief AI Officer</strong> and maintains an AI governance board (for larger agencies).</li>
+                    <li>Agencies publish AI strategies and maintain public <strong>AI use case inventories</strong>.</li>
+                    <li>For <strong>"high-impact AI"</strong> - AI whose output serves as a principal basis for decisions with legal, material, binding, or significant effects on rights or safety - agencies must implement minimum risk management practices, including pre-deployment testing, AI impact assessments, ongoing monitoring, human oversight and intervention, and offering remedies or appeals. Non-compliant high-impact AI must be discontinued until it complies.</li>
+                </ul>
+                <p>A companion memorandum, <strong>M-25-22</strong>, addresses efficient and responsible acquisition of AI by federal agencies.</p>
+
+                <h3>Institutional Changes</h3>
+                <ul>
+                    <li>In June 2025, the US AI Safety Institute at NIST was reorganized as the <strong>Center for AI Standards and Innovation (CAISI)</strong>, with an emphasis on standards, voluntary industry agreements, and security-related evaluation.</li>
+                    <li>In May 2026, the associated industry consortium was renamed the <strong>NIST AI Consortium</strong>.</li>
+                    <li>The AI RMF itself remains at version 1.0; NIST has extended it through profiles rather than a full revision.</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Relevance Outside the US Federal Government</div>
+                    <p>Even for non-federal or non-US organizations, OMB's "high-impact AI" minimum practices are a useful, concrete benchmark for what a government considers the floor of responsible practice for rights- and safety-affecting AI.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -1447,6 +1783,30 @@ const COURSE_3_CONTENT = {
                     ],
                     correct: 1,
                     explanation: 'The NIST AI RMF is voluntary and carries no direct legal force, but has become a widely referenced practical baseline, including in procurement requirements and cross-framework mapping.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which NIST AI RMF category addresses risks arising from third-party software, data, and supply chains at the policy level?',
+                    options: ['GOVERN 6', 'MAP 1', 'MEASURE 4', 'MANAGE 2'],
+                    correct: 0,
+                    explanation: 'GOVERN 6 requires policies and procedures to address AI risks and benefits from third-party software, data, and supply chain issues. MAP 4 and MANAGE 3 address third-party risk at the system level.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In the NIST AI RMF, what is the purpose of comparing a "Current Profile" with a "Target Profile"?',
+                    options: [
+                        'To certify the organization against ISO/IEC 42001',
+                        'To identify the gap between outcomes achieved today and those required, and prioritize actions to close it',
+                        'To calculate regulatory fines',
+                        'To replace the need for risk assessment'
+                    ],
+                    correct: 1,
+                    explanation: 'Profiles describe current and desired states of AI risk management; the gap between them drives a prioritized improvement plan.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Under OMB M-25-21, what makes an AI use case "high-impact," and name three minimum practices required for such systems.',
+                    sampleAnswer: 'AI is high-impact when its output serves as a principal basis for decisions or actions with legal, material, binding, or significant effects on individuals\' rights or safety. Required minimum practices include pre-deployment testing, an AI impact assessment, ongoing monitoring, human oversight and intervention capability, and providing remedies or appeals for affected people. A high-impact use case that cannot meet these practices must be discontinued until it does.'
                 }
             ]
         }
@@ -1507,6 +1867,126 @@ const COURSE_3_CONTENT = {
                     <div class="info-box-title">Don't Assume One Regime Covers Everything</div>
                     <p>An AI system built for a single national deployment can still trigger foreign data protection obligations - for example, if it processes data belonging to residents of another jurisdiction, or if a cloud vendor stores or processes data across borders. Map data flows carefully rather than assuming your home jurisdiction's law is the only one that applies.</p>
                 </div>`
+            },
+            {
+                title: 'Choosing a Lawful Basis Under GDPR Article 6',
+                content: `<p>Every processing operation in an AI system's lifecycle - collecting training data, training, validating, and using the model on live cases - needs a lawful basis under Article 6(1). The six bases are: consent, contract, legal obligation, vital interests, public task, and legitimate interests.</p>
+
+                <h3>The Bases That Matter Most for Government</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Basis</th><th>Relevance to Public-Sector AI</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Public task</strong> - Art. 6(1)(e)</td><td>The usual basis for agencies. Under Art. 6(3) the task must be laid down in law, and the processing must be necessary and proportionate to it. "Necessary" is a real test: if the task can reasonably be performed without the AI processing, the basis may not hold.</td></tr>
+                        <tr><td><strong>Legal obligation</strong> - Art. 6(1)(c)</td><td>Applies where a specific law requires the processing.</td></tr>
+                        <tr><td><strong>Legitimate interests</strong> - Art. 6(1)(f)</td><td>Expressly <em>not available</em> to public authorities for processing carried out in performance of their tasks.</td></tr>
+                        <tr><td><strong>Consent</strong> - Art. 6(1)(a)</td><td>Generally unsuitable where there is a clear imbalance of power between citizen and authority (Recital 43), since consent must be freely given.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Separate Purposes, Separate Assessments</div>
+                    <p>Training a model and using it to make decisions are different processing purposes. An agency may have a clear public-task basis for deciding benefit claims, but must still assess separately whether using historical claim files to <em>train</em> a model is necessary for that task and compatible with the purpose for which the data was originally collected (Art. 6(4)).</p>
+                </div>`
+            },
+            {
+                title: 'Special Category Data and the AI Act\'s Bias-Detection Exception',
+                content: `<p>GDPR Article 9 prohibits processing "special categories" of personal data unless a specific exception applies. These categories are: racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data used for identification, health data, and data concerning sex life or sexual orientation.</p>
+
+                <h3>The Inference Problem</h3>
+                <p>AI systems can <em>infer</em> special category information from seemingly ordinary data - for example, predicting health conditions from purchasing patterns, or ethnicity from names and postcodes. Regulators and courts increasingly treat such inferences as special category data in their own right, so a model that infers sensitive characteristics may bring Article 9 into play even if no sensitive data was collected directly.</p>
+
+                <h3>The Bias Paradox and EU AI Act Article 10(5)</h3>
+                <p>To check whether a system discriminates by ethnicity, you generally need ethnicity data - which Article 9 restricts. The AI Act addresses this: to the extent <strong>strictly necessary for detecting and correcting bias</strong> in high-risk AI systems, providers may exceptionally process special category data, subject to safeguards including:</p>
+                <ul>
+                    <li>bias detection cannot be effectively achieved with other data, including synthetic or anonymized data;</li>
+                    <li>technical limits on re-use, plus state-of-the-art security and privacy measures such as pseudonymization;</li>
+                    <li>strict access controls and documentation of who can access the data;</li>
+                    <li>no transfer to third parties; and</li>
+                    <li>deletion once the bias has been corrected or the retention period ends, with records explaining why the processing was strictly necessary.</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Narrow and Documented</div>
+                    <p>Article 10(5) is not a general license to collect sensitive data. It must be strictly necessary, used only for bias detection and correction, and documented. Treat any use as requiring legal sign-off and a recorded justification.</p>
+                </div>`
+            },
+            {
+                title: 'Conducting a DPIA for an AI System (Articles 35-36)',
+                content: `<p>A Data Protection Impact Assessment is mandatory where processing is likely to result in a high risk to individuals' rights and freedoms. Article 35(3) names three cases that always require one, the first of which captures most consequential public-sector AI: <strong>systematic and extensive evaluation of personal aspects based on automated processing, including profiling, on which decisions producing legal or similarly significant effects are based.</strong></p>
+
+                <h3>Minimum Contents (Article 35(7))</h3>
+                <ol>
+                    <li>A systematic description of the processing and its purposes</li>
+                    <li>An assessment of the necessity and proportionality of the processing</li>
+                    <li>An assessment of the risks to the rights and freedoms of data subjects</li>
+                    <li>The measures envisaged to address those risks, including safeguards and security measures</li>
+                </ol>
+
+                <h3>AI-Specific Questions a Good DPIA Should Answer</h3>
+                <ul>
+                    <li>What data is used for training versus operation, and is each use lawful and compatible?</li>
+                    <li>Could the model memorize or leak personal data, or infer special category data?</li>
+                    <li>What is the error rate, and what happens to people who are wrongly assessed?</li>
+                    <li>How will individuals exercise access, rectification, objection, and erasure rights - including against the model itself?</li>
+                    <li>Is the human review genuine enough to take decisions outside "solely automated" Article 22 territory?</li>
+                </ul>
+
+                <h3>Prior Consultation (Article 36)</h3>
+                <p>If the DPIA concludes that high risk remains after mitigation, the controller must consult the supervisory authority before processing begins.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">DPIA and FRIA Together</div>
+                    <p>For public bodies deploying high-risk AI, the EU AI Act's Fundamental Rights Impact Assessment (Article 27) is designed to <em>complement</em> the DPIA, not duplicate it. Where a DPIA already covers some FRIA elements, the FRIA builds on it. Running them as a single coordinated exercise saves effort and produces a more coherent risk picture.</p>
+                </div>`
+            },
+            {
+                title: 'Automated Decisions in the Courts: The SCHUFA Judgment',
+                content: `<p>The Court of Justice of the EU has significantly clarified how far Article 22 reaches.</p>
+
+                <h3>Case C-634/21, <em>SCHUFA Holding (Scoring)</em> (December 2023)</h3>
+                <p>A German credit reference agency produced probability scores of individuals' creditworthiness, which banks then used to decide on loans. The agency argued it made no "decision" - the bank did. The Court disagreed: generating a probability value constitutes an automated individual decision under Article 22 where a third party <strong>draws strongly on</strong> that value to establish, implement, or terminate a contractual relationship with the person.</p>
+
+                <h3>Implications for Government AI</h3>
+                <ul>
+                    <li><strong>Upstream scoring is not a safe harbor.</strong> A risk score produced by one unit or vendor and relied on heavily by another can itself fall within Article 22.</li>
+                    <li><strong>"A human signs off" is not enough.</strong> If the human decision-maker draws strongly on the score in practice, the protections apply.</li>
+                    <li><strong>Article 22(3) safeguards follow:</strong> the right to obtain human intervention, to express one's point of view, and to contest the decision - plus the explanation duties clarified in Case C-203/22 (see Course 2, Module 2.3).</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Jurisdictional Divergence</div>
+                    <p>The UK's Data (Use and Access) Act 2025 reformed its version of Article 22, permitting automated decision-making more broadly provided safeguards are in place, while keeping tighter limits where special category data is involved. Organizations operating in both the EU and UK should not assume identical automated-decision rules (see Module 3.4).</p>
+                </div>`
+            },
+            {
+                title: 'International Data Transfers When Using AI Services',
+                content: `<p>Many AI tools - hosted models, APIs, cloud machine-learning platforms - process data outside the country where it was collected. Under GDPR Chapter V, personal data may only be transferred outside the European Economic Area where an appropriate transfer mechanism exists.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Mechanism</th><th>How It Works</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Adequacy decision (Art. 45)</td><td>The Commission recognizes a country's protection as essentially equivalent. The EU-US Data Privacy Framework (adequacy decision of July 2023) covers transfers to US organizations that self-certify; a legal challenge to it was dismissed by the EU General Court in September 2025.</td></tr>
+                        <tr><td>Standard Contractual Clauses (Art. 46)</td><td>Commission-approved contract terms, accompanied by a transfer impact assessment of the destination country's laws.</td></tr>
+                        <tr><td>Binding Corporate Rules (Art. 47)</td><td>Approved intra-group rules for multinational organizations.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Practical Questions for Any AI Service</h3>
+                <ul>
+                    <li>Where is data processed and stored, including for logging, abuse monitoring, and support?</li>
+                    <li>Which sub-processors are involved, and in which countries?</li>
+                    <li>Which transfer mechanism applies, and is it documented in the contract?</li>
+                    <li>Can processing be restricted to a specific region if required?</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Check the Whole Chain</div>
+                    <p>An AI application vendor may be based in your country while the underlying foundation model is hosted elsewhere. Transfer analysis must follow the data through every layer of the AI supply chain, not stop at the vendor you signed with.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -1527,6 +2007,30 @@ const COURSE_3_CONTENT = {
                     type: 'free-text',
                     question: 'Why might a human reviewer who "rubber-stamps" AI recommendations fail to satisfy GDPR\'s requirement for meaningful human involvement?',
                     sampleAnswer: 'Article 22\'s protections against solely automated decisions require genuine human engagement with the decision, not just nominal sign-off. A reviewer who habitually approves AI recommendations without independently evaluating the case - often due to automation bias or time pressure - is not exercising meaningful oversight, which means the decision remains effectively "solely automated" in substance even though a human technically clicked approve.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which GDPR lawful basis is generally NOT available to a public authority for processing carried out in performance of its tasks?',
+                    options: ['Public task', 'Legal obligation', 'Legitimate interests', 'Vital interests'],
+                    correct: 2,
+                    explanation: 'Article 6(1) states that legitimate interests does not apply to processing carried out by public authorities in the performance of their tasks; public task is usually the appropriate basis.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In the SCHUFA judgment (C-634/21), what did the CJEU decide about a credit agency\'s probability score?',
+                    options: [
+                        'It is never covered by Article 22 because a bank makes the final decision',
+                        'Generating the score is an automated decision under Article 22 where a third party draws strongly on it to make its decision',
+                        'Credit scores are banned under GDPR',
+                        'Scores are only regulated if they use special category data'
+                    ],
+                    correct: 1,
+                    explanation: 'The Court held that producing the score itself falls within Article 22 when the downstream decision-maker relies strongly on it - so upstream scoring is not a safe harbor.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'An agency wants to test its eligibility model for ethnic bias but does not hold ethnicity data. Explain the legal tension and how the EU AI Act addresses it.',
+                    sampleAnswer: 'Detecting ethnic bias generally requires ethnicity data, but ethnicity is special category data whose processing GDPR Article 9 prohibits unless an exception applies. For high-risk AI systems, EU AI Act Article 10(5) allows providers to exceptionally process special category data to the extent strictly necessary for detecting and correcting bias, where this cannot be achieved with other data such as synthetic or anonymized data, and subject to safeguards: pseudonymization and security measures, strict access controls, no onward transfer, deletion once the bias is corrected, and documentation of why the processing was strictly necessary.'
                 }
             ]
         }
@@ -1536,62 +2040,179 @@ const COURSE_3_CONTENT = {
         sections: [
             {
                 title: 'The United States: A Shifting Federal Approach',
-                content: `<p>US federal AI policy has changed direction sharply and repeatedly since 2023, and government professionals working with US-based vendors, data, or operations need to track the current posture rather than relying on older reference material.</p>
+                content: `<p>US federal AI policy has changed direction sharply since 2023. Government professionals working with US vendors, data, or operations need to track the current posture rather than relying on older reference material - including much material published before 2025.</p>
 
-                <h3>The 2025 Reversal</h3>
-                <ul>
-                    <li>President Biden's Executive Order 14110 ("Safe, Secure, and Trustworthy AI," October 2023) was <strong>rescinded on January 20, 2025</strong>, on the first day of the new administration.</li>
-                    <li>It was replaced by "Removing Barriers to American Leadership in AI" (January 23, 2025), reorienting federal policy away from the earlier order's safety-testing and reporting requirements and toward reducing perceived regulatory barriers to AI development.</li>
-                    <li>A subsequent federal "AI Action Plan" and a December 2025 executive order (EO 14365) established a Department of Justice AI Litigation Task Force, active since January 2026, aimed at challenging state AI laws viewed as conflicting with the federal deregulatory approach.</li>
-                </ul>
+                <h3>Timeline of Federal Policy</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Date</th><th>Development</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>October 2023</td><td>Executive Order 14110, "Safe, Secure, and Trustworthy AI," establishes reporting and safety-testing expectations for advanced models</td></tr>
+                        <tr><td>20 January 2025</td><td>EO 14110 rescinded on the new administration's first day</td></tr>
+                        <tr><td>23 January 2025</td><td>"Removing Barriers to American Leadership in AI" reorients policy toward reducing regulatory barriers to AI development</td></tr>
+                        <tr><td>April 2025</td><td>OMB memoranda M-25-21 (federal AI use and governance) and M-25-22 (AI acquisition) set binding requirements for federal agencies, including minimum practices for "high-impact AI" (see Module 3.2)</td></tr>
+                        <tr><td>July 2025</td><td>"America's AI Action Plan" published, accompanied by executive orders on federal procurement of AI models, data center permitting, and export of US AI technology</td></tr>
+                        <tr><td>December 2025</td><td>Executive order establishing a Department of Justice AI Litigation Task Force to challenge state AI laws viewed as conflicting with federal policy (active from January 2026)</td></tr>
+                        <tr><td>June 2026</td><td>Executive order "Promoting Advanced AI Innovation and Security" establishes voluntary pre-release federal evaluation of advanced models, bars agencies from imposing licensing or pre-clearance requirements on AI products, and creates an AI cybersecurity clearinghouse</td></tr>
+                    </tbody>
+                </table>
 
                 <div class="info-box warning">
-                    <div class="info-box-title">No Federal Preemption - Yet</div>
-                    <p>Despite the administration's stated goal of a more unified national approach, no statutory federal preemption of state AI laws exists as of this writing. A 2025 legislative attempt to attach a ten-year moratorium on state AI regulation to a broader federal bill was stripped out by a 99-1 Senate vote. State law remains the primary source of binding AI-specific obligations in the US.</p>
+                    <div class="info-box-title">No Federal Preemption Statute</div>
+                    <p>Despite the stated goal of a unified national approach, no federal statute preempting state AI laws exists as of December 2026. A 2025 attempt to attach a ten-year moratorium on state AI regulation to a broader federal bill was stripped out by a 99-1 Senate vote. Federal pressure on state laws is currently being pursued through litigation and executive action, not legislation - so state law remains the primary source of binding AI-specific obligations in the US, alongside existing federal anti-discrimination, consumer protection, and sector-specific law, which continue to apply to AI.</p>
                 </div>`
             },
             {
-                title: 'US State Laws: An Active, Fragmented Patchwork',
-                content: `<p>With no comprehensive federal AI statute, US states have become the primary source of binding AI regulation - and the picture continues to shift.</p>
+                title: 'US State and Local Laws: An Active, Fragmented Patchwork',
+                content: `<p>With no comprehensive federal AI statute, states and cities have become the primary source of binding AI-specific rules - and the picture changes month to month.</p>
 
                 <table class="content-table">
                     <thead>
-                        <tr><th>State</th><th>Law</th><th>Status</th></tr>
+                        <tr><th>Jurisdiction</th><th>Law</th><th>Key Requirements</th><th>Status (Dec 2026)</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Colorado</td><td>Original Colorado AI Act</td><td>Repealed and replaced by SB 26-189 (signed ~May 2026); the replacement is narrower, dropping the original's risk-management and impact-assessment mandates, with an effective date of January 1, 2027</td></tr>
-                        <tr><td>Texas</td><td>Texas Responsible AI Governance Act (TRAIGA)</td><td>Took effect January 1, 2026; fully in force</td></tr>
-                        <tr><td>California</td><td>AB 2013 (training data transparency), SB 53 (frontier model safety and whistleblower protections)</td><td>Both effective January 1, 2026</td></tr>
-                        <tr><td>California</td><td>SB 942 (AI content transparency)</td><td>Effective date delayed to August 2, 2026 via AB 853</td></tr>
+                        <tr><td>Colorado</td><td>SB 26-189 (replacing the 2024 Colorado AI Act)</td><td>Narrower than the original: focuses on transparency and disclosure; drops the original's broad risk-management and impact-assessment mandates; Attorney General enforcement only</td><td>Signed 14 May 2026; effective 1 January 2027. The original Act was challenged in federal court with DOJ intervention in 2026 - check the current litigation status before relying on Colorado obligations.</td></tr>
+                        <tr><td>Texas</td><td>Texas Responsible AI Governance Act (TRAIGA)</td><td>Prohibits developing or deploying AI with intent to unlawfully discriminate or to cause certain harms; requires government agencies to disclose to consumers when they are interacting with AI; creates a regulatory sandbox and AI council; Attorney General enforcement</td><td>In force since 1 January 2026</td></tr>
+                        <tr><td>California</td><td>SB 53, Transparency in Frontier AI Act</td><td>Large frontier model developers must publish safety frameworks and transparency reports, report critical safety incidents to the state, and protect whistleblowers</td><td>In force since 1 January 2026</td></tr>
+                        <tr><td>California</td><td>AB 2013</td><td>Developers of generative AI systems must publish documentation about training data</td><td>In force since 1 January 2026</td></tr>
+                        <tr><td>California</td><td>SB 942, AI Transparency Act (as amended by AB 853)</td><td>Covered providers must offer AI-content detection tools and embed disclosures in AI-generated content</td><td>Applicable from 2 August 2026</td></tr>
+                        <tr><td>California</td><td>Civil Rights Council employment regulations; CPPA automated decision-making technology (ADMT) regulations</td><td>Apply anti-discrimination law explicitly to automated decision systems in employment; require notices, opt-out rights, and risk assessments for significant ADMT decisions</td><td>Employment rules in force since October 2025; ADMT obligations phase in from 1 January 2027</td></tr>
+                        <tr><td>Illinois</td><td>Human Rights Act amendment (HB 3773)</td><td>Prohibits employers using AI in ways that discriminate against protected classes, and requires notice of AI use in employment decisions</td><td>In force since 1 January 2026</td></tr>
+                        <tr><td>New York City</td><td>Local Law 144</td><td>Automated employment decision tools require an annual independent bias audit, public summary of results, and candidate notice</td><td>Enforced since July 2023</td></tr>
                     </tbody>
                 </table>
 
                 <div class="info-box important">
                     <div class="info-box-title">Practical Implication</div>
-                    <p>Organizations operating nationally in the US cannot rely on a single compliance posture. A system that is compliant in one state may face different disclosure, risk-assessment, or documentation obligations in another. Track each state where the system is deployed or where affected individuals reside, and expect this list to keep changing - state AI legislation is one of the fastest-moving areas of the field.</p>
+                    <p>Organizations operating across US states cannot rely on a single compliance posture. Track each jurisdiction where a system is deployed or where affected individuals reside, and expect frequent change: state AI legislation, federal challenges to it, and court rulings are among the fastest-moving areas of the field. Note that employment is the domain with the densest existing rules, so HR-related AI deserves particular care.</p>
                 </div>`
             },
             {
-                title: 'International Developments and the Rise of Agentic AI Governance',
-                content: `<p>Beyond the US and EU, the international AI governance landscape continues to evolve, and a genuinely new category of guidance has emerged: governance frameworks specifically for agentic AI.</p>
+                title: 'The United Kingdom: Principles Through Existing Regulators',
+                content: `<p>The UK has chosen not to enact a single horizontal AI statute comparable to the EU AI Act. Instead, it applies a principles-based approach through existing sectoral regulators.</p>
 
-                <h3>International Bodies and Summits</h3>
+                <h3>The Five Cross-Sectoral Principles</h3>
+                <p>Set out in the government's 2023 "pro-innovation" white paper and implemented by regulators such as the Information Commissioner's Office, Financial Conduct Authority, and Competition and Markets Authority within their existing remits:</p>
+                <ol>
+                    <li>Safety, security, and robustness</li>
+                    <li>Appropriate transparency and explainability</li>
+                    <li>Fairness</li>
+                    <li>Accountability and governance</li>
+                    <li>Contestability and redress</li>
+                </ol>
+
+                <h3>Key Developments</h3>
                 <ul>
-                    <li>The UK's AI Safety Institute was renamed the <strong>AI Security Institute</strong> in February 2025, with its focus shifting toward cyber and criminal misuse risks.</li>
-                    <li>The global AI summit series has progressed from Bletchley Park (2023) through Seoul (2024) to the Paris AI Action Summit (February 2025), which notably shifted tone from "safety" toward "action" and economic adoption, and most recently the India AI Impact Summit (2026), the first hosted in the Global South.</li>
-                    <li>China has continued tightening its domestic framework, including amendments to its Cybersecurity Law (effective January 2026) adding AI-specific security review and data localization requirements.</li>
+                    <li><strong>AI Opportunities Action Plan (January 2025):</strong> prioritizes AI adoption and infrastructure across the economy and public services.</li>
+                    <li><strong>AI Security Institute (renamed February 2025):</strong> refocused on security risks such as cyber misuse and serious crime.</li>
+                    <li><strong>Data (Use and Access) Act 2025:</strong> reformed UK GDPR's automated decision-making rules, permitting automated decisions more broadly provided safeguards (information, the ability to make representations, human intervention, and contestation) are in place, with stricter limits for special category data.</li>
+                    <li><strong>Algorithmic Transparency Recording Standard (ATRS):</strong> central government departments are required to publish records describing the algorithmic tools they use in decision-making - a model of public-sector transparency other governments can adapt.</li>
                 </ul>
 
-                <h3>The New Frontier: Agentic AI Governance</h3>
-                <p>Autonomous AI "agents" that can plan multi-step tasks, use tools, and take actions with limited human intervention introduce risks that earlier frameworks - written when AI systems primarily produced a single output for a human to act on - do not fully address: unauthorized privilege escalation, unintended goal pursuit ("goal drift"), and resistance to shutdown or correction attempts.</p>
+                <div class="info-box tip">
+                    <div class="info-box-title">For Public-Sector Readers</div>
+                    <p>The ATRS template is publicly available and is a practical starting point for any government wanting a consistent format for publishing information about its algorithmic tools, regardless of jurisdiction.</p>
+                </div>`
+            },
+            {
+                title: 'Asia-Pacific and the Americas',
+                content: `<table class="content-table">
+                    <thead>
+                        <tr><th>Jurisdiction</th><th>Approach and Key Instruments</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>China</strong></td><td>Targeted, binding regulations by technology: algorithm recommendation rules and a public algorithm registry; deep synthesis rules; Interim Measures for Generative AI Services (2023); mandatory Measures for Labeling AI-Generated Synthetic Content (in force since September 2025); amendments to the Cybersecurity Law effective January 2026 adding AI-related security provisions.</td></tr>
+                        <tr><td><strong>South Korea</strong></td><td>The AI Basic Act (Framework Act on AI), in force since January 2026 - the second comprehensive AI law after the EU's. It imposes obligations for "high-impact" AI and generative AI, including risk management, transparency and labeling, and a domestic representative requirement for some foreign providers.</td></tr>
+                        <tr><td><strong>Japan</strong></td><td>The AI Promotion Act (2025): a light-touch, promotion-oriented framework establishing a government AI strategy headquarters and relying on guidance and cooperation rather than penalties.</td></tr>
+                        <tr><td><strong>Singapore</strong></td><td>Voluntary but influential frameworks: the Model AI Governance Framework, a Generative AI framework (2024), the AI Verify testing toolkit, and the world's first government framework for agentic AI (2026).</td></tr>
+                        <tr><td><strong>Canada</strong></td><td>The proposed Artificial Intelligence and Data Act lapsed when Parliament was prorogued in January 2025. For government use, the federal Directive on Automated Decision-Making remains binding, requiring an Algorithmic Impact Assessment scaled to impact level.</td></tr>
+                        <tr><td><strong>Brazil</strong></td><td>A comprehensive, risk-based AI bill (PL 2338/2023), modeled partly on the EU approach, passed the Senate in December 2024 and continues through the legislative process.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Three Broad Models</div>
+                    <p>Globally, jurisdictions fall roughly into three models: <strong>comprehensive risk-based statutes</strong> (EU, South Korea, proposed in Brazil); <strong>targeted technology-specific rules</strong> (China, many US states); and <strong>principles-based or promotional approaches through existing regulators and voluntary frameworks</strong> (UK, Japan, Singapore, US federal level). Recognizing which model a jurisdiction follows tells you where to look for obligations.</p>
+                </div>`
+            },
+            {
+                title: 'International Treaties and Coordination',
+                content: `<h3>Council of Europe Framework Convention on AI</h3>
+                <p>Adopted in May 2024 and opened for signature in September 2024, the Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law is the <strong>first legally binding international treaty on AI</strong>. Its signatories include the EU, the UK, the US, and numerous other states. It requires parties to ensure AI activities respect human rights, democracy, and the rule of law, with obligations around transparency, accountability, non-discrimination, privacy, and access to remedies - applying fully to public authorities. It enters into force once the required number of ratifications is reached; check its current ratification status for a given country.</p>
+
+                <h3>G7 Hiroshima AI Process</h3>
+                <p>The G7's International Guiding Principles and Code of Conduct for organizations developing advanced AI systems (October 2023) are supported by an OECD-hosted reporting framework, through which participating companies publish reports on their risk-management practices.</p>
+
+                <h3>United Nations</h3>
                 <ul>
-                    <li>Singapore's Infocomm Media Development Authority (IMDA) circulated a draft Model AI Governance Framework for Agentic AI in early 2026.</li>
-                    <li>UC Berkeley published an Agentic AI Risk-Management Standards Profile in early 2026, extending NIST-style risk management thinking to autonomous agent behaviors.</li>
+                    <li>The <strong>Global Digital Compact</strong> (September 2024) included commitments on AI governance.</li>
+                    <li>In 2025 the UN General Assembly established an <strong>Independent International Scientific Panel on AI</strong> and a <strong>Global Dialogue on AI Governance</strong>.</li>
                 </ul>
+
+                <h3>The Summit Series</h3>
+                <p>The international AI summits have progressed from Bletchley Park (2023) and Seoul (2024) to the Paris AI Action Summit (February 2025), which shifted emphasis from "safety" toward adoption and economic opportunity, and the India AI Impact Summit (2026), the first hosted in the Global South.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Why International Instruments Matter to Agencies</div>
+                    <p>Even where not directly enforceable against an agency, ratified treaties shape national law, and international codes shape vendor practice. A vendor's published Hiroshima Process report, for example, can be useful evidence during procurement due diligence.</p>
+                </div>`
+            },
+            {
+                title: 'Agentic AI Governance: The Newest Frontier',
+                content: `<p>Autonomous AI "agents" that plan multi-step tasks, use tools, and take actions with limited human intervention introduce risks that earlier frameworks - written when AI systems mainly produced a single output for a human to act on - do not fully address.</p>
+
+                <h3>Distinctive Agentic Risks</h3>
+                <ul>
+                    <li><strong>Unauthorized actions and privilege escalation:</strong> an agent acquires or uses access beyond what its task requires.</li>
+                    <li><strong>Goal drift:</strong> pursuing an objective in unintended or harmful ways.</li>
+                    <li><strong>Cascading errors:</strong> mistakes compound across many automated steps before a human notices.</li>
+                    <li><strong>Hijacking via prompt injection:</strong> malicious content in a document or web page redirects what the agent does (see Course 2, Module 2.5).</li>
+                    <li><strong>Accountability gaps:</strong> difficulty tracing which agent, acting on whose authority, took a particular action.</li>
+                </ul>
+
+                <h3>Emerging Frameworks (as of December 2026)</h3>
+                <ul>
+                    <li><strong>Singapore IMDA, Model AI Governance Framework for Agentic AI:</strong> launched in January 2026 and updated to version 1.5 by mid-2026. Singapore describes it as a living document; accompanying testing guidance is still being developed.</li>
+                    <li><strong>UC Berkeley Center for Long-Term Cybersecurity, Agentic AI Risk-Management Standards Profile</strong> (February 2026): extends NIST AI RMF practices to agent behaviors.</li>
+                    <li><strong>IEEE standards in development:</strong> projects including P3709 (agentic AI) and P1968 (autonomous agent governance) are underway but not yet published. No ISO/IEC standard specific to agentic AI exists yet.</li>
+                </ul>
+
+                <h3>Controls Common Across These Frameworks</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Control</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Least-privilege tool and data access</td><td>Limit what an agent can touch to what its task strictly needs</td></tr>
+                        <tr><td>Human approval gates</td><td>Require explicit human sign-off before consequential or irreversible actions</td></tr>
+                        <tr><td>Action logging and agent identity</td><td>Record every action with the agent's identity and the authority it acted under</td></tr>
+                        <tr><td>Interruptibility</td><td>Ensure agents can be paused or stopped reliably, at any point</td></tr>
+                        <tr><td>Sandboxed testing</td><td>Test agents in isolated environments before granting real-world access</td></tr>
+                        <tr><td>Bounded autonomy</td><td>Define explicitly which decisions an agent may take alone and which it must escalate</td></tr>
+                    </tbody>
+                </table>
 
                 <div class="info-box warning">
-                    <div class="info-box-title">A Genuine Content Gap</div>
-                    <p>If your organization is piloting or deploying agentic AI systems (autonomous coding agents, automated procurement or workflow agents, AI systems that can take real-world actions), do not assume your existing AI governance policies - likely written with single-output, human-in-the-loop systems in mind - adequately cover the distinct risks of autonomous, multi-step, tool-using AI behavior. Governance frameworks for this category are still maturing; err toward more conservative human oversight until your organization's own policies catch up.</p>
+                    <div class="info-box-title">A Genuine Gap in Most Organizations</div>
+                    <p>If your organization is piloting agentic AI, do not assume existing AI policies - likely written for single-output, human-in-the-loop systems - cover the distinct risks of autonomous, tool-using AI. Until your own policies catch up, err toward conservative human oversight and narrow permissions.</p>
+                </div>`
+            },
+            {
+                title: 'Building a Multi-Jurisdiction Compliance Strategy',
+                content: `<p>Few organizations can afford a separate compliance program for every jurisdiction. A practical strategy combines a strong common baseline with targeted local additions.</p>
+
+                <ol>
+                    <li><strong>Build an AI inventory</strong> recording, for each system, where it is deployed and where affected individuals are located.</li>
+                    <li><strong>Choose a demanding baseline.</strong> Many organizations use the EU AI Act's requirements, implemented through an ISO/IEC 42001 management system and the NIST AI RMF process, as a common core. Meeting a stringent baseline once tends to satisfy much of what less demanding regimes require.</li>
+                    <li><strong>Maintain a jurisdiction register</strong> listing additional local obligations (for example, NYC bias audits, Texas disclosure duties, or Chinese labeling rules) layered on top of the baseline.</li>
+                    <li><strong>Assign horizon scanning</strong> to a named owner who tracks new laws, amendments, court decisions, and guidance (see Course 5, Module 5.5).</li>
+                    <li><strong>Review on a cadence</strong> - at least quarterly in the current environment - because the landscape described in this module will continue to change.</li>
+                </ol>
+
+                <div class="info-box important">
+                    <div class="info-box-title">Accuracy Note</div>
+                    <p>This module reflects the regulatory landscape as of December 2026. Court cases, implementing guidance, and new legislation can change obligations quickly. Always confirm the current status of a specific law with primary sources or legal counsel before relying on it for a compliance decision.</p>
                 </div>`
             }
         ],
@@ -1607,7 +2228,7 @@ const COURSE_3_CONTENT = {
                         'It became a binding international treaty'
                     ],
                     correct: 1,
-                    explanation: 'EO 14110 was rescinded on the first day of the new administration (January 20, 2025) and replaced by "Removing Barriers to American Leadership in AI," reflecting a sharp policy reversal.'
+                    explanation: 'EO 14110 was rescinded on January 20, 2025 and replaced by "Removing Barriers to American Leadership in AI," with subsequent executive actions continuing the deregulatory direction.'
                 },
                 {
                     type: 'multiple-choice',
@@ -1620,6 +2241,42 @@ const COURSE_3_CONTENT = {
                     ],
                     correct: 1,
                     explanation: 'Agentic AI\'s capacity for autonomous multi-step action introduces risks - like unintended goal pursuit and resistance to correction - that frameworks designed around a human reviewing a single AI output do not fully anticipate, driving the emergence of dedicated agentic AI governance frameworks in 2026.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which international instrument is the first legally binding treaty on artificial intelligence?',
+                    options: [
+                        'The OECD AI Principles',
+                        'The G7 Hiroshima Code of Conduct',
+                        'The Council of Europe Framework Convention on AI and Human Rights, Democracy and the Rule of Law',
+                        'The UNESCO Recommendation on the Ethics of AI'
+                    ],
+                    correct: 2,
+                    explanation: 'The Council of Europe Framework Convention, opened for signature in September 2024, is the first legally binding international AI treaty. The others are non-binding principles, codes, or recommendations.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which of these jurisdictions has a comprehensive, risk-based AI statute in force as of December 2026, alongside the EU?',
+                    options: ['Japan', 'South Korea', 'Canada', 'The United Kingdom'],
+                    correct: 1,
+                    explanation: 'South Korea\'s AI Basic Act took effect in January 2026. Japan\'s law is promotional and light-touch, Canada\'s proposed AIDA lapsed, and the UK relies on principles applied by existing regulators.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'A city agency uses an AI tool to screen job applicants for roles based in New York City. Which local requirement applies?',
+                    options: [
+                        'No requirement - only federal law applies',
+                        'NYC Local Law 144: an annual independent bias audit, a public summary of results, and notice to candidates',
+                        'A mandatory EU conformity assessment',
+                        'Registration in China\'s algorithm registry'
+                    ],
+                    correct: 1,
+                    explanation: 'NYC Local Law 144 requires automated employment decision tools to undergo annual independent bias audits, publish a summary, and notify candidates.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Your agency is piloting an AI agent that can read case files, draft letters, and send them to citizens. Identify three agentic-specific risks and a control for each.',
+                    sampleAnswer: '1) Unauthorized or erroneous actions - the agent could send an incorrect or harmful letter without anyone noticing. Control: require human approval before any letter is sent. 2) Prompt injection - a malicious document in a case file could redirect the agent, for example to disclose another person\'s data. Control: least-privilege access so the agent can only read the current case, plus content filtering and sandboxed testing. 3) Accountability gaps - it may be unclear who authorized a given action. Control: log every action with the agent\'s identity and the human authority it acted under, and ensure the agent can be paused or stopped at any time.'
                 }
             ]
         }
@@ -1684,6 +2341,122 @@ const COURSE_3_CONTENT = {
                     <div class="info-box-title">The Cost of Being Unprepared</div>
                     <p>Organizations that scramble to reconstruct documentation after a regulatory request often find gaps that look far worse under scrutiny than they would have if disclosed proactively during routine internal audit. Regulators generally respond more favorably to organizations that can show ongoing, systematic governance than to those producing polished documentation only after being asked.</p>
                 </div>`
+            },
+            {
+                title: 'EU AI Act Annex IV: Technical Documentation in Detail',
+                content: `<p>Article 11 requires providers of high-risk AI systems to draw up technical documentation <em>before</em> the system is placed on the market, keep it up to date, and make it available to authorities. Annex IV specifies the minimum contents. Even where the Act does not apply, Annex IV is an excellent template for what "complete" AI documentation looks like.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Annex IV Element</th><th>What It Covers</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. General description</td><td>Intended purpose, provider, version, interaction with other hardware and software, forms of distribution, user interface, and instructions for use</td></tr>
+                        <tr><td>2. Development process</td><td>Methods and steps, including use of pre-trained models and third-party tools; design specifications and key design choices with rationale; system architecture; data requirements and datasheets (provenance, scope, selection, labeling, cleaning); human oversight measures; validation and testing procedures with metrics and signed, dated test reports; cybersecurity measures</td></tr>
+                        <tr><td>3. Monitoring, functioning, and control</td><td>Capabilities and limitations, accuracy for specific persons or groups, foreseeable unintended outcomes and risk sources, and input data specifications</td></tr>
+                        <tr><td>4. Performance metrics</td><td>Why the chosen metrics are appropriate for this system</td></tr>
+                        <tr><td>5. Risk management system</td><td>A detailed description of the Article 9 risk management system</td></tr>
+                        <tr><td>6. Lifecycle changes</td><td>Relevant changes made by the provider throughout the lifecycle</td></tr>
+                        <tr><td>7. Standards applied</td><td>Harmonised standards used, or a description of the solutions adopted to meet requirements where none apply</td></tr>
+                        <tr><td>8. Declaration of conformity</td><td>A copy of the EU declaration of conformity</td></tr>
+                        <tr><td>9. Post-market evaluation</td><td>The system for evaluating performance after deployment, including the post-market monitoring plan</td></tr>
+                    </tbody>
+                </table>
+
+                <p>Under Article 18, providers must keep the technical documentation, quality management system documentation, and declaration of conformity available to national authorities for <strong>ten years</strong> after the system is placed on the market or put into service.</p>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">Build It As You Go</div>
+                    <p>Annex IV calls for signed, dated test reports and documented design rationale. These are nearly impossible to reconstruct credibly after the fact. Require teams to produce documentation as a by-product of each development stage, not as a pre-launch writing exercise.</p>
+                </div>`
+            },
+            {
+                title: 'Record-Keeping and Logging',
+                content: `<p>Logs are the evidence trail that lets an organization reconstruct what an AI system did, investigate incidents, and respond to appeals.</p>
+
+                <h3>EU AI Act Requirements</h3>
+                <ul>
+                    <li><strong>Article 12:</strong> High-risk systems must technically allow automatic recording of events over their lifetime, enabling identification of situations that may present a risk or lead to substantial modification, supporting post-market monitoring, and allowing deployers to monitor operation. Remote biometric identification systems have additional minimum logging requirements (period of use, reference database, matched input data, and the identity of the people who verified results).</li>
+                    <li><strong>Article 19</strong> (providers) and <strong>Article 26(6)</strong> (deployers): keep automatically generated logs under their control for at least <strong>six months</strong>, unless other law requires otherwise.</li>
+                </ul>
+
+                <h3>What a Useful Decision Log Records</h3>
+                <ul>
+                    <li>A unique identifier for the case and timestamp</li>
+                    <li>The model and version used</li>
+                    <li>Inputs relied on (or a secure reference to them)</li>
+                    <li>The system's output, score, and confidence</li>
+                    <li>The human reviewer, their decision, and any override with reasons</li>
+                    <li>The explanation provided to the affected person</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Balance Logging With Data Protection</div>
+                    <p>Logs are themselves personal data. Apply data minimization, access controls, and defined retention periods - long enough to meet legal and appeal requirements, but not indefinite.</p>
+                </div>`
+            },
+            {
+                title: 'ISO/IEC 42001: Clause Structure and Annex A Controls',
+                content: `<p>ISO/IEC 42001:2023 specifies requirements for an <strong>AI Management System (AIMS)</strong>. It follows the same high-level structure as ISO 9001 and ISO/IEC 27001, so organizations with existing quality or information security management systems can integrate it.</p>
+
+                <h3>The Requirements Clauses (4-10)</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Clause</th><th>Topic</th><th>Key Requirements</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>4</td><td>Context of the organization</td><td>Understand internal and external issues, stakeholder needs, the organization's role regarding AI, and the AIMS scope</td></tr>
+                        <tr><td>5</td><td>Leadership</td><td>Top management commitment, an AI policy, and assigned roles and authorities</td></tr>
+                        <tr><td>6</td><td>Planning</td><td>AI risk assessment, AI risk treatment, AI system impact assessment, and AI objectives</td></tr>
+                        <tr><td>7</td><td>Support</td><td>Resources, competence, awareness, communication, and documented information</td></tr>
+                        <tr><td>8</td><td>Operation</td><td>Operational planning and control; performing risk assessments, risk treatment, and impact assessments</td></tr>
+                        <tr><td>9</td><td>Performance evaluation</td><td>Monitoring and measurement, internal audit, and management review</td></tr>
+                        <tr><td>10</td><td>Improvement</td><td>Continual improvement, nonconformity, and corrective action</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Annex A Control Objectives</h3>
+                <p>Annex A contains 38 reference controls grouped under nine objectives: A.2 Policies related to AI; A.3 Internal organization; A.4 Resources for AI systems; A.5 Assessing impacts of AI systems; A.6 AI system life cycle; A.7 Data for AI systems; A.8 Information for interested parties; A.9 Use of AI systems; A.10 Third-party and customer relationships. Organizations produce a <strong>Statement of Applicability</strong> justifying which controls they apply and why any are excluded.</p>
+
+                <h3>The Supporting Family of Standards</h3>
+                <ul>
+                    <li><strong>ISO/IEC 23894:2023</strong> - guidance on AI risk management, adapting ISO 31000</li>
+                    <li><strong>ISO/IEC 42005:2025</strong> - guidance on AI system impact assessment</li>
+                    <li><strong>ISO/IEC 42006:2025</strong> - requirements for bodies that audit and certify AI management systems</li>
+                    <li><strong>ISO/IEC 22989:2022</strong> - AI concepts and terminology</li>
+                </ul>
+
+                <div class="info-box important">
+                    <div class="info-box-title">How Certification Works</div>
+                    <p>Certification typically follows a three-year cycle: an initial two-stage audit (documentation review, then implementation audit), annual surveillance audits, and recertification. ISO/IEC 42006 now sets requirements for the competence and impartiality of certification bodies, which improves confidence that a 42001 certificate means the same thing regardless of who issued it.</p>
+                </div>`
+            },
+            {
+                title: 'Audit Methods and Auditor Independence',
+                content: `<p>"AI audit" can mean very different things. Being precise about the type of audit avoids over-reliance on a report that tested less than its title suggests.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Audit Type</th><th>Question Answered</th><th>Typical Evidence</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Governance / process audit</strong></td><td>Are the right processes designed and actually followed?</td><td>Policies, approvals, risk assessments, meeting records</td></tr>
+                        <tr><td><strong>Technical / outcome audit</strong></td><td>Does the system actually perform accurately and fairly?</td><td>Independent testing of outputs, subgroup analysis, robustness tests</td></tr>
+                        <tr><td><strong>Documentation audit</strong></td><td>Is required documentation complete and accurate?</td><td>Technical documentation, model cards, datasheets</td></tr>
+                        <tr><td><strong>Compliance audit</strong></td><td>Does the system meet a specific legal or contractual requirement?</td><td>Mapping of evidence to each requirement</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Access Levels</h3>
+                <p>Auditors may have <strong>black-box</strong> access (inputs and outputs only), <strong>grey-box</strong> access (plus documentation and some internals), or <strong>white-box</strong> access (full access to code, data, and model). Conclusions should be read in light of the access the auditor actually had.</p>
+
+                <h3>Independence and the Three Lines Model</h3>
+                <p>The Institute of Internal Auditors' Three Lines Model places AI system owners and operations in the first line, risk and compliance functions in the second, and internal audit - providing independent assurance to the governing body - in the third. Some laws require formal independence: NYC Local Law 144, for example, requires bias audits by an independent auditor with no involvement in developing or using the tool and no material financial interest in it. ISO 19011 provides general guidance on auditing management systems.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">Read the Scope Line First</div>
+                    <p>A report titled "AI Audit" that only reviewed policies tells you nothing about whether the system discriminates in practice. Always check what was tested, what access the auditor had, and what was explicitly excluded.</p>
+                </div>`
             }
         ],
         assessment: {
@@ -1704,6 +2477,30 @@ const COURSE_3_CONTENT = {
                     type: 'free-text',
                     question: 'A colleague says "we don\'t need to worry about ISO 42001 certification since it isn\'t legally required in our jurisdiction." How would you respond?',
                     sampleAnswer: 'While ISO 42001 certification may not be a legal mandate, it provides an externally verified, independently developed structure for AI management that is increasingly requested in procurement and can serve as strong evidence of due diligence if the organization faces regulatory scrutiny or litigation. Even without pursuing formal certification, using its control framework as an internal benchmark helps identify governance gaps before they become compliance failures - the value isn\'t limited to the certificate itself.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'For how long must a deployer of a high-risk AI system keep the automatically generated logs under its control, under EU AI Act Article 26(6)?',
+                    options: ['At least 30 days', 'At least six months, unless other law requires otherwise', 'Exactly ten years', 'Logs need not be kept'],
+                    correct: 1,
+                    explanation: 'Deployers (Art. 26(6)) and providers (Art. 19) must keep logs for at least six months, unless other applicable law provides otherwise. Ten years applies to the provider\'s technical documentation under Article 18.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In ISO/IEC 42001, what is the purpose of the Statement of Applicability?',
+                    options: [
+                        'To certify that an AI system is legally compliant',
+                        'To record which Annex A controls the organization applies and justify any exclusions',
+                        'To list every AI vendor the organization uses',
+                        'To replace the AI risk assessment'
+                    ],
+                    correct: 1,
+                    explanation: 'The Statement of Applicability documents which of the Annex A reference controls are applied and why any are excluded, linking risk treatment decisions to controls.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'A vendor provides an "AI Audit Report" to support its bid. What would you check before relying on it?',
+                    sampleAnswer: 'I would check the audit\'s type and scope - whether it was a governance/process review or a technical test of actual outputs, including subgroup fairness. I would check the auditor\'s access level (black-box, grey-box, or white-box) and independence from the vendor, including any financial relationship. I would also check the date and system version audited, the standards or criteria used, and anything explicitly excluded. A policy-only review should not be treated as evidence that the system performs fairly in practice.'
                 }
             ]
         }
@@ -1713,15 +2510,15 @@ const COURSE_3_CONTENT = {
         sections: [
             {
                 title: 'Course Summary',
-                content: `<p>This regulatory module has built your capability to navigate the complex, fast-moving global AI compliance landscape:</p>
+                content: `<p>This regulatory module has built your capability to navigate the complex, fast-moving global AI compliance landscape. The key takeaways, current as of December 2026:</p>
 
                 <h3>Key Takeaways</h3>
                 <ul>
-                    <li><strong>EU AI Act:</strong> A risk-tiered framework whose high-risk obligations, originally due August 2026, were postponed to December 2027 under the 2026 "Digital Omnibus" simplification - GPAI rules and the prohibited-practices ban are already in force today.</li>
-                    <li><strong>NIST AI RMF:</strong> A voluntary but globally influential framework organized around Govern-Map-Measure-Manage, extended by profiles for generative AI and emerging areas like cybersecurity.</li>
-                    <li><strong>Data Protection:</strong> GDPR's automated decision-making protections, DPIAs, and core principles (purpose limitation, minimization) apply directly to most consequential AI systems, alongside a growing patchwork of other regimes.</li>
-                    <li><strong>Global Landscape:</strong> US federal AI policy reversed sharply in 2025; state law (Colorado, Texas, California) is now the primary source of binding US AI obligations; agentic AI governance is an entirely new, still-maturing frontier.</li>
-                    <li><strong>Documentation & Auditing:</strong> Compliance must be demonstrable through technical documentation, impact assessments, and both internal and independent auditing - not merely asserted in policy.</li>
+                    <li><strong>EU AI Act:</strong> A risk-tiered regulation. The Article 5 prohibitions (expanded in 2026), GPAI model rules, governance and penalty provisions, and Article 50 transparency duties are in force. Following the 2026 Digital Omnibus amendment, high-risk obligations apply from 2 December 2027 (Annex III) and 2 August 2028 (Annex I). Public bodies face specific deployer duties, including registration, informing affected persons, and the Fundamental Rights Impact Assessment.</li>
+                    <li><strong>NIST AI RMF:</strong> A voluntary but globally influential framework organized around Govern, Map, Measure, and Manage, each with numbered categories, extended through profiles. For US federal agencies, OMB M-25-21 makes minimum practices for high-impact AI mandatory.</li>
+                    <li><strong>Data Protection:</strong> GDPR applies directly to most consequential AI: a lawful basis for each purpose, special category limits (with the AI Act's narrow bias-detection exception), DPIAs, Article 22 protections as broadened by the SCHUFA judgment, and transfer rules for AI services.</li>
+                    <li><strong>Global Landscape:</strong> US federal policy is deregulatory and pursues state-law challenges through litigation, while state and city laws (Texas, California, Colorado, Illinois, NYC) impose binding duties. South Korea has a comprehensive AI law in force; the UK, Japan, and Singapore favor principles and voluntary frameworks; the Council of Europe Convention is the first binding AI treaty. Agentic AI governance is a new and maturing frontier.</li>
+                    <li><strong>Documentation & Auditing:</strong> Compliance must be demonstrable: Annex IV technical documentation, logging, ISO/IEC 42001 management systems, and audits whose scope and independence are clearly understood.</li>
                 </ul>
 
                 <h3>Next Steps</h3>
@@ -1730,38 +2527,91 @@ const COURSE_3_CONTENT = {
                     <li><strong>Course 4:</strong> AI Implementation & Operations - translating these compliance requirements into day-to-day operational practice</li>
                     <li><strong>Course 5:</strong> Strategic Leadership & Governance - building organizational structures that sustain compliance over time</li>
                 </ul>`
+            },
+            {
+                title: 'A Compliance Roadmap for 2027-2028',
+                content: `<p>The EU's high-risk deadlines are fixed and approaching. A public body that uses high-risk AI should be working through a roadmap like the following now, rather than in late 2027.</p>
+
+                <table class="content-table">
+                    <thead>
+                        <tr><th>Phase</th><th>Target Window</th><th>Key Activities</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1. Discover</strong></td><td>Immediately</td><td>Build or complete the AI inventory; identify each system's role (provider or deployer) and jurisdictions; check for any use that could fall under the Article 5 prohibitions, which already apply</td></tr>
+                        <tr><td><strong>2. Classify</strong></td><td>Early 2027</td><td>Classify each system against Annex III and Annex I; document any Article 6(3) "not high-risk" conclusions; flag systems that involve profiling</td></tr>
+                        <tr><td><strong>3. Gap assessment</strong></td><td>Early-mid 2027</td><td>Compare current practice to deployer obligations (Article 26), FRIA requirements (Article 27), and GDPR duties; for systems where the agency may be a provider, compare against Articles 8-17 and Annex IV</td></tr>
+                        <tr><td><strong>4. Engage vendors</strong></td><td>Mid 2027</td><td>Request vendors' conformity plans, instructions for use, and target dates for CE marking and registration; amend contracts where needed (see Course 4)</td></tr>
+                        <tr><td><strong>5. Implement</strong></td><td>Mid-late 2027</td><td>Assign and train human oversight staff; set up logging and log retention; prepare FRIAs and DPIAs; build processes for informing affected persons and handling explanation requests; register uses in the EU database</td></tr>
+                        <tr><td><strong>6. Assure</strong></td><td>Before 2 December 2027</td><td>Internal audit of readiness; incident-reporting drills; board-level sign-off</td></tr>
+                        <tr><td><strong>7. Sustain</strong></td><td>Ongoing</td><td>Monitoring, periodic reassessment, and horizon scanning; extend the approach to Annex I systems ahead of 2 August 2028</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">One Program, Many Frameworks</div>
+                    <p>Implementing this roadmap through an ISO/IEC 42001 management system, with NIST AI RMF categories as the working risk vocabulary, lets the same evidence serve EU compliance, procurement requests, national requirements, and internal audit - rather than running separate efforts for each.</p>
+                </div>`
             }
         ],
         assessment: {
             questions: [
                 {
                     type: 'multiple-choice',
-                    question: 'As of today, which EU AI Act obligations are actually in force, given the 2026 Digital Omnibus delay?',
+                    question: 'As of December 2026, which EU AI Act obligations are actually in force, given the 2026 Digital Omnibus amendment?',
                     options: [
                         'Full high-risk system conformity assessment requirements',
-                        'The prohibited-practices ban, GPAI model rules, and Article 50 transparency duties - high-risk obligations are postponed to December 2027',
+                        'The prohibited practices, GPAI model rules, governance and penalty provisions, and Article 50 transparency duties - high-risk obligations apply from December 2027 and August 2028',
                         'Nothing - the entire Act has been repealed',
                         'Only requirements for systems developed after 2027'
                     ],
                     correct: 1,
-                    explanation: 'The 2026 Digital Omnibus postponed Annex III high-risk system obligations to December 2027 (and Annex I embedded systems to August 2028), but the prohibited-practices ban, GPAI rules, and transparency duties took effect on schedule and are already law.'
+                    explanation: 'The amendment postponed Annex III high-risk obligations to 2 December 2027 and Annex I embedded systems to 2 August 2028, but the prohibitions, GPAI rules, governance and penalty provisions, and transparency duties already apply.'
                 },
                 {
                     type: 'multiple-choice',
-                    question: 'In the absence of comprehensive US federal AI legislation, what has become the primary source of binding AI-specific obligations for organizations operating in the United States?',
+                    question: 'In the absence of comprehensive US federal AI legislation, what is the primary source of binding AI-specific obligations for organizations operating in the United States?',
                     options: [
                         'International treaties',
-                        'State laws such as those in Colorado, Texas, and California',
+                        'State and local laws such as those in Texas, California, Colorado, Illinois, and New York City',
                         'Federal executive orders alone',
                         'Industry self-regulation with no legal force'
                     ],
                     correct: 1,
-                    explanation: 'With no statutory federal preemption in place, state-level laws (Colorado\'s replacement act, Texas TRAIGA, California\'s AB 2013/SB 53/SB 942) are the primary binding AI-specific obligations in the US today.'
+                    explanation: 'With no federal preemption statute, state and local laws are the primary binding AI-specific obligations in the US, alongside existing federal anti-discrimination, consumer protection, and sector-specific law.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'Which pairing of framework and purpose is correct?',
+                    options: [
+                        'ISO/IEC 42001 - a binding EU regulation',
+                        'NIST AI RMF - a certifiable management system standard',
+                        'ISO/IEC 42001 - a certifiable AI management system standard; NIST AI RMF - a voluntary risk management framework',
+                        'GDPR - applies only to AI systems'
+                    ],
+                    correct: 2,
+                    explanation: 'ISO/IEC 42001 is certifiable; the NIST AI RMF is a voluntary framework; the EU AI Act is binding law; GDPR applies to all processing of personal data, including by AI.'
+                },
+                {
+                    type: 'multiple-choice',
+                    question: 'In the roadmap, why should agencies check for Article 5 prohibited practices immediately rather than waiting until the high-risk deadline?',
+                    options: [
+                        'Because Article 5 prohibitions have applied since February 2025 and were expanded in 2026',
+                        'Because prohibited practices only apply to private companies',
+                        'Because Article 5 is optional',
+                        'Because the prohibitions start in 2028'
+                    ],
+                    correct: 0,
+                    explanation: 'The prohibitions have applied since 2 February 2025 - they were not delayed - so any prohibited use must already have stopped.'
                 },
                 {
                     type: 'free-text',
                     question: 'Your organization is piloting an autonomous AI agent that can independently query systems and take corrective actions without a human approving each step. Which governance gap from this course is most directly relevant, and what would you recommend?',
-                    sampleAnswer: 'This is the agentic AI governance gap: most existing frameworks (NIST AI RMF, EU AI Act, older internal policies) were designed around systems that produce a single output for human review, not autonomous multi-step action. I would recommend treating this pilot with more conservative human oversight than the organization\'s standard policy requires - for example, requiring human approval before any action with real-world effect - until the organization has adapted its governance framework using emerging references like the UC Berkeley Agentic AI Risk-Management Standards Profile or Singapore IMDA\'s draft agentic AI framework, rather than assuming existing single-output governance policies are sufficient.'
+                    sampleAnswer: 'This is the agentic AI governance gap: most existing frameworks and internal policies were designed around systems that produce a single output for human review, not autonomous multi-step action. I would recommend conservative controls until the organization\'s policies are updated: least-privilege access, human approval before any action with real-world effect, logging of every action with the agent\'s identity and authority, reliable interruptibility, and sandboxed testing - using emerging references such as Singapore IMDA\'s agentic AI framework and the UC Berkeley Agentic AI Risk-Management Standards Profile.'
+                },
+                {
+                    type: 'free-text',
+                    question: 'Outline the first three phases of the compliance roadmap for a public body using several AI systems, and explain why their order matters.',
+                    sampleAnswer: 'Phase 1, Discover: build a complete AI inventory and identify the agency\'s role (provider or deployer) and the jurisdictions involved for each system, and check for prohibited practices. Phase 2, Classify: classify each system against Annex III and Annex I, documenting any Article 6(3) conclusions and flagging profiling. Phase 3, Gap assessment: compare current practice to the applicable obligations. The order matters because each phase depends on the one before: you cannot classify systems you have not found, and you cannot assess gaps until you know which obligations apply to which system.'
                 }
             ]
         }
